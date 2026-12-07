@@ -42,6 +42,8 @@ A **claim** records what a source stated or observed, when it applied, and what 
 
 A homeowner’s tape measurement may be enough for a budget estimate. Fabrication calls for the installer’s dated site measurement. Record retains the methods and units for both, and the accepted quote points to the specific revision it used.
 
+If the installer corrects a site measurement, Record flags the product selection and any quote that relied on the earlier measurement. The accepted agreement stays on record, and the homeowner approves a revision if the correction changes the work or price.
+
 A versioned request spells out the recipient’s purpose, required fields, acceptable sources and freshness. The recipient gets a dated snapshot of the evidence the holder approved, with any gaps identified. Revocation ends future retrieval through Record. The audit record preserves what was delivered under the applicable retention rules.
 
 The same exchange can support a mortgage application with property, income, and asset evidence, or a narrower identity check with a reusable credential and a current issuer status. Each takes its fields from the relevant records under its own policy. Consumer search, shopping, and social activity support the person’s private experience and stay outside mortgage and identity-check requests.

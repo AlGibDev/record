@@ -88,6 +88,12 @@ Connect one property dataset, then test the two profiles in **one home project w
 
 Use **TypeScript, one Next.js app, and PostgreSQL** for subjects, typed relationships, transactions, and permissions. Add PostGIS when parcel boundaries and service areas matter. Start with named queries for known paths. Prototype **Neo4j** as a rebuildable view of approved relationships if open-ended navigation becomes central. Keep private identity links and live authorization in PostgreSQL. **Apache AGE** is worth testing if graph queries in one database are important and the host supports it. [Neo4j path queries](https://neo4j.com/docs/cypher-manual/current/patterns/reference/variable-length-paths/), [Apache AGE](https://age.apache.org/), [PostGIS](https://postgis.net/)
 
+### Evidence readiness and corrections
+
+Evaluate the named quote and warranty templates on demand in TypeScript against authorized rows in PostgreSQL. The check explains which requirements the current evidence meets. Keep the revisions used by a quote so a correction can flag the affected selection or agreement for review. Record separately checks authority when it accepts a quote, issues a disclosure or retrieves one for a recipient.
+
+Project history records review flags and approved amendments. Keep the loan, work and payment decisions with the parties authorized to make them. A later worker can maintain readiness views from the outbox if repeated checks justify it. [Evidence readiness and corrections specification](EVIDENCE_SPEC.md)
+
 ### What blockchain verifies
 
 A provider can sign a minimal completion or warranty statement. Record groups salted commitments into a Merkle tree and publishes one batch root through the existing **Ethereum Attestation Service on Base Sepolia**. A recipient can verify the statement’s signer and inclusion using the exported proof and a public node. The chain carries batch metadata and a root. Personal identities, documents, and grants stay off-chain. A correction can supersede a claim while its old inclusion proof still verifies as historical evidence. [EAS deployments](https://docs.attest.org/docs/quick--start/contracts), [Merkle inclusion proofs](https://www.rfc-editor.org/rfc/rfc9162.html#section-2.1)
@@ -101,6 +107,7 @@ Use OpenID for Verifiable Presentations for wallet-based credential sharing when
 1. Which home facts can a product seller, contractor, and funding partner reuse, and which answers belong to a single case?
 2. Can we correct a mistaken identity link or revoke a grant without exposing the private relationship through a search or count?
 3. Would a second organization accept evidence produced by the first transaction and avoid asking the homeowner for it again?
+4. When a measurement changes, can the installer find the affected quote, explain why it needs review and retain the exact agreement the homeowner accepted?
 
 
 ## Research and references

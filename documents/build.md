@@ -11,9 +11,10 @@ Follow one paid window replacement from the first measurement through an indepen
 ## Order of implementation
 
 1. **Resolve a property.** Import a single local dataset with known coverage and review ambiguous matches.
-2. **Run a real handoff.** Record one accepted scope and the lender and payment provider’s distinct statuses. Issue a private installation summary and capture a separate warranty decision.
-3. **Exercise recovery.** Replay the acceptance, payment callback and delivery. Test a disputed milestone, a revoked share and a corrected statement while retaining the delivered snapshot.
-4. **Demonstrate independent inclusion.** Publish a synthetic batch only when an outside verifier can check it from the exported package and a public node.
+2. **Check evidence for the next step.** Evaluate the window quote and warranty share templates on demand. Show the homeowner or authorized operator which requirements still need attention. Record the measurement revisions used for the quote. [Evidence readiness and corrections](evidence.md)
+3. **Run a real handoff.** Record one accepted scope and the lender and payment provider’s distinct statuses. Issue a private installation summary and capture a separate warranty decision.
+4. **Exercise recovery.** Replay the acceptance, payment callback and delivery. Test a disputed milestone, a revoked share, a corrected site measurement and a corrected signed statement.
+5. **Demonstrate independent inclusion.** Publish a synthetic batch only when an outside verifier can check it from the exported package and a public node.
 
 ## Five cross-industry patterns to borrow
 
@@ -47,6 +48,8 @@ The EAS deployments returned bytecode in the recorded Base Sepolia RPC check. Th
 ## Failure cases to rehearse
 
 - **An accepted quote expires during fabrication.** Keep the accepted agreement and its terms. Prevent a new acceptance of the expired revision. A revised scope requires a new approval under the relevant contract.
+- **The installer corrects a site measurement.** Flag the affected product selection and quote for review. Resolve an affected draft before acceptance. Preserve an accepted agreement and record any material change as a separately approved amendment.
+- **The current evidence status cannot be confirmed.** Show the homeowner or authorized operator that the check is unresolved. Re-evaluate when the source is available. A previous readiness result carries no authority for release.
 - **The payment callback arrives twice.** Store the provider event ID once per connection. Reconcile one obligation and one settlement. A timeout keeps the movement pending until the rail confirms its state.
 - **A grant is revoked before delivery.** Reject future retrieval and retain the minimized audit event. When delivery already occurred, record what was sent and apply the recipient’s retention terms.
 - **The recipient rejects the signed receipt.** Capture the reason, such as an unsupported issuer or missing item model, and whether the recipient collected the same evidence again. Count acceptance only when the recipient used the evidence in its decision.
@@ -58,5 +61,7 @@ Use these gates to decide whether the pilot is ready to expand. Run the private 
 1. **Prove the transaction.** Record one real quote revision, authorization, hosted payment or funding handoff, accepted installation and exportable warranty. Verify a synthetic project proof on Base Sepolia from a separate client, including rejection of a changed statement and a proof from an untrusted publisher.
 2. **Prove reuse.** Ask a second organization to use the authorized record for a real task. Add the exact fields it needs and measure the time or duplicate work saved. Add GS1, OpenID credential exchange, insurance adapters or other interchange standards when a receiving partner can use them.
 3. **Expand with evidence.** Add a second use case when a recipient can name the evidence it will accept and the team can meet its support and reconciliation needs. Add programmable settlement when the payment partner can own custody, payout and reconciliation.
+
+Measure time to an actionable quote, remeasurement, time from a recorded correction to review, and evidence requests avoided. Use the on-demand SQL check as the baseline. Add a background readiness projection when recurring checks across real cases show a measurable need. [Evaluation and expansion gates](evidence.md#when-to-expand)
 
 The decisions needed before implementation are the pilot installer, the first independent verifier, and whether the first live transaction uses ordinary payment or a lender-hosted handoff. Use fictional project records for testnet work while those partners are selected.

@@ -120,6 +120,8 @@ An authorized response is a frozen case snapshot with a clear outcome and proven
 
 In the example response, the installer receives one measurement and the replacement scope. The optional photo field is absent after the homeowner declines it. For a later warranty request, the manufacturer has its own case and needs the installed model, work date and property binding. Give that recipient its own grant and subject alias. Even if the installer and manufacturer know the same street address, a quote-case alias should never resolve in the warranty case.
 
+The holder’s workspace can check which requirements are ready before approval. Use the same source and case policy as the disclosure, under the holder’s own authority. Recipient responses continue to use the frozen presentation contract. [Readiness states and visibility](EVIDENCE_SPEC.md#evaluate-a-case)
+
 > [!NOTE] Retain the delivered revision
 >
 > If a measurement is corrected after delivery, the earlier package remains the record of what was sent. A fresh response requires the correct revision and authority for that disclosure.

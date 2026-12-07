@@ -1,0 +1,58 @@
+# Evidence readiness and corrections
+
+The first window project needs to answer two questions. Does the case have usable evidence for its next step? If a source corrects something, which decisions need review? This specification covers those checks for one installer and one independent warranty recipient. [First-build scope](build.md) · [Profile exchange](profiles.md)
+
+## Evaluate a case
+
+Use an internal TypeScript function over indexed PostgreSQL rows. The server authenticates the caller and resolves the case, subject roles, purpose and template version. Evaluate at a recorded time against a consistent read of the relevant revisions. Apply case authority and source rules to claims and relationships before resolution. Acceptable evidence depends on the template’s source, effective time, freshness, current status and required fields. Use the versioned resolver to select an eligible revision for each requirement. Route unresolved conflicts to review.
+
+| State | Meaning for the authorized workspace |
+| --- | --- |
+| `ready` | Each required field has eligible, usable evidence for the named case. |
+| `not_ready` | The check completed and at least one required field lacks qualifying evidence. An optional field can be omitted. |
+| `unknown` | The check could not establish the current outcome. Examples include an unavailable source status, stale read or unresolved conflict. |
+
+Return the template version, check time and the permitted requirement outcomes. Keep the input revisions and resolver version available to explain the result to an authorized reviewer. Show the holder or authorized operator what they can act on. A partner sees only the approved presentation and its allowed missing fields. A private claim outside that scope cannot change partner-visible results, counts, notifications or cache identifiers. [Case and disclosure policy](profiles.md#request-authorize-deliver)
+
+Readiness is advisory. Accepting a quote and issuing or retrieving an evidence package each use the relevant Record command and a current authority check. A disclosure binds the recipient and case to approved evidence revisions. A correction or different attachment requires fresh approval for a changed package. An earlier delivery remains the record of what was sent, and future retrieval follows the current grant and source rules.
+
+### First templates
+
+| Template | Required evidence in the pilot |
+| --- | --- |
+| `record.window-quote/v1` | The selected opening references and work scope. For a site-measured quote, require the installer’s dated width and height for each selected opening, with units, method and applicable tolerance. Keep the homeowner’s estimate available for budget planning where permitted. |
+| `record.warranty-share/v1` | The installer’s signed completion statement with installed product models and counts, work date and the minimum property binding the manufacturer requires. Use the recipient’s issuer and status policy. The manufacturer makes its own warranty decision. |
+
+Confirm exact requirements and freshness with the installer and the warranty recipient. The first build can record the installer’s product choice and the measurement revisions it relies on. Automated fit requires versioned supplier dimensions and tolerances. [Project model](platform.md#example-from-measurement-to-warranty) · [Signed installation statement](chain.md#equity-funded-window-replacement)
+
+## Correct a measurement
+
+Use the same stable opening reference and add a new claim revision with a link to the superseded revision. Record the issuer, collection method, units, effective time and observed time. Select the new eligible revision for current use once it meets the resolver policy. Keep the old revision available in the authorized history under the applicable retention terms.
+
+Use the recorded input revision references to find product selections and quotes that relied on the earlier measurement. Record a review flag tied to the affected item and correction. Reapplying the same correction keeps one flag per affected item. Unrelated openings and quotes keep their prior status.
+
+- **Before acceptance.** Check the referenced revisions and review state when accepting the current quote. If a correction has already made it stale, put the quote back in review and have the installer issue a current revision before acceptance. Use a transaction or version check so concurrent acceptance and correction see a consistent order.
+- **After acceptance.** Keep the signed revision and its evidence references. Route the impact to the installer and homeowner. If the work or price changes, use the existing amendment approval and funding or payment checks. Record the review outcome whether or not the agreement changes.
+- **After disclosure.** Preserve the exact earlier presentation. Re-evaluate against the new evidence for future use and obtain fresh approval before issuing a changed package. Keep the correction and its effect on current issuer status separate from historical proof of publication.
+
+## Pilot acceptance
+
+Use the six-opening project. Give one opening a homeowner measurement and then a dated site measurement of 914 mm. Accept an illustrative quote pinned to the installer’s revision. Rehearse a correction to 900 mm for that same opening. Repeat the correction before acceptance in a second run to exercise the stale-quote check.
+
+| Exercise | Expected outcome |
+| --- | --- |
+| Site measurement missing, then supplied | Budget planning can use the labeled estimate. The site-measured quote becomes ready only after the required measurements and scope qualify. |
+| Required source status unavailable | The case shows `unknown`. An old readiness result confers no authority for release. |
+| Measurement changes while the quote is open | The affected selection and quote need review. Acceptance of the stale revision fails. Replaying the correction creates no duplicate flag. |
+| Measurement changes after acceptance | The signed agreement and its evidence references remain intact. The review appears in project history and any material change follows the amendment flow. |
+| Private-only evidence changes | An unrelated case or public view returns the same content, counts, ordering and cache identifiers. |
+| A grant is revoked before release | A revocation committed before release prevents new delivery. Delivery already made retains its exact revision set under the applicable retention terms. |
+| Manufacturer receives the signed installation evidence | The independent recipient can use the approved models, counts, work date and property binding for a real follow-on task. Record whether it still has to request evidence from the homeowner. |
+
+## When to expand
+
+Measure intake-to-actionable-quote time, remeasurement, correction-to-review time and repeat evidence requests avoided. Keep indexed, on-demand evaluation as the baseline. Compare later implementations on the same cases, permissions and corrections. [Commercial pilot measures](market.md)
+
+- **Background readiness checks.** Add a rebuildable projection from the existing outbox when active cases need proactive updates and on-demand checks cause measurable delay or manual work. Exercise late, duplicate and missing events, expiry without a new event, policy changes and replay against the baseline. Show `unknown` when the projection cannot establish freshness. Keep any watch internal until a partner has explicitly authorized recurring access and each delivery can recheck current authority.
+- **Product fit and provider matching.** Apply normalized units, configuration and tolerances when a catalog can supply the required dimensions. Where several providers serve a confirmed project, check coverage, capability, availability and credentials before ranking. Keep the reasons visible to the user.
+- **Neighborhood planning and learning.** Start with approved aggregates of confirmed and booked demand, with a time window, coverage and small-group review. Add forecasts once observed outcomes can calibrate them. Evaluate semantic ranking or adaptive weights against fixed rules on authorized data after a baseline exists.
