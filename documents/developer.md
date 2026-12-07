@@ -82,7 +82,7 @@ Test that rule with a private ownership link. Add or remove the link and compare
 
 ## The first build
 
-Connect one property dataset, then test the two profiles in **one home project with one seller**. Window replacement is a candidate. An accepted job adds a completion record to the property and a purchase to the consumer’s history, each with its own sharing rules. Test whether a second application can reuse the completion evidence. An equity workflow can use a lender-hosted handoff. Track estimated equity, funding approval, and payment separately.
+Start with one paid window replacement in one service area, with one installer, one capital provider, and one independent manufacturer. An accepted installation adds a signed completion record to the home and a purchase to the consumer’s history, each with its own sharing rules. The manufacturer uses the homeowner-authorized installation evidence in its warranty workflow. Use a lender-hosted handoff for the equity-funded project. Track the lender’s decision, available funds, and payment settlement as distinct events.
 
 ### Stack and graph
 
@@ -90,13 +90,11 @@ Use **TypeScript, one Next.js app, and PostgreSQL** for subjects, typed relation
 
 ### Evidence readiness and corrections
 
-Evaluate the named quote and warranty templates on demand in TypeScript against authorized rows in PostgreSQL. The check explains which requirements the current evidence meets. Keep the revisions used by a quote so a correction can flag the affected selection or agreement for review. Record separately checks authority when it accepts a quote, issues a disclosure or retrieves one for a recipient.
-
-Project history records review flags and approved amendments. Keep the loan, work and payment decisions with the parties authorized to make them. A later worker can maintain readiness views from the outbox if repeated checks justify it. [Evidence readiness and corrections specification](evidence.md)
+Evaluate the quote and warranty templates on demand in TypeScript against authorized rows in PostgreSQL. Show the holder or authorized operator whether the case is ready, a required item is missing, or current evidence cannot be established. Keep the input revisions so a correction can flag affected selections and quotes for review. An agreement keeps the revisions it was accepted against. Material changes use the amendment flow. Accepting a quote, issuing a disclosure, and retrieving it each require a current authority check. Add a background readiness view when repeated checks show a measured need. [Evidence readiness and corrections](https://algibdev.github.io/record/read/evidence/)
 
 ### What blockchain verifies
 
-A provider can sign a minimal completion or warranty statement. Record groups salted commitments into a Merkle tree and publishes one batch root through the existing **Ethereum Attestation Service on Base Sepolia**. A recipient can verify the statement’s signer and inclusion using the exported proof and a public node. The chain carries batch metadata and a root. Personal identities, documents, and grants stay off-chain. A correction can supersede a claim while its old inclusion proof still verifies as historical evidence. [EAS deployments](https://docs.attest.org/docs/quick--start/contracts), [Merkle inclusion proofs](https://www.rfc-editor.org/rfc/rfc9162.html#section-2.1)
+The installer and manufacturer issue their own signed statements. Live warranty exchange uses private signatures and fresh issuer status. For the synthetic demonstration, Record groups salted commitments into a Merkle tree and publishes one batch root through the existing **Ethereum Attestation Service on Base Sepolia**. An outside verifier checks synthetic inclusion using the exported proof and a public node. The chain carries batch metadata and a root. Personal identities, documents, and grants stay off-chain. A correction can supersede a claim while its old inclusion proof still verifies as historical evidence. [EAS deployments](https://docs.attest.org/docs/quick--start/contracts), [Merkle inclusion proofs](https://www.rfc-editor.org/rfc/rfc9162.html#section-2.1)
 
 Use OpenID for Verifiable Presentations for wallet-based credential sharing when a receiving partner supports it. [OpenID4VP](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html)
 
@@ -106,8 +104,8 @@ Use OpenID for Verifiable Presentations for wallet-based credential sharing when
 
 1. Which home facts can a product seller, contractor, and funding partner reuse, and which answers belong to a single case?
 2. Can we correct a mistaken identity link or revoke a grant without exposing the private relationship through a search or count?
-3. Would a second organization accept evidence produced by the first transaction and avoid asking the homeowner for it again?
-4. When a measurement changes, can the installer find the affected quote, explain why it needs review and retain the exact agreement the homeowner accepted?
+3. Can the manufacturer register a warranty using the installer’s approved claim and skip its usual collection of the same evidence?
+4. When a measurement changes, can the installer find the affected quote and retain the exact agreement the homeowner accepted?
 
 
 ## Research and references
@@ -126,7 +124,7 @@ Existing systems offer examples for individual parts of the design. Record’s h
 | Design choice | What informed it |
 | --- | --- |
 | **Batch signed service receipts** | ProofChain published a home-history design with batch anchors. Record adopts the pattern for eligible installation and warranty statements. |
-| **Give the recipient a portable proof** | Commonlands documented a field pilot in which an independent organization used evidence tied to a person and property. Record tests reuse with a warranty desk or insurer. |
+| **Give the recipient a portable proof** | Commonlands documented a field pilot in which an independent organization used evidence tied to a person and property. Record tests whether an independent manufacturer can use the installer’s record for warranty registration. |
 | **Leave loan authority with the lender** | Figure’s Provenance implementation is a separate system for loan assets. Record keeps only a scoped project reference and the lender’s confirmed status. |
 
 The [blockchain precedents](precedents.md) describe each project’s evidence and sources, including building logbooks, reusable credentials, title and settlement.
@@ -136,14 +134,26 @@ The [blockchain precedents](precedents.md) describe each project’s evidence an
 
 A paid customer testimonial published by Figure describes a $40,000 renovation funded in part by a HELOC. The proposed pilot uses a separate, fictional **$12,000 six-window replacement**. The homeowner accepts a revisioned quote and completes a lender-hosted application. The homeowner pays through the existing rail unless the partner approves direct disbursement. Record tracks the lender decision, available funding, and settled payment separately. [Figure homeowner story](https://www.figure.com/blog/figure-out-40k-home-transformation-with-a-heloc/)
 
-If the manufacturer later flags a model number, the installer issues a corrected statement and supersedes its original. The warranty desk can request a fresh presentation for the same case under renewed authority. Record retains the exact earlier delivery and reports its current issuer status separately.
-
 | Where the data lives | What goes there |
 | --- | --- |
 | **Public web, off-chain** | Eligible permit facts and coverage from the public property view. Publication of a permit follows source terms and says only what the source confirms. |
 | **Record, restricted off-chain** | Home and consumer profile links, quote versions, measurements, grant and disclosure records, job photos, acceptance, purchase details, and payment reconciliation. The installer sees the scope, site details and its own payment status. |
 | **Lender and payment provider** | The lender keeps underwriting, application documents and the loan ledger. The processor confirms the payment movement. Record keeps scoped references and status as permitted. |
-| **Recipient’s private proof package** | The installer signs a minimal installation statement. With authorization, a second recipient gets the signed summary, inclusion path and fresh issuer status. It may get a separately issued manufacturer warranty. Neither package needs the borrower’s financing details. |
+| **Manufacturer’s private warranty package** | The installer’s signed completion statement, fresh issuer status, and the case-specific Record delivery manifest. Borrower financing stays with the lender and the restricted project workflow. |
 | **Public Base Sepolia, synthetic data** | One EAS attestation from a Record publisher containing `batchId`, `root`, `leafCount` and `formatVersion`. Each eligible signed statement uses its own random salt. Addresses, project prices, identity links, grants and documents stay off-chain. |
+
+### What the manufacturer needs
+
+Agree on the manufacturer’s normal registration workflow before the first live job. Record its accepted installer organizations and signing keys or trust sources, required fields, minimum property binding, and how fresh issuer status must be. Confirm the evidence it ordinarily collects so the pilot can tell which request the signed record replaced. Record those requirements in the versioned `record.warranty-share/v1` template for the pilot. [Evidence readiness and corrections](https://algibdev.github.io/record/read/evidence/#first-templates)
+
+| What the manufacturer receives | What it checks |
+| --- | --- |
+| **Installer’s original signed `installation.completed` statement** with the issuing organization, installed models and counts, work date, and the agreed minimum property binding. | Verify the signature on the original bytes against a trusted key. Confirm that the installer is an acceptable issuer for this work and that the product and property details meet the case requirements. |
+| **Fresh signed issuer status** for that claim revision. | Check the status signature, revision reference, and expiry. Confirm the statement is current under the agreed policy. A superseded or revoked claim requires review. Stale or unavailable status leaves the check unresolved. |
+| **Record-signed delivery manifest** identifying the manufacturer, case, template version, delivery time, and approved claim revision. | Verify Record’s signature and match the package to the intended case and revision. Record checks the case-specific grant and source status at release. The installer’s signature covers the installation facts, and Record’s manifest identifies what it delivered. |
+
+The manufacturer decides whether to register the warranty and issues its own `warranty.issued` statement when it does. If it flags a wrong model, the installer issues a superseding claim. Keep the earlier delivery as sent and obtain fresh approval before releasing the corrected package. The live pilot uses private signed evidence. Inclusion proof accompanies the synthetic Base Sepolia fixture.
+
+Record the manufacturer’s decision, whether it relied on the installer’s claim, and any request to collect the same evidence again. The pilot counts reuse when the manufacturer registers the warranty using the authorized claim in place of its usual collection step. [Pilot measures](build.md#measure-pilot-reuse)
 
 The [first-build scope](build.md) sets the order and the acceptance gates. The [blockchain specification](chain.md) defines the independent verifier’s inputs and what each result means.
