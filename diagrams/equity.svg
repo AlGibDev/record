@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610.2330000000001 440" width="610.2330000000001" height="440" style="--bg:#FBFBFA;--fg:#23272B;--line:#818B94;--accent:#647079;--muted:#555E67;--surface:#FCFCFC;--border:#C2C7CC" class="equity" role="img" aria-labelledby="diagram-title"><title id="diagram-title">Equity-funded project sequence</title>
+<style>
+  text { font-family: Geist, Inter, system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+
+  .node text, .actor text { font-size: 14px; font-weight: 500; }
+  .node rect { rx: 4px; ry: 4px; }
+  .architecture .node tspan + tspan { fill: #59636C; font-size: 11px; font-weight: 400; }
+  .architecture .node[data-id="Chain"] tspan + tspan { fill: #456784; }
+  .subgraph > rect:first-of-type { rx: 7px; ry: 7px; fill: #F8F9F9; stroke: #D5D9DD; stroke-width: .8px; }
+  .subgraph > rect:nth-of-type(2) { fill: none; stroke: none; }
+  .subgraph > text { font-family: "Geist Mono", ui-monospace, monospace; font-size: 10px; font-weight: 500; letter-spacing: 1.1px; text-transform: uppercase; }
+  .edge { stroke-width: .9px; }
+  .edge[data-to="Chain"] { stroke-dasharray: 2.5 3.5; }
+  .message text { font-size: 12px; }
+</style>
+<defs>
+  <marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
+  </marker>
+  <marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
+  </marker>
+</defs>
+<line class="lifeline" data-actor="H" x1="81.802" y1="70" x2="81.802" y2="410" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="I" x1="221.80200000000002" y1="70" x2="221.80200000000002" y2="410" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="L" x1="361.802" y1="70" x2="361.802" y2="410" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="P" x1="511.01750000000004" y1="70" x2="511.01750000000004" y2="410" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<g class="message" data-from="I" data-to="H" data-label="Send quote" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="221.80200000000002" y1="90" x2="81.802" y2="90" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="151.80200000000002" y="80" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Send quote</text>
+</g>
+<g class="message" data-from="H" data-to="I" data-label="Accept quote version" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="81.802" y1="130" x2="221.80200000000002" y2="130" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="151.80200000000002" y="120" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Accept quote version</text>
+</g>
+<g class="message" data-from="H" data-to="L" data-label="Apply for equity financing" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="81.802" y1="170" x2="361.802" y2="170" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="221.80200000000002" y="160" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Apply for equity financing</text>
+</g>
+<g class="message" data-from="L" data-to="H" data-label="Confirm approval" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="361.802" y1="210" x2="81.802" y2="210" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="221.80200000000002" y="200" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Confirm approval</text>
+</g>
+<g class="message" data-from="L" data-to="H" data-label="Confirm funds available" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="361.802" y1="250" x2="81.802" y2="250" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="221.80200000000002" y="240" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Confirm funds available</text>
+</g>
+<g class="message" data-from="H" data-to="I" data-label="Approve work" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="81.802" y1="290" x2="221.80200000000002" y2="290" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="151.80200000000002" y="280" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Approve work</text>
+</g>
+<g class="message" data-from="I" data-to="H" data-label="Send signed receipt" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="221.80200000000002" y1="330" x2="81.802" y2="330" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="151.80200000000002" y="320" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Send signed receipt</text>
+</g>
+<g class="message" data-from="P" data-to="I" data-label="Confirm payment settled" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="511.01750000000004" y1="370" x2="221.80200000000002" y2="370" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="366.40975000000003" y="360" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Confirm payment settled</text>
+</g>
+<g class="actor" data-id="H" data-label="Homeowner" data-type="participant">
+  <rect x="30" y="30" width="103.60400000000001" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="81.802" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Homeowner</text>
+</g>
+<g class="actor" data-id="I" data-label="Installer" data-type="participant">
+  <rect x="181.115" y="30" width="81.374" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="221.80200000000002" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Installer</text>
+</g>
+<g class="actor" data-id="L" data-label="Lender" data-type="participant">
+  <rect x="321.802" y="30" width="80" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="361.802" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Lender</text>
+</g>
+<g class="actor" data-id="P" data-label="Payment provider" data-type="participant">
+  <rect x="441.802" y="30" width="138.431" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="511.01750000000004" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Payment provider</text>
+</g>
+</svg>

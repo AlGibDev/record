@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 892.2909999999999 265.40000000000003" width="892.2909999999999" height="265.40000000000003" style="--bg:#FBFBFA;--fg:#23272B;--line:#818B94;--accent:#647079;--muted:#555E67;--surface:#FCFCFC;--border:#C2C7CC" class="architecture" role="img" aria-labelledby="diagram-title" aria-describedby="diagram-description"><title id="diagram-title">Record evidence and disclosure architecture</title><desc id="diagram-description">Source evidence feeds claims and relationships. Disclosure policy controls public lookup and scoped case delivery. Eligible signed receipts can be batched, with a single commitment going on-chain.</desc>
+<style>
+  text { font-family: Geist, Inter, system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+
+  .node text, .actor text { font-size: 14px; font-weight: 500; }
+  .node rect { rx: 4px; ry: 4px; }
+  .architecture .node tspan + tspan { fill: #59636C; font-size: 11px; font-weight: 400; }
+  .architecture .node[data-id="Chain"] tspan + tspan { fill: #456784; }
+  .subgraph > rect:first-of-type { rx: 7px; ry: 7px; fill: #F8F9F9; stroke: #D5D9DD; stroke-width: .8px; }
+  .subgraph > rect:nth-of-type(2) { fill: none; stroke: none; }
+  .subgraph > text { font-family: "Geist Mono", ui-monospace, monospace; font-size: 10px; font-weight: 500; letter-spacing: 1.1px; text-transform: uppercase; }
+  .edge { stroke-width: .9px; }
+  .edge[data-to="Chain"] { stroke-dasharray: 2.5 3.5; }
+  .message text { font-size: 12px; }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-235278A7" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="#5278A7" stroke="#5278A7" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start-235278A7" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="#5278A7" stroke="#5278A7" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<g class="subgraph" data-id="Sources" data-label="Source evidence">
+  <rect x="10" y="42.90000000000001" width="195.474" height="179.60000000000002" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="10" y="42.90000000000001" width="195.474" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="22" y="56.90000000000001" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Source evidence</text>
+</g>
+<g class="subgraph" data-id="Delivery" data-label="Delivery">
+  <rect x="664.587" y="10" width="217.70399999999998" height="245.40000000000003" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="664.587" y="10" width="217.70399999999998" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="676.587" y="24" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Delivery</text>
+</g>
+<polyline class="edge" data-from="Claims" data-to="Policy" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="424.883,146.70000000000002 448.883,146.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Property" data-to="Claims" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="179.841,113.80000000000001 217.29049999999998,113.80000000000001 217.29049999999998,146.70000000000002 235.474,146.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Consumer" data-to="Claims" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="199.10699999999997,179.60000000000002 217.29049999999998,179.60000000000002 217.29049999999998,146.70000000000002 235.474,146.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Policy" data-to="Public" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="634.587,133.25 646.587,133.25 646.587,80.9 680.587,80.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Policy" data-to="Private" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="634.587,146.70000000000002 680.587,146.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Policy" data-to="Chain" data-style="dotted" data-arrow-start="false" data-arrow-end="true" points="634.587,160.15 646.587,160.15 646.587,212.50000000000003 680.587,212.50000000000003" fill="none" stroke="#5278A7" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead-235278A7)" />
+<g class="node" data-id="Claims" data-label="Claims &amp; relationships
+Source and effective date" data-shape="rectangle">
+  <rect x="235.474" y="119.80000000000001" width="189.409" height="53.800000000000004" rx="0" ry="0" fill="#F3F4F5" stroke="#A9B0B7" stroke-width="0.75" />
+  <text x="330.1785" y="146.70000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="#1B1F23"><tspan x="330.1785" dy="-3.9000000000000012">Claims &amp; relationships</tspan><tspan x="330.1785" dy="16.900000000000002">Source and effective date</tspan></text>
+</g>
+<g class="node" data-id="Policy" data-label="Disclosure policy
+Case, purpose, recipient" data-shape="rectangle">
+  <rect x="448.883" y="119.80000000000001" width="185.70399999999998" height="53.800000000000004" rx="0" ry="0" fill="#F3F4F5" stroke="#A9B0B7" stroke-width="0.75" />
+  <text x="541.735" y="146.70000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="#1B1F23"><tspan x="541.735" dy="-3.9000000000000012">Disclosure policy</tspan><tspan x="541.735" dy="16.900000000000002">Case, purpose, recipient</tspan></text>
+</g>
+<g class="node" data-id="Property" data-label="Permits &amp; parcels
+Property" data-shape="rectangle">
+  <rect x="35.63299999999998" y="86.9" width="144.20800000000003" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="107.737" y="113.80000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="107.737" dy="-3.9000000000000012">Permits &amp; parcels</tspan><tspan x="107.737" dy="16.900000000000002">Property</tspan></text>
+</g>
+<g class="node" data-id="Consumer" data-label="Activity &amp; credentials
+Consumer" data-shape="rectangle">
+  <rect x="35.63299999999998" y="152.70000000000002" width="163.474" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="117.36999999999998" y="179.60000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="117.36999999999998" dy="-3.9000000000000012">Activity &amp; credentials</tspan><tspan x="117.36999999999998" dy="16.900000000000002">Consumer</tspan></text>
+</g>
+<g class="node" data-id="Public" data-label="Public lookup
+Published property facts" data-shape="rectangle">
+  <rect x="680.587" y="54" width="185.70399999999998" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="773.439" y="80.9" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="773.439" dy="-3.9000000000000012">Public lookup</tspan><tspan x="773.439" dy="16.900000000000002">Published property facts</tspan></text>
+</g>
+<g class="node" data-id="Private" data-label="Approved case
+Scoped disclosure" data-shape="rectangle">
+  <rect x="680.587" y="119.80000000000001" width="153.841" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="757.5074999999999" y="146.70000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="757.5074999999999" dy="-3.9000000000000012">Approved case</tspan><tspan x="757.5074999999999" dy="16.900000000000002">Scoped disclosure</tspan></text>
+</g>
+<g class="node" data-id="Chain" data-label="Batch proof
+On-chain commitment" data-shape="rectangle">
+  <rect x="680.587" y="185.60000000000002" width="161.992" height="53.800000000000004" rx="0" ry="0" fill="#F1F6FE" stroke="#9BB2D1" stroke-width="0.75" />
+  <text x="761.583" y="212.50000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="#2C5687"><tspan x="761.583" dy="-3.9000000000000012">Batch proof</tspan><tspan x="761.583" dy="16.900000000000002">On-chain commitment</tspan></text>
+</g>
+</svg>

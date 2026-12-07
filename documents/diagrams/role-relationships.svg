@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364.0025 310.5" width="364.0025" height="310.5" style="--bg:#fcfcfb;--fg:#242a30;--line:#646f78;--accent:#41677d;--muted:#4c575f;--surface:#f4f6f7;--border:#87949e">
+<style>
+  text { font-family: 'Geist', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="A" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="209.6325,53.900000000000006 209.6325,75.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="209.6325,112.80000000000001 209.6325,124.80000000000001 138.809,124.80000000000001 138.809,136.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="209.6325,112.80000000000001 209.6325,124.80000000000001 280.456,124.80000000000001 280.456,196.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="E" data-style="dotted" data-arrow-start="false" data-arrow-end="true" points="138.80899999999997,173.70000000000002 138.80899999999997,196.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E" data-to="F" data-style="dotted" data-arrow-start="false" data-arrow-end="true" points="138.80899999999997,233.60000000000002 138.80899999999997,245.10000000000002 70.20849999999999,245.10000000000002 70.20849999999999,256.6" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E" data-to="G" data-style="dotted" data-arrow-start="false" data-arrow-end="true" points="138.80899999999997,233.60000000000002 138.80899999999997,245.10000000000002 207.40949999999998,245.10000000000002 207.40949999999998,256.6" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<g class="node" data-id="A" data-label="Property A" data-shape="rectangle">
+  <rect x="156.42399999999998" y="17" width="106.41699999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="209.63249999999996" y="35.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Property A</text>
+</g>
+<g class="node" data-id="B" data-label="Inspection" data-shape="rectangle">
+  <rect x="158.2765" y="75.9" width="102.712" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="209.6325" y="94.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Inspection</text>
+</g>
+<g class="node" data-id="C" data-label="Inspector role" data-shape="rectangle">
+  <rect x="76.70849999999999" y="136.8" width="124.20100000000001" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="138.809" y="155.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Inspector role</text>
+</g>
+<g class="node" data-id="D" data-label="Report revision" data-shape="rectangle">
+  <rect x="213.90949999999998" y="196.70000000000002" width="133.09300000000002" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="280.456" y="215.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Report revision</text>
+</g>
+<g class="node" data-id="E" data-label="Person B" data-shape="rectangle">
+  <rect x="90.04649999999998" y="196.70000000000002" width="97.525" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="138.80899999999997" y="215.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Person B</text>
+</g>
+<g class="node" data-id="F" data-label="Property B" data-shape="rectangle">
+  <rect x="17" y="256.6" width="106.41699999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="70.20849999999999" y="275.05" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Property B</text>
+</g>
+<g class="node" data-id="G" data-label="Consumer profile" data-shape="rectangle">
+  <rect x="136.41699999999997" y="256.6" width="141.985" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="207.40949999999998" y="275.05" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Consumer profile</text>
+</g>
+</svg>

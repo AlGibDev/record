@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 396.178 312.5" width="396.178" height="312.5" style="--bg:#fcfcfb;--fg:#242a30;--line:#646f78;--accent:#41677d;--muted:#4c575f;--surface:#f4f6f7;--border:#87949e">
+<style>
+  text { font-family: 'Geist', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="A" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="217.86291666666665,53.900000000000006 217.86291666666665,65.9 121.41316666666665,65.9 121.41316666666665,77.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="121.41316666666667,114.80000000000001 121.41316666666667,136.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="121.41316666666667,173.70000000000002 121.41316666666667,185.70000000000002 94.291,185.70000000000002 94.291,197.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="217.86291666666665,53.900000000000006 217.86291666666665,65.9 281.88,65.9 281.88,197.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="121.41316666666667,173.70000000000002 121.41316666666667,185.70000000000002 281.88,185.70000000000002 281.88,197.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="94.291,234.60000000000002 94.291,246.60000000000002 188.08549999999997,246.60000000000002 188.08549999999997,258.6" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="281.88,234.60000000000002 281.88,246.60000000000002 188.08549999999997,246.60000000000002 188.08549999999997,258.6" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="node" data-id="A" data-label="Exact signed bytes" data-shape="rectangle">
+  <rect x="141.31291666666664" y="17" width="153.10000000000002" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="217.86291666666665" y="35.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Exact signed bytes</text>
+</g>
+<g class="node" data-id="B" data-label="Hash with random salt" data-shape="rectangle">
+  <rect x="37.823666666666675" y="77.9" width="167.17899999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="121.41316666666665" y="96.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Hash with random salt</text>
+</g>
+<g class="node" data-id="C" data-label="Ordered Merkle tree" data-shape="rectangle">
+  <rect x="40.04666666666665" y="136.8" width="162.73300000000003" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="121.41316666666667" y="155.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Ordered Merkle tree</text>
+</g>
+<g class="node" data-id="D" data-label="Public registry root" data-shape="rectangle">
+  <rect x="17" y="197.70000000000002" width="154.582" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="94.291" y="216.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Public registry root</text>
+</g>
+<g class="node" data-id="E" data-label="Authorized proof package" data-shape="rectangle">
+  <rect x="184.582" y="197.70000000000002" width="194.59599999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="281.88" y="216.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Authorized proof package</text>
+</g>
+<g class="node" data-id="F" data-label="Independent verifier" data-shape="rectangle">
+  <rect x="108.20099999999998" y="258.6" width="159.769" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="188.08549999999997" y="277.05" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Independent verifier</text>
+</g>
+</svg>
