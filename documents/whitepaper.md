@@ -8,6 +8,8 @@ Replacing six windows creates a quote, financing and payment decisions, a record
 
 Record is a proposed protocol for connecting those facts and sharing them for a specific purpose. A property profile describes a home and its history. A consumer profile describes a person’s authorized activity and roles. The project connects both profiles while keeping each recipient’s access scoped to its own case.
 
+The first test is whether a manufacturer can register a warranty from the installer’s signed record and spare the homeowner another request for the same evidence.
+
 > [!NOTE] Proposal status
 >
 > The project, participants and amounts in this paper are illustrative. The pilot would test the workflow with independent providers.
@@ -16,7 +18,7 @@ Record is a proposed protocol for connecting those facts and sharing them for a 
 
 In an illustrative $12,000 window replacement, the homeowner shares the work scope and measurements with an installer and accepts a specific quote version. The homeowner applies for equity financing through the lender. Record distinguishes the lender’s approval, funds becoming available, and the installer being paid. If the scope or price changes, the homeowner approves the revised work and any additional funding before it proceeds.
 
-The installer signs a completion record identifying the installed products and the work performed. The payment provider confirms settlement separately. With the homeowner’s authorization, a manufacturer can use the signed record to register a warranty. The manufacturer’s own warranty statement can then be added to the home history. Eligible installation and warranty evidence can follow the home to its next owner under the applicable terms and sharing rules.
+The installer signs a completion record identifying the installed products and the work performed. The payment provider confirms settlement separately. With the homeowner’s authorization, the manufacturer receives the installed models and counts, the work date, and enough information to tie the installation to the home. The manufacturer decides whether to register the warranty and issues its own statement. Eligible installation and warranty evidence can follow the home through an authorized transfer. The previous owner’s financing and personal records remain private.
 
 | Who needs the record | What they can see |
 | --- | --- |
@@ -30,6 +32,15 @@ If damaged framing adds $900, Record keeps the original $12,000 agreement and lo
 
 Equity gives the first project a reason to bring together the property, the work and the money. The next provider tests whether the evidence is worth keeping.
 
+## What prior projects teach us
+
+- **ProofChain and ReCheck Green Box.** ProofChain describes a home history built from statements signed by the parties responsible for the work or observation. ReCheck built a logbook that brings together documents, maintenance records, and sensor readings. Record combines those ideas in a private home history that preserves each statement alongside its source and supporting evidence. [ProofChain design](https://proofchain.world/how-it-works) · [ReCheck project summary](https://recheck.io/blog/events/digital-building-logbook-for-buildings)
+- **Commonlands.** CARE’s Uganda pilot connected community-verified land and identity evidence to a microfinance partner’s lending workflow. Record borrows the order of operations. Start with one recipient, agree up front whose evidence it will accept and what decision it will support, then test the handoff in that workflow. [CARE pilot brief](https://data.unhcr.org/en/documents/details/111023) · [Commonlands verification](https://commonlands.org/legal)
+- **Figure and Provenance.** Figure uses a blockchain-backed registry to track loan ownership and servicing rights in production. For Record’s pilot, the capital provider keeps the loan and its ledger. Record carries the funding and payment status needed to coordinate the work. [Figure 2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/2064124/000206412426000009/figr-20251231.htm)
+- **FinClusive, Verida, and cheqd.** The partners announced reusable identity and business verification credentials with private sharing and current status checks. Record applies that pattern to a specific case, where the holder approves a disclosure and the recipient checks issuer status under its own policy. [Credential launch announcement](https://cheqd.io/blog/introducing-the-first-regulatory-compliant-reusable-kyc-kyb-digital-credential-solution/)
+
+The precedents range from published designs to field pilots and production systems. Record’s pilot tests whether these ideas can support a single handoff from equity-funded work to a manufacturer’s warranty decision. [Precedents review](precedents.md)
+
 ## How the protocol works
 
 A **property profile** connects parcels, buildings, units, components, and their histories. Ownership and occupancy are dated relationships. An address helps find a property, and local identifiers and geography help resolve which property it is. Installed products can change while the underlying component, such as a window opening, keeps its history.
@@ -38,11 +49,11 @@ A **consumer profile** connects activity, purchases, preferences, and credential
 
 A **claim** records what a source stated or observed, when it applied, and what supports it. A permit shows what the authority recorded. A listing carries the seller’s or agent’s description. An estimate retains its method and date. An issuer-signed statement lets a recipient check the source directly. Conflicting claims keep their provenance, and a correction preserves the earlier statement as history while updating its status.
 
-A homeowner’s tape measurement may be enough for a budget estimate. Fabrication calls for the installer’s dated site measurement. Record retains the methods and units for both, and the accepted quote points to the specific revision it used.
+A homeowner’s tape measurement can support a budget estimate. A site-measured quote requires the installer’s dated measurements, with units, method, and applicable tolerance. If the installer corrects an opening from 914 mm to 900 mm, Record flags the product selection that used the earlier measurement. An open quote goes back for review before acceptance. A signed agreement stays on file with the measurement revision it used. A change to the work or price requires an approved amendment.
 
-If the installer corrects a site measurement, Record flags the product selection and any quote that relied on the earlier measurement. The accepted agreement stays on record, and the homeowner approves a revision if the correction changes the work or price.
+A versioned request defines the purpose, required fields, acceptable sources, and freshness. The homeowner or authorized operator can see whether the case is ready, which required evidence is missing, or whether readiness is unknown because a source’s status is unavailable or a conflict needs review. Record evaluates readiness against the relevant revisions in PostgreSQL. Release requires its own authorization and a fresh check of source status. [Evidence readiness and corrections](https://algibdev.github.io/record/read/evidence/)
 
-A versioned request spells out the recipient’s purpose, required fields, acceptable sources and freshness. The recipient gets a dated snapshot of the evidence the holder approved, with any gaps identified. Revocation ends future retrieval through Record. The audit record preserves what was delivered under the applicable retention rules.
+A disclosure binds the recipient and case to the approved evidence revisions under the subject’s authority and the source’s sharing terms. The recipient gets a dated snapshot with the approved evidence and any gaps it is allowed to see. A corrected package requires fresh approval. Revoking a grant blocks new delivery and future retrieval through Record. The audit record preserves what was delivered under the applicable retention rules.
 
 The same exchange can support a mortgage application with property, income, and asset evidence, or a narrower identity check with a reusable credential and a current issuer status. Each takes its fields from the relevant records under its own policy. Consumer search, shopping, and social activity support the person’s private experience and stay outside mortgage and identity-check requests.
 
@@ -52,7 +63,9 @@ Record keeps profiles, evidence, permissions and the project ledger in a private
 
 For independent publication proof, Record gives each eligible signed receipt a random salt and commits to the batch with a Merkle root. The public registry receives the root and technical metadata. Addresses, identities, loan details, prices, files and permissions stay off-chain.
 
-A recipient checks who signed the statement, whether it is still current, and whether those exact signed bytes appeared in the batch. Each check answers a different question. The recipient still decides whether the issuer and the evidence meet its requirements.
+An authorized recipient receives the signed statement and, for a published receipt, its salt and inclusion path. The signature establishes which key signed the statement. A current status check establishes whether the issuer still stands behind it. The recipient checks the inclusion path against the public root to establish that those exact signed bytes were committed by the time the batch was published. A corrected statement can retain valid historical inclusion. When current status cannot be established, the verifier reports it as unknown. The recipient decides whether the issuer is authorized for the claim and whether the evidence meets its requirements.
+
+Sharing the same signed receipt across cases lets recipients link those cases. Where that matters, the issuer can sign a statement scoped to the new purpose, with its own salt and proof if published. [Blockchain specification](chain.md)
 
 ```mermaid
 %% evidence-publication | An issuer signs a statement. A named recipient gets approved evidence and an inclusion path, while the public registry receives a batch root.
@@ -72,4 +85,8 @@ With permission, a completed installation can become evidence for maintenance, a
 
 A service-area summary needs a clear time window and known coverage. Precise dates, small areas or unusual work can reveal a household, so the pilot would review which groups to combine, delay or withhold.
 
-The pilot brings together one installer, one capital provider, and one independent recipient in one service area. It measures how many projects complete, how often they produce a usable signed record, and whether a second organization can accept that record in place of asking for the same evidence again. The commercial hypothesis is that partners will pay for maintained integrations and evidence they can use in their own workflows, while the exchange format stays open.
+## What the pilot must prove
+
+The pilot brings together one installer, one capital provider, and one independent manufacturer in one service area. Before the first job, the manufacturer states which issuers, fields, and status checks it requires for warranty registration. The pilot counts jobs started and completed, usable signed statements, approved deliveries, and warranty registrations that used the statement in place of collecting the same evidence again. Record tracks repeat requests and their reasons, time to an actionable quote, and time from correction to review.
+
+The pilot rehearses a measurement correction and a grant revoked before release. It begins with private signed records and checks whether the manufacturer can complete registration with them. The commercial hypothesis is that partners will pay for maintained integrations and evidence they can use in their own workflows, while the exchange format stays open. [First-build scope](build.md)
