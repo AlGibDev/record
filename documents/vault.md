@@ -1,4 +1,4 @@
-# Record property vault and permanent on-chain identity
+# Record property vault and identity
 
 *Proposed protocol · December 2026 · Synthetic examples*
 
@@ -6,11 +6,13 @@ A buyer moves in and discovers a leak around one of six replacement windows. The
 
 With Record, the buyer would find the existing property, prove their authority, register a fresh key and request the eligible installation record. If the file cannot be recovered, the buyer can still control the vault and ask the manufacturer to reissue evidence. The previous owner’s loan application stays private throughout.
 
-**The home keeps its identity. Each controller keeps their own private keys.** A sale changes who can authorize future use. The issuer decides whether a warranty transfers. A court or land authority can resolve a title question outside Record.
+**The home keeps its identity. Each controller keeps their own private keys.** A sale changes who can authorize future use. The terms for each product determine what coverage continues and what the buyer must do. The manufacturer assesses the request. A court or land authority can resolve a title question outside Record.
 
 > [!NOTE] Scope of the proposal
 >
 > These are design and test requirements. The examples use fictional homes, approvals and keys. The proposed registry tracks control of a Record vault. It has no power to convey real estate, settle a loan or resolve a legal dispute.
+
+**What the evidence supports.** [ReCheck](https://recheck.io/blog/events/digital-building-logbook-for-buildings) describes a transferable building logbook. [HM Land Registry](https://hmlandregistry.blog.gov.uk/2019/05/24/could-blockchain-be-the-future-of-the-property-market/) replayed a completed sale. [Commonlands](https://commonlands.org/legal#appendix-d) documents how to verify a land certificate against a published hash. Each answers a different question. The [precedents reviewed](precedents.md#what-the-vault-must-demonstrate) leave the full missing-seller case unproven. Record must show that a verified buyer can recover eligible evidence while the seller’s private history remains undiscoverable.
 
 ## One home across two owners
 
@@ -32,18 +34,21 @@ flowchart TB
 
 **What an outsider sees.** A person with the registry reference can check the current version and verify a presented public key against its commitment. A public property search can separately show permitted facts with sources and coverage dates. Neither view lists private files, applicants, requests or recovery contacts.
 
-### Six handoff scenarios
+### Compare the outcomes
+
+Choose a transfer, control claim, recovery or warranty case. The examples show the reviewer’s reasoning alongside the buyer’s permitted result. A real buyer sees only their own case and authorized items.
 
 | Scenario | Current control | What the buyer can do |
 | --- | --- | --- |
 | Before sale | Seller at v7 | See public facts. A due diligence package requires a separate, expiring grant. |
 | Normal closing | Buyer at v8 after finality | Use approved property records released to the new encryption key. Create fresh grants. |
 | Sale canceled | Seller remains at v7 | Pending handoff expires. Destroy staged access and revoke transaction-specific invitations. |
+| Cancellation after submission | Last confirmed v7, outcome pending | Neither party can obtain protected files. If v8 finalizes under dispute, the hold follows it. |
 | Missed transfer | v7 remains recorded, sensitive actions held after a verified signal | Submit evidence privately and track review. No access to protected records yet. |
 | Disputed claim | v7 under review | Respond to challenges. Neither side can bypass the hold by submitting another request. |
 | Claim approved | Buyer at v8 after finality | Start new work immediately. Recover eligible files where possible and request reissue for the rest. |
 
-The last two successful paths are alternatives. Starting from v7, at most one can produce v8. A later correction requires another authorized version.
+A normal closing and an approved control claim are alternative paths. Starting from v7, at most one can produce v8. A later correction requires another authorized version.
 
 ## Identity, vault and exchange
 
@@ -90,18 +95,22 @@ The proposed **property registry** records identity and control over time. **Rec
 | `policyCommitment` | Binds the accepted rules and authorized decision makers to a version. Private evidence and trustee contact details stay off-chain. |
 | `status` and `lineageCommitment` | Minimal lifecycle state such as active or retired, and an optional commitment to validated succession edges. Keep claim reasons and the detailed graph private. |
 
-A resolver answers a lookup by registry and property ID with the finalized checkpoint, descriptor, version and proof. Verify the trusted chain, contract, domain, key purpose and commitment independently. A verifier can validate a historical signature against the then-effective binding while refusing the same key for a fresh disclosure. Unknown freshness yields **unknown** for current authority.
+A resolver answers a lookup by registry and property ID with the finalized checkpoint, descriptor, version and proof. Verify the trusted chain, contract, domain, key purpose and commitment independently. A historical check needs the key binding then in force and trustworthy timing evidence. A retired key cannot authorize a fresh disclosure. Unknown freshness yields **unknown** for current authority.
 
 Never publish addresses, owner identities, household links, grants, claim submissions, custody details, document URLs, financial data, unsalted document hashes or a per-home document inventory. Keep evidence roots in separate salted batches. Use independent property keys, recipient aliases and a submitting service to reduce easy linkage. Persistent IDs, timing, reused keys, fees and public events can still correlate households. Inspect transaction inputs and logs as well as state. Block live rollout if those risks are unacceptable.
 
+### Check a historical signature
+
+Suppose a key was retired on June 1. A signature first seen on June 5 carries a May 12 date. That date alone cannot establish when the signature was made. A trusted May 14 receipt over those exact signed bytes can establish an upper bound. Check whether the available evidence places signing within the accepted key interval, including any reported compromise. Report historical authority as unknown if timing remains ambiguous. Check current status separately. [DID Core §9.8](https://www.w3.org/TR/did-core/#verification-method-revocation) and [RFC 3161](https://www.rfc-editor.org/rfc/rfc3161.html#section-1) explain these limits.
+
 ### Change one version at a time
 
-Each signed transition binds the registry domain, property ID, action, expected version and state digest, next controller or lineage commitment, policy version, one-use operation ID and expiry. Keep the evidence bundle private. The registry enforces the applicable signer set and version. A service submitting a transaction cannot authorize it alone.
+Each signed transition binds the registry domain, property ID, action, expected version and state digest, next controller or lineage commitment, both destination key bindings and a salted commitment to the approved manifest where applicable, policy version, one-use operation ID and expiry. Keep the evidence bundle private. The registry enforces the applicable signer set and version. A service submitting a transaction cannot authorize it alone.
 
 - Record reserves the transition, persists its audit entry and queues an opaque operation reference together. Place a hold before a verified change can invalidate authority.
 - An identical retry returns the saved outcome after authorization. Reject changed input under the same ID. Competing transitions from the same version cannot both succeed.
 - Track submitted, observed, finalized and applied separately. On timeout or reorganization, reconcile the canonical transaction and registry state before resubmission. Keep sensitive reads and changes on hold during disagreement.
-- Once finalized, apply the new controller, invalidate previous grants and sessions, advance the local version and enqueue eligible recovery tasks in one private transaction. Recovery can finish later. A crash between chain and application leaves work pending and resumable.
+- Once finalized, record the new binding, advance the local version and invalidate previous grants and sessions in one private transaction. Preserve all active holds. Activate the new role and queue recovery only when permitted. Recovery can finish later. A crash between chain and application leaves work pending and resumable.
 - Private projects that have independent current authority can continue during an outage. Block any release that depends on an unconfirmed change or stale evidence. Never open a second writable registry as an outage workaround.
 
 A migration requires a reviewed, signed checkpoint of the old registry, a single activation boundary and a verifiable mapping to the new deployment. Retain the original namespace and history. Permanence is an operational commitment to preserving the mapping, keys for verification, proofs and readable archives.
@@ -119,15 +128,28 @@ flowchart TB
     D -->|Canceled| E["Expire invitation"]
     D -->|Pending| F["Wait for evidence"]
     D -->|Verified| G["Hold and submit v8"]
-    G --> H["Confirm and retire v7"]
-    H --> I["Release eligible keys"]
+    G --> H{"Final and clear?"}
+    H -->|Conflict| J["Hold both parties"]
+    H -->|Yes| I["Apply v8 and check each file"]
 ```
 
-1. **Prepare.** Verify all required sellers or representatives and collect buyer key proofs. Sign the exact manifest of eligible revisions, exceptions, expiry, target keys and current version. Recheck changed evidence before closing.
+1. **Prepare.** Verify all required sellers or representatives and collect buyer key proofs. Have the required sellers and buyer sign the same manifest of eligible revisions, exceptions, expiry, target keys and current version. Display material terms before signing. A changed target, scope, policy or revision requires fresh approval.
 2. **Confirm the event.** An approved source independently confirms the closing and effective authority under the local policy. Payment, a signed offer or a wallet signature alone cannot trigger the handoff. If closing fails before submission, expire the invitation and discard staged material.
 3. **Cut over.** Pause sensitive actions, reconcile the registry change and commit the new authority. Invalidate seller sessions, delegations, pending invitations, retrieval links and outstanding grants tied to the old role. Preserve prior decisions and the seller’s separate personal account.
 4. **Deliver.** Release eligible wrapped keys to the buyer only after finalization and current approval. Issue an itemized receipt of available, restricted, pending and unavailable property records. Never reveal the existence of excluded personal files in that receipt.
 5. **Resume.** The buyer grants the manufacturer access to the signed installation evidence for a new case. The manufacturer checks its policy and issues a new decision. A reversal after finality needs independent review and a new recorded transition.
+
+### When cancellation arrives late
+
+At 10 a.m. the closing professional confirms the transfer. Record submits the signed change from v7 to v8. At 10:04 a.m. the professional reports a conflicting order. Record immediately holds both parties’ sensitive actions. A private cancellation cannot recall a transaction already in flight.
+
+| Registry outcome | Required action |
+| --- | --- |
+| Unknown or reorganized | Keep the hold and reconcile the same operation. Never infer failure from a timeout. |
+| v7 remains final | Prove that the submitted authorization can no longer execute. Verify current authority and clear each applicable hold before resuming. |
+| v8 finalizes during review | Record v8 and retire v7 grants. Block activation, key release and disclosure until independent review. Confirm v8 under fresh authority or correct it at v9. |
+
+Immediately before delivery, check the current role, binding, policy, hold set, grant, evidence status and destination key as applicable. Serialize this decision with changes to those inputs. A worker queued before the dispute receives no exception. See [OWASP transaction authorization](https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html) and the [registry comparison](chain.md#what-the-registry-must-prove).
 
 ## Claim a home without a handoff
 
@@ -148,6 +170,16 @@ flowchart TB
     I --> J["Assess files individually"]
 ```
 
+### Who can decide
+
+Choose one jurisdiction and document which events establish authority there. [The CFPB’s US closing example](https://www.consumerfinance.gov/ask-cfpb/im-about-to-close-on-a-real-estate-purchase-transaction-with-a-mortgage-what-can-expect-in-the-mortgage-closing-process-en-1905/) distinguishes payment, deed and recording. [HM Land Registry’s requirement 4](https://www.gov.uk/government/publications/encouraging-the-use-of-digital-technology-in-identity-verification-pg81/practice-guide-81-encouraging-the-use-of-digital-technology-in-identity-verification) illustrates checking the connection between a transferor and a property in England and Wales. These examples inform the questions a local partner must answer.
+
+For each action, version the accepted sources, independent verification method, effective event, freshness limit, capacity, signer combinations, review quorum, conflicts, notice routes and appeal owner. Test the following policy on fictional homes only.
+
+- **First enrollment.** Two people request the same unit using different address formats. Resolve both against the same source binding. Verify authority as rigorously as for a handoff. Arrival order gives neither applicant priority.
+- **Joint ownership.** Both owners must approve this example sale. A single owner may request a repair quote. An expired representative appointment cannot supply the second approval.
+- **Contested succession.** Two unconflicted reviewers must agree in this fixture. A different reviewer hears an appeal. A custodian who can assist with decryption has no vote on control.
+
 ### Review and appeal
 
 | Stage | Required action | Access while pending |
@@ -158,6 +190,10 @@ flowchart TB
 | Decision | Require independent reviewers under the active policy. Exclude the claimant and conflicted reviewers. Record evidence versions, reasons, decision expiry and appeal route. | Keep contested or uncertain cases under review. A timer can escalate, never approve. |
 | Approval | Recheck authority, restrictions, expected version and fresh key possession. Use the authorized succession path even without the old signer. | Only a finalized, applied change enables new grants. An approval alone cannot decrypt an old file. |
 | Denial or appeal | Give a reason and route to supply corrected evidence. Reassess other holds before restoring access. Reopen a finalized mistake as a new reviewed transition. | No automatic reinstatement of compromised keys or expired grants. Preserve the decision trail. |
+
+Give each hold a scope, owner, next review date, escalation deadline and release decision. A claimant can respond during a hold. If two independently verified conflicts exist, denying one leaves the other in force. Escalate unsafe notice, suspected coercion and failed delivery to a trained reviewer without exposing another party’s address.
+
+Record the effective event and the time Record first verified it. If a Monday sale comes to light on Thursday, identify intervening disclosures for incident review. Measure that delay separately from releases after the hold. A later decision cannot retract a delivered copy.
 
 Choose accepted evidence, notice intervals, review quorum and appeals with local partners before use. A recorder entry, title professional or closing attorney may supply evidence where appropriate. Record defers unresolved ownership questions to the competent authority.
 
@@ -171,6 +207,8 @@ Choose accepted evidence, notice intervals, review quorum and appeals with local
 | Competing claims, suspected fraud or wrong unit | Preserve evidence, restrict affected operations after corroboration and route to independent review. Do not choose the first submission by default. |
 
 ## Recover keys and records separately
+
+For a lost device, verify continuity of the same role, retire the lost credential, bind a replacement and notify a previously verified channel. A help desk cannot redirect both notices and decryption to a new destination on the strength of one reset. Offer an accessible dispute route. [NIST identity proofing and redress](https://pages.nist.gov/800-63-4/sp800-63a.html) and [NIST account recovery and notices](https://pages.nist.gov/800-63-4/sp800-63b.html) inform this policy.
 
 A homeowner can regain the ability to sign future requests while an old file remains encrypted. Report **controller restored** and **files recovered** separately. Recovery replaces a signing credential. No reviewer retrieves the former owner’s signing secret.
 
@@ -207,6 +245,18 @@ flowchart TB
 
 The two-of-three example is a test assumption. It requires a reviewed threshold design, custody separation, compromise response, replacement and restore drills before any real use. Document which client or service can access plaintext and when. A workflow engine receives opaque references only. Prior recipients may retain copies they already downloaded.
 
+### Partial recovery at v8
+
+The buyer has authority to start a new project. The recovery service evaluates three eligible revisions independently.
+
+| Revision | Evidence of recovery | Buyer receipt |
+| --- | --- | --- |
+| Survey 3 | Two independent custodians approve. Decryption and integrity checks pass. | Recovered |
+| Installation 1 | One valid approval, one revoked custodian and one unavailable. | Pending a second valid approval or an alternative source |
+| Site drawing 2 | No usable envelope and no source able to reissue. | Unavailable |
+
+Test who controls each custodian’s administrators and who can see plaintext. Two accounts under one administrator cannot demonstrate independence. Restore an older backup and verify that revoked participants and obsolete keys remain ineligible. If the home sells again before the installation job finishes, the v8 worker stops. A new request at v9 needs a fresh decision and recipient key.
+
 ### What travels with the home
 
 | Record | Seller participates | Approved claim without seller |
@@ -214,11 +264,26 @@ The two-of-three example is a test assumption. It requires a reviewed threshold 
 | Published permit | Public under source rules | Same public view |
 | Transferable survey or installation record | Approved revision rewrapped for the buyer | Recover only if eligible and enrolled, otherwise request reissue |
 | Warranty | Share permitted evidence and seek issuer confirmation | Same issuer decision required even with recovered evidence |
-| Eligible file without a recovery envelope | Seller may authorize release while the original key works | Remains encrypted unless another authorized key path exists |
+| Eligible file without a recovery envelope | Seller may stage a release before cutover while the original key works | Remains encrypted unless another authorized key path exists |
 | Seller’s loan, identity, tax and payment files | Excluded | Excluded |
 | Old grants, invitations and delegations | End at cutover | End at cutover |
 
 For a document mixing household details with property facts, ask the issuer for a minimized attestation. A new owner cannot inherit the original personal file through a property classification.
+
+## When a warranty follows the home
+
+The product terms determine whether coverage continues. Opening a file, registering a product, transferring coverage and approving a repair are four separate outcomes. Identify the affected opening, product, component, purchase date, installation date and applicable terms edition before giving an answer.
+
+| Published terms | Consequence for the buyer |
+| --- | --- |
+| [Andersen E-Series, February 2015 edition](https://www.andersenwindows.com/-/media/Project/AndersenCorporation/AndersenWindows/AndersenWindows/files/technical-docs/warranty/warranty-windows-patiodoorsincludingstormwatch--e-series-9060302-feb2015.pdf#page=3) provides for transfer on a qualifying sale. Covered factory glazing and hardware have respective 20-year and 10-year terms from retail purchase. | A sale after 12 years leaves eight years on the illustrated glass term. The hardware term has elapsed. A leak still needs a defect assessment under the applicable exclusions. |
+| [Simonton replacement warranty, residential 5500 example](https://www.simonton.com/wp-content/uploads/Widen%20Assets/Documents/SIM25_Replacement-Warranty_7106249991101_MS_IMG_WEB-SPREAD.pdf#page=3) allows one transfer by the original residential holder for specified coverage. It requires notice within 30 days of the ownership change, the online transfer form and the product order number. | Check the transfer history. Count from the ownership change even if Record approves the buyer weeks later. Keep proof of submission and the response. |
+
+These editions illustrate two policies. Confirm the actual terms with the manufacturer for every product and case. A replacement sash may have a different history from the other five windows.
+
+**Day 29 of a disputed handoff.** The buyer has a copy of the terms. Direct them to the manufacturer with their own documents. The dispute stays open. When a claimant lacks access, show general guidance only. A personalized deadline requires authorized evidence of the terms and dates. Record cannot extend it.
+
+**The installer has closed.** The buyer recovers the signed installation but the last signed status has expired. Show “File readable. Current installer status unknown.” Block standard delivery. The manufacturer may accept its own registration lookup, a designated successor’s statement or a new inspection. Use a separately authorized case with its own source and outcome. If no alternative qualifies, leave the case unresolved. See [evidence decisions](evidence.md#warranty-decisions-after-a-sale).
 
 ## Property lineage
 
@@ -283,22 +348,34 @@ Build the private warranty exchange and the synthetic registry demonstration as 
 | 4. Recovery and lineage | Exercise seller release, adequate and inadequate custody, absent backup, reissue, splits, merges, rebuilds and units. | All eligible test files with a valid key path open correctly. Every unavailable file is accounted for. No automatic cross-subject access. |
 | 5. Independent review | Test fault recovery, metadata leakage and four project types. Compare with the private exchange baseline. | Reproducible results, failure log, privacy review and separate decisions for the registry, batch proof and live pilot. |
 
+### Failure cases to reproduce
+
+| Test | Required result |
+| --- | --- |
+| Cancellation after submission followed by finality | Both parties remain blocked until review. The confirmed version is recorded. |
+| Denied claim with a second hold | Remaining hold persists. A stale approval fails after policy or key change. |
+| Three-day reporting delay | Intervening releases are traceable. The measured delay starts at the effective event. |
+| Resale during recovery | No v8 job releases to either party at v9. |
+| Closed installer and expired status | Standard delivery stays blocked even if the file opens. Any alternative has independent provenance. |
+| Corrected unit or split parcel | Preserve historical context. Reassess dependent cases without copying grants. |
+| Added private seller file | Buyer output, counts, errors and notifications stay identical. No per-home public event reveals the addition. |
+
 ### Proposed success measures
 
 | Check | Target and denominator |
 | --- | --- |
 | Authority | Run at least 1,000 seeded races among release, revocation, disputed holds, sale and recovery. Zero unauthorized releases or double successors at the same version. |
 | Reliability | At least 100 interruptions at each boundary before submission, after chain acceptance and before local application. Zero duplicate changes. Each operation applied or visibly pending within 60 seconds of dependency restoration. |
-| Recovery | Report readable revisions divided by eligible revisions with a working key path. Target 100% in fixtures. Separately count eligible files lacking a path, reissues and failures. |
+| Recovery | Report readable revisions divided by eligible revisions with a working key path. Target 100% in fixtures. Also report readable revisions divided by all eligible revisions. Count missing paths, reissues and failures separately. |
 | Privacy | Zero prohibited fields or secrets in public state, transactions, events, workflow history, logs or recipient output. Report residual correlation risk separately. |
 | Lineage | Match every expected historical and current resolution. Reject cycles, incomplete changes and undeclared inheritance of grants. |
 | Reuse | Start all four synthetic cases and reuse one survey twice under separate grants. Measure repeat requests, skipped fields, time to a usable packet and actual recipient acceptance separately. |
 
-For every run retain fixture versions, policies, seed, independent verdicts, fault boundaries, counts and unresolved cases. Measure claim review time, challenge rate, reversals and recovery coverage without exposing claimants. Label empty cohorts unmeasured. Synthetic results cannot establish real partner adoption.
+For every run retain fixture versions, policies, seed, independent verdicts, fault boundaries, counts and unresolved cases. Measure review time, challenges, reversals and recovery coverage without exposing claimants. Report timely notices among cases requiring notice, confirmed transfers among transfer requests and unresolved cases separately from first registrations. Label empty cohorts unmeasured. Synthetic results cannot establish real partner adoption.
 
 ### Before any live deployment
 
-Decide who can register a property, which authorities can attest or override a change, how notices and appeals work, how to handle coercion, who operates recovery infrastructure and who pays for durable archival access. Select a chain, finality policy, privacy model and migration procedure only after independent legal, security and operational review. No live identity, public registry deployment or custody scheme is implied by this proposal.
+Keep live identity private until a partner demonstrates a verification benefit over the [witnessed directory](chain.md#what-the-registry-must-prove) that justifies the privacy and operating costs. Decide who can register a property, which authorities can attest or override a change, how notices and appeals work, how to handle coercion, who operates recovery infrastructure and who pays for durable archival access. Select a chain, finality policy, privacy model and migration procedure only after independent legal, security and operational review. No live identity, public registry deployment or custody scheme is implied by this proposal.
 
 ### Design references
 

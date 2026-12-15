@@ -48,6 +48,19 @@ Run the [vault acceptance suite](PROPERTY_VAULT.md#implementation-and-acceptance
 3. Prove which files can be recovered under each custody policy. Check for forbidden reads during holds, after cutover and across parcel successors.
 4. Reconcile an interrupted chain update and report recovery coverage, unresolved files and unauthorized disclosure counts separately from live warranty adoption.
 
+### Evidence required for expansion
+
+Run the [seven failure cases](PROPERTY_VAULT.md#failure-cases-to-reproduce) against both the isolated registry and the [witnessed directory](CHAIN_SPEC.md#what-the-registry-must-prove). Retain the fixture, policy version, event order, independent verdicts and reasons for every difference. Require zero double successors and zero unauthorized releases. Report the gap between effective sale and detection separately.
+
+| Measure | Denominator |
+| --- | --- |
+| Recovery coverage | Readable revisions out of all eligible revisions. Also report success among those with a working key path. Count reissues separately. |
+| Timely notice | Notices submitted on time out of cases requiring notice. Identify missing dates and unresolved deadlines explicitly. |
+| Continued coverage | Manufacturer-confirmed transfers out of all transfer requests, with pending and denied cases visible. |
+| Alternative evidence | Cases resolved by another source out of cases where standard status could not be established. Exclude them from first-registration reuse. |
+
+Mark empty groups unmeasured. A live custody trial requires an independent review and restore drill. A public identifier needs an outside verifier who demonstrates a benefit over the private directory and an acceptable privacy assessment. Neither follows from a successful warranty registration.
+
 ## Blockchain that works with an existing contract
 
 Publish the Record Anchor v1 batch commitment through the existing EAS contract. Use one resolver-free schema with \`bytes32 batchId\`, \`bytes32 root\`, \`uint64 leafCount\` and \`uint16 formatVersion\`. The publisher submits one non-revocable attestation per sealed batch with a zero-address recipient and no expiry. The export includes the attestation UID and transaction hash. [Blockchain proof format](CHAIN_SPEC.md), [EAS schema registration](https://docs.attest.org/docs/tutorials/create-a-schema)
@@ -72,6 +85,9 @@ The EAS deployments returned bytecode in the recorded Base Sepolia RPC check. Th
 - **An accepted quote expires during fabrication.** Keep the accepted agreement and its terms. Prevent a new acceptance of the expired revision. A revised scope requires a new approval under the relevant contract.
 - **The installer corrects a site measurement.** Rehearse 914 mm to 900 mm for the same opening before and after quote acceptance. Flag affected selections and quotes. Review an open quote before acceptance. Keep the signed revision and approve an amendment if work or price changes.
 - **The manufacturer cannot confirm issuer status.** Keep the case unresolved until the current status is established. Recheck before release and at the manufacturer’s decision under its status policy.
+- **The installer closes.** Recover the installation file with expired status. Block standard delivery. Try a separately approved manufacturer lookup or inspection and record the outcome.
+- **Notice is due during review.** Give general guidance while protecting the file. A buyer with their own records can contact the manufacturer directly. Preserve any authorized submission receipt.
+
 - **The payment callback arrives twice.** Store the provider event ID once per connection. Reconcile one obligation and one settlement. A timeout keeps the movement pending until the rail confirms its state.
 - **A grant is revoked before release.** Block new delivery when revocation has already committed. Preserve the exact earlier delivery under the applicable retention terms.
 - **The manufacturer requests the same evidence again.** Capture the requirement and reason in the case outcome. If the installer supersedes a claim, preserve the earlier delivery and obtain fresh approval before releasing the new revision.

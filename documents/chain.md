@@ -10,7 +10,7 @@ For the first build, publish each batch through the existing Ethereum Attestatio
 
 | Use | Proposed rail | Result |
 | --- | --- | --- |
-| Property identity | Dedicated versioned registry on an isolated chain for the vault demonstration | Resolve an opaque home ID and verify controller changes and lineage commitments. [Registry fields](vault.md#what-goes-on-chain) |
+| Property identity demonstration | Versioned registry on an isolated chain with fictional homes | Verify changes of controller and compare with a witnessed directory. [Registry fields](vault.md#what-goes-on-chain) |
 | Property evidence | EAS batch attestations, first exercised on Base Sepolia | An independent verifier can establish that a signed statement was included in a finalized batch. Homeowners can use an ordinary account. |
 | Merchant settlement | The existing payment or capital provider by default. A regulated partner can offer stablecoin settlement where appropriate. | An approved payment can release to a merchant wallet with a traceable on-chain receipt. Customer-facing order and funding logic stays the same. |
 | Loan origination, ownership and capital markets | Partner infrastructure where the equity instrument uses it. Figure’s loan registry and loan marketplace on Provenance provide a concrete precedent. | Partner identifiers link the financing agreement to the order and ledger. The capital provider maintains the loan registry. [Figure 10-Q](https://www.sec.gov/Archives/edgar/data/2064124/000162828026074112/figr-20260930.htm), [Provenance loan origination architecture](https://developer.provenance.io/docs/learn/provenance-applications/loan-origination-system-los/) |
@@ -19,9 +19,17 @@ Base Sepolia (`84532`) is the proposed interoperability test network. Base Mainn
 
 ## Property identity and control
 
-The [property vault](vault.md) uses a stable subject ID and a changing commitment to the controller’s verification keys. An authorized handoff or independently reviewed succession can advance one expected version. Test creation, cancellation before submission, competing updates, compromised keys, reorganization, retired subjects and a verifier reading the chain independently. Keep challenges and recovery decisions private.
+A [property binding](vault.md#what-goes-on-chain) associates the same subject with successive authorized keys. The registry enforces a version and signer set. Private services resolve the physical home and check legal capacity, current holds and release terms. A batch publisher, payment provider or loan servicer has no authority to change the controller.
 
-The custom batch registry described below concerns evidence inclusion only. Keep the property state machine, trust configuration and transaction history separate. A batch publisher cannot rotate a homeowner’s keys. The first private warranty pilot can run independently of both registries.
+Require explicit recipient acceptance as in [OpenZeppelin’s two-step transfer](https://docs.openzeppelin.com/contracts/5.x/access-control). The required parties sign the same manifest commitment and destination key bindings. On a compatible chain, [EIP-712](https://eips.ethereum.org/EIPS/eip-712) supplies typed signing and domain separation. Enforce expiry, single-use operation IDs and expected state separately. Reconcile [late cancellations](vault.md#when-cancellation-arrives-late) even when a local hold already exists.
+
+### What the registry must prove
+
+Run the isolated registry and a signed directory with independently witnessed checkpoints against the same synthetic history. Ask two independent readers to check the binding without the Record indexer. Include a stale checkpoint, conflicting histories, a missing descriptor, a reorganization and migration to a new operator. [RFC 9162](https://www.rfc-editor.org/rfc/rfc9162.html#section-1) describes how readers of a log can receive inconsistent views.
+
+Record detection and recovery time, costs, dependencies and what each reader can establish. Export authenticated history and restore it with a replacement reader. A valid commitment without an opening proof leaves the binding unresolved. Missing current authority or hold status blocks a protected release even when the binding verifies.
+
+Test whether sale dates, transaction inputs, funding accounts, recurring commitments or shared proofs identify the same household. Keep live identifiers private pending a demonstrated benefit to an independent verifier, acceptable residual correlation and operational review. Decide on batch publication separately.
 
 ## What lives where
 

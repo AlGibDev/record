@@ -28,6 +28,10 @@ A provider can publish its service area, work categories and availability. An ap
 
 Compare the signal with the provider’s existing site-visit-to-quote rate. Filter inputs before counting or ranking, and withhold small groups whose unusual work or narrow time window could identify a home.
 
+### Value to the next owner
+
+[HomeZada](https://www.homezada.com/faq) describes a seller or agent transferring the published portion of a home file. A harder commercial question is whether a manufacturer will accept eligible private history when the seller is unavailable. Rehearse one cooperative handoff and one [reviewed control claim](PROPERTY_VAULT.md#claim-a-home-without-a-handoff) with the same product. Ask what the manufacturer needs, how long a decision takes and whether another inspection is required. Count first registrations, subsequent transfers and service decisions separately.
+
 ## The on-chain case
 
 Figure’s loan origination system uses Provenance Blockchain for recording and managing loan assets. Its developer material describes storing underlying loan records in an encrypted object store. This is a precedent for a capital provider managing the loan asset while private material remains access-controlled. The live warranty handoff uses the private signed installer record and current issuer status. The Base Sepolia demonstration uses fictional receipts to test independent verification of publication. A partner may separately choose on-chain settlement when its payment terms and capabilities support it. Loan ownership, evidence verification, and settlement each need their own authoritative record and reconciliation path. [Provenance loan origination system](https://developer.provenance.io/docs/learn/provenance-applications/loan-origination-system-los/), [Provenance Figure loan model](https://developer.provenance.io/docs/learn/provenance-applications/loan-origination-system-los/assets/)

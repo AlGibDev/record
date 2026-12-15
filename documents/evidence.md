@@ -31,6 +31,20 @@ Test a corrected survey after a split. The permit and finance cases that depende
 
 Confirm exact requirements and freshness with the installer and the warranty recipient. The first build can record the installer’s product choice and the measurement revisions it relies on. Automated fit requires versioned supplier dimensions and tolerances. [Project model](platform.md#example-from-measurement-to-warranty) · [Signed installation statement](chain.md#equity-funded-window-replacement)
 
+## Warranty decisions after a sale
+
+Use separate cases for registration, a change of owner and a defect claim. Preserve the installation revision and link each opening to the applicable product, replacement parts and terms edition. Request order numbers, proof of purchase and dates only when the recipient requires them. [Manufacturer examples](vault.md#when-a-warranty-follows-the-home)
+
+| Case input | Readiness and action |
+| --- | --- |
+| Verified sale date and applicable notice rule, required order number absent | Missing. Show the authorized holder how to locate the number and contact the manufacturer in time. |
+| Competing dates or unresolved unit match | Unknown. Escalate the conflict. Never create a deadline from the vault approval date. |
+| Recovered installation and expired installer status | Unknown for standard delivery. A readable file and historical inclusion can still be shown under the holder’s own authority. |
+| Manufacturer accepts its own registration or a new inspection | Evaluate a separate alternative using its actual source and a fresh authorization. Preserve the original unknown result. |
+| Corrected product or replacement sash | Review the affected opening, component, terms and deadline. Retain the original delivery and reauthorize a changed package. |
+
+Keep notice submission, acknowledgement, transfer decision and service outcome distinct. A timely submission can coexist with a pending coverage decision.
+
 ## Correct a measurement
 
 Use the same stable opening reference and add a new claim revision with a link to the superseded revision. Record the issuer, collection method, units, effective time and observed time. Select the new eligible revision for current use once it meets the resolver policy. Keep the old revision available in the authorized history under the applicable retention terms.

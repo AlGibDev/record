@@ -34,9 +34,11 @@ Equity gives the first project a reason to bring together the property, the work
 
 ## The next homeowner
 
-Years later a different owner may need to prove which windows were installed. The [property vault](vault.md) keeps the home’s on-chain identifier stable across that sale. The seller authorizes a change of control at closing and the buyer proves possession of fresh keys. The manufacturer still determines whether warranty coverage transfers.
+Years later a different owner may need to prove which windows were installed. The [property vault](vault.md) keeps the home’s identity stable across that sale. The buyer and required sellers approve the same handoff, an independent source confirms the event and the buyer proves possession of fresh keys. The original product terms govern coverage. A warranty notice may be due while control is still under review.
 
 If nobody completed the handoff, the buyer can claim the existing home. Reviewers check independent evidence, notify affected parties and resolve challenges before any key change. The buyer may then recover eligible records through previously arranged protection or ask an issuer for a replacement. Personal records stay with each person.
+
+Consider a buyer who can open the installer’s original statement years after the company closes. The manufacturer may be unable to check its current status. Record preserves the historical evidence and stops the standard delivery. The manufacturer may instead find its own registration or require a new inspection. We count that outcome separately from reuse of the original statement. [Worked warranty cases](vault.md#when-a-warranty-follows-the-home)
 
 ## What prior projects teach us
 
@@ -65,7 +67,7 @@ The same exchange can support a mortgage application with property, income, and 
 
 ## What the blockchain does
 
-The proposed [identity registry](vault.md#what-goes-on-chain) lets a verifier check the home’s controller version. A separate batch proof answers whether a signed statement was included at publication. The two demonstrations use fictional data and have independent acceptance criteria.
+The proposed [identity registry](vault.md#what-goes-on-chain) lets a verifier check the home’s controller version. A separate batch proof answers whether a signed statement was included at publication. The two demonstrations use fictional data and have independent acceptance criteria. Before exposing a persistent home identifier, compare the registry with a [signed directory checked by independent observers](chain.md#what-the-registry-must-prove).
 
 Record keeps profiles, evidence, permissions and the project ledger in a private database. Public lookup reads an approved property view. Authorized applications receive scoped records in a versioned exchange format.
 

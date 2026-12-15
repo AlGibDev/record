@@ -49,7 +49,8 @@ Give the public property projection its own data access, search index and cache 
 | Concern | Relations | Storage and invariants |
 | --- | --- | --- |
 | Identity and home | `parties`, `accounts`, `households`, `household_memberships`, `subjects`, `subject_identifiers`, `subject_relationships`, `spaces`, `components`, `property_roles` | Canonical subject ID plus namespaced source keys. Keep links from a source-scoped professional role to a person restricted, evidence-backed, and correctable. Preserve the role and organization in effect when work occurred. A household role scopes to a property or project and carries verified authority for action when required. [Professional and homeowner identity](profiles.md#when-a-professional-is-also-a-homeowner) |
-| Property vault | `property_bindings`, `controller_versions`, `control_cases`, `authority_holds`, `lineage_edges`, `key_envelopes`, `registry_operations` | Reserve a unique verified source binding and an expected version. Record changes with a durable outbox. Keep resolution evidence and recovery material private. Scope grants to the current version. [Identity and vault](vault.md) |
+| Property vault | `property_bindings`, `controller_versions`, `control_cases`, `authority_holds`, `lineage_edges`, `key_envelopes`, `registry_operations` | Reserve the source binding and expected version. Persist private review evidence and an outbox reference. Scope grants to the active controller version. [Vault contract](vault.md) |
+| Warranty | `product_installations`, `warranty_terms`, `warranty_cases`, `notice_receipts` | Link the opening, product and component to dated terms. Store the applicable triggering event, notice deadline and receipt separately from the service decision. |
 | Claims and profiles | `claims`, `claim_evidence`, `evidence`, `claim_resolutions`, `profile_views`, `activity_events`, `needs` | Store observed and effective times separately. Claims can supersede earlier ones. Version resolver policies. Retain only the permitted scope and duration. Scoped resolution selects eligible claims before filtering, search or aggregation. |
 | Catalog and providers | `organizations`, `provider_capabilities`, `service_areas`, `provider_credential_checks`, `catalog_items`, `variants`, `offers`, `external_references` | Geography, category, availability and credentials are independent checks. Map ordinary retail products to GTIN or supplier SKU when present. Provider-specific service identifiers remain namespaced. [Google product variant vocabulary](https://developers.google.com/search/docs/appearance/structured-data/product-variants/) |
 | Projects and sales | `projects`, `quote_requests`, `quotes`, `quote_revisions`, `quote_lines`, `agreements`, `orders`, `order_lines`, `work_orders`, `milestones`, `change_orders`, `returns`, `disputes` | Store the evidence revision references used by the quote. Snapshot terms, seller, currency and tax at acceptance. Unique accepted revision per contracting intent. A material scope or price change creates a signed amendment and any additional spending approval. [Measurement correction rules](evidence.md#correct-a-measurement) |
@@ -77,6 +78,8 @@ Use versioned JSON Schemas and HTTPS commands described with OpenAPI. Send async
 
 | Command or read | Contract |
 | --- | --- |
+| `POST /v1/control-cases` | Open a private transfer, claim or device replacement case. Intake creates a tracking reference. Only a verified signal can impose a hold. |
+| `POST /v1/recovery-requests` | Request recovery for an eligible file revision under the active controller version and recipient encryption key. Return a scoped result for this revision alone. |
 | `POST /v1/claims` and `POST /v1/profile-queries` | Submit source-attributed claims or request a named projection with subject, purpose, effective time and requested fields. Authentication determines who can publish or read. |
 | `POST /v1/projects` and `POST /v1/projects/{id}/quote-requests` | Open a scoped project and ask chosen providers for quotes. Only share the details authorized for that request. |
 | `POST /v1/quotes/{id}/revisions` and `POST /v1/quote-revisions/{id}/acceptances` | Submit an offer or accept one exact version. Before accepting, check scope, actor authority, validity, availability, signed terms and agreed cancellation rules. |
@@ -100,6 +103,12 @@ An illustrative request for a provider’s first project view carries only the f
 ```
 
 Events such as `record.quote.accepted.v1`, `record.work.milestone-accepted.v1` and `record.payment.settled.v1` carry an opaque resource reference, the resource version and the occurrence time. Finance and commerce integrations subscribe to the events in their authority. An installer receiving `payment.settled` can read its remittance details without seeing the borrower’s funding application, income or available credit.
+
+### Apply a change of control
+
+Lock the verified subject and expected version when reserving an operation. Give each hold a separate ID, scope, evidence reference, reviewer and escalation time. Record the effective event, first verified signal, registry finality and local application separately. A delayed signal triggers review of releases between the event and the hold.
+
+Apply a finalized change and retire superseded sessions, links and grants in one transaction. Preserve concurrent holds. A recorded binding can remain suspended. Each retrieval and recovery worker checks the current version, approvals, policy, destination and holds again at release. A stale job cannot carry a grant into the next sale. [Cancellation during submission](vault.md#when-cancellation-arrives-late)
 
 ## Equity and commerce lifecycle
 
@@ -125,7 +134,7 @@ Use durable operation IDs and provider idempotency keys. Lock funding authorizat
 3. **Confirm available funds.** The capital provider confirms usable funding and conditions. If the funding agreement supports milestone draws, approved amounts are allocated against the order. A payment request links the signed agreement, actual payee, approved milestone and amount. Fabrication and release follow the applicable contract gates.
 4. **Approve changes.** An unexpected opening repair raises the quote by $900. The installer submits a change order. Execution of additional scope requires a separate acceptance and funding approval or payment choice. The original agreement still explains the initial commitment.
 5. **Complete the work.** The installer submits completion evidence. The homeowner can accept or dispute line items. Settlement uses the selected rail. The installation dates, products, warranty and source references return to the home profile. The homeowner can export a signed warranty or installation summary with an independently verifiable proof.
-6. **Carry eligible history forward.** On a home sale, [transfer control](vault.md#transfer-at-closing) to fresh buyer keys. A missed handoff requires a reviewed control claim. Release eligible records only after finality and an independent file access check. The seller’s personal data, payment history and account authorizations remain scoped to the seller. Warranty transfer eligibility follows the issuer’s terms.
+6. **Carry eligible history forward.** After a [confirmed sale](vault.md#transfer-at-closing) or [reviewed claim](vault.md#claim-a-home-without-a-handoff), activate fresh buyer keys only when all required checks pass. Evaluate each eligible record independently. The seller’s personal data, payment history and account authorizations remain scoped to the seller. Warranty transfer eligibility follows the issuer’s terms.
 
 Use this window project for the first proof. An installer-issued summary can be shared with a manufacturer or insurer under a new grant. Testnet publication contains a batch commitment to synthetic signed summaries. The live project stays able to issue and share private receipts independently of publication. [Developer walkthrough](developer.md), [Chain and privacy boundary](chain.md)
 

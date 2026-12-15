@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 495.9585 609.5409999999999" width="495.9585" height="609.5409999999999" style="--bg:#fcfcfb;--fg:#242a30;--line:#646f78;--accent:#41677d;--muted:#4c575f;--surface:#f4f6f7;--border:#87949e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 609.57475 777.7389999999999" width="609.57475" height="777.7389999999999" style="--bg:#fcfcfb;--fg:#242a30;--line:#646f78;--accent:#41677d;--muted:#4c575f;--surface:#f4f6f7;--border:#87949e">
 <style>
   text { font-family: 'Geist', system-ui, sans-serif; }
   svg {
@@ -32,7 +32,8 @@
 <polyline class="edge" data-from="D" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Pending" points="237.04950000000002,371.54100000000005 237.04950000000002,437.841" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
 <polyline class="edge" data-from="D" data-to="G" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Verified" points="281.50975000000005,327.08074999999997 281.50975000000005,383.54100000000005 395.7395,383.54100000000005 395.7395,437.841" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
 <polyline class="edge" data-from="G" data-to="H" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="395.7395,474.741 395.7395,496.741" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="H" data-to="I" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="395.7395,533.641 395.7395,555.641" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="H" data-to="J" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Conflict" points="368.93983333333335,630.7393333333333 368.93983333333335,669.539 302.50075000000004,669.539 302.50075000000004,723.8389999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="H" data-to="I" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Yes" points="422.5391666666667,630.7393333333333 422.5391666666667,669.539 488.97825,669.539 488.97825,723.8389999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
 <g class="edge-label" data-from="D" data-to="E" data-label="Canceled">
   <rect x="53.52850000000001" y="390.54100000000005" width="62.794000000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
   <text x="84.92550000000001" y="405.69100000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Canceled</text>
@@ -44,6 +45,14 @@
 <g class="edge-label" data-from="D" data-to="G" data-label="Verified">
   <rect x="368.2395" y="390.54100000000005" width="54.478" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
   <text x="395.4785" y="405.69100000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Verified</text>
+</g>
+<g class="edge-label" data-from="H" data-to="J" data-label="Conflict">
+  <rect x="276.00075000000004" y="676.539" width="52.102000000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="302.05175" y="691.689" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Conflict</text>
+</g>
+<g class="edge-label" data-from="H" data-to="I" data-label="Yes">
+  <rect x="470.47825" y="676.539" width="36.658" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="488.80725" y="691.689" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Yes</text>
 </g>
 <g class="node" data-id="A" data-label="Seller proposes handoff" data-shape="rectangle">
   <rect x="145.67950000000005" y="17" width="182.73999999999995" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
@@ -73,12 +82,16 @@
   <rect x="321.04200000000003" y="437.841" width="149.39499999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
   <text x="395.7395" y="456.291" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Hold and submit v8</text>
 </g>
-<g class="node" data-id="H" data-label="Confirm and retire v7" data-shape="rectangle">
-  <rect x="314.373" y="496.741" width="162.73300000000003" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="395.7395" y="515.191" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Confirm and retire v7</text>
+<g class="node" data-id="H" data-label="Final and clear?" data-shape="diamond">
+  <polygon points="395.7395,496.741 476.1385,577.14 395.7395,657.539 315.3405,577.14" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="395.7395" y="577.14" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Final and clear?</text>
 </g>
-<g class="node" data-id="I" data-label="Release eligible keys" data-shape="rectangle">
-  <rect x="312.5205" y="555.641" width="166.438" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="395.7395" y="574.091" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Release eligible keys</text>
+<g class="node" data-id="J" data-label="Hold both parties" data-shape="rectangle">
+  <rect x="232.61975000000004" y="723.8389999999999" width="139.762" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="302.50075000000004" y="742.289" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Hold both parties</text>
+</g>
+<g class="node" data-id="I" data-label="Apply v8 and check each file" data-shape="rectangle">
+  <rect x="385.38175" y="723.8389999999999" width="207.19299999999996" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="488.97825" y="742.289" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Apply v8 and check each file</text>
 </g>
 </svg>

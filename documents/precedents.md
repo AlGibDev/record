@@ -37,6 +37,19 @@ Other examples cover narrower parts of the concept. Ottó described privacy-pres
 - **Production in a related market.** Volume tells you the size of the activity measured. For Figure Connect, it measures loan assets on a marketplace. Look for a separate measure of home-service evidence reuse before drawing conclusions about this proposal.
 - **A prototype or published patent application.** It can establish prior design work. Evidence of commercial adoption, interoperability or issuer acceptance comes from observing those outcomes in use.
 
+## What the vault must demonstrate
+
+The projects above document parts of a handoff. None of the sources reviewed demonstrates a new buyer recovering selected private records without the seller while unrelated personal history stays undiscoverable. That is the test for [Record’s vault](vault.md#compare-the-outcomes).
+
+| Evidence | Design decision | How to test it |
+| --- | --- | --- |
+| [ReCheck’s logbook](https://recheck.io/blog/events/digital-building-logbook-for-buildings) describes continuity across a sale. [HomeZada](https://www.homezada.com/faq) describes a publisher transferring a selected copy of the published Zada File. | Compare a cooperative handoff with a missing seller. | Remove the seller and restore a survey with an independent quorum. An unenrolled revision stays locked. |
+| [Commonlands](https://commonlands.org/legal#appendix-d) checks certificate integrity. [HM Land Registry](https://www.gov.uk/government/publications/encouraging-the-use-of-digital-technology-in-identity-verification-pg81/practice-guide-81-encouraging-the-use-of-digital-technology-in-identity-verification) separately checks the transferor’s connection to the property under its digital identity standard. | Check the document, person, unit and current capacity independently. | Present a genuine document for the neighboring unit. It confers no control. |
+| [Digital Street](https://hmlandregistry.blog.gov.uk/2019/05/24/could-blockchain-be-the-future-of-the-property-market/) used a copy of the register to replay a completed sale. | Require an independent closing event and model cancellation while the registry update is pending. | A disputed change reaches finality. Both parties remain on hold until review. |
+| [EAS batch timestamping](https://github.com/ethereum-attestation-service/eas-docs-site/blob/main/docs/developer-tools/verify-timestamp.md) establishes prior inclusion. Figure’s DART tracks rights over a loan. | Give evidence, loan rights and vault authority separate histories. | A loan sale leaves vault control unchanged. A home sale ends the seller’s grant while historical inclusion still verifies. |
+
+The [warranty comparison](vault.md#when-a-warranty-follows-the-home) adds a separate commercial test. Can a manufacturer use the recovered evidence for the next owner under the applicable terms? Record the manufacturer’s actual decision, including any repeat collection.
+
 ## What Record would need to show
 
 **Start with one real handoff.** Run an equity-funded window replacement. The installer signs the completion statement, and the manufacturer issues its own warranty statement. With the homeowner’s authorization, an independent recipient checks the signature, current status and publication proof as applicable. Track whether the evidence helps with a real decision and whether eligible home history remains usable after an authorized transfer.

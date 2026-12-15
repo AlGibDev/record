@@ -12,7 +12,9 @@ A homeowner accepts a fictional $12,000 quote for six replacement windows. Each 
 
 ## When the home changes hands
 
-The proposed [property vault](vault.md) gives the home a permanent on-chain identity. At closing, the buyer registers a fresh key. Eligible installation records can follow the home while the seller’s personal files remain separate. A buyer who missed the handoff can submit a private claim for independent review. Access to an old encrypted file depends on how it was protected.
+The home keeps its identity. A verified buyer uses fresh keys and makes new sharing choices. If the seller missed the handoff, the buyer can request independent review. They might recover a survey while an installation record stays locked. The seller’s private files stay separate. [Compare the handoff scenarios](vault.md#compare-the-outcomes).
+
+A notice deadline can arrive before that review ends. One published warranty calls for notice within 30 days of a sale. Another transfers with the property and retains different time limits for glass and hardware. [Compare the two manufacturers’ terms](vault.md#when-a-warranty-follows-the-home).
 
 ## What each party can see
 
@@ -24,13 +26,14 @@ Explore what each recipient can see for the same project. Private access depends
 | Installer | Site details, measurements, accepted scope, and status of its own payment. | Income documents, other providers’ quotes and remaining credit. |
 | Lender | Authorized applicant and property evidence for the equity application. | Shopping, social activity and unrelated home projects. |
 | Manufacturer | The signed installation record, fresh issuer status, and Record’s signed delivery record linking the approved evidence to its warranty case. | The price, loan and full project file. |
+| Verified next owner | Eligible history with a usable key path and receipts for their own cases. | Prior household files, grants and accounts. |
 | Public lookup | Eligible permits and published property characteristics with source and coverage dates. | Private households, financing and the existence of restricted receipts. |
 
 ## What the first pilot proves
 
 > [!NOTE] Scope of the pilot
 >
-> Live projects use privately shared signed receipts. A separate testnet demonstration uses synthetic records and a public batch commitment.
+> Live projects use privately shared signed receipts. Separate demonstrations use fictional data to test public batch proofs and changes of vault control. Neither demonstration transfers real estate.
 
 The pilot brings together one installer, one capital provider, and one independent manufacturer in one service area. Before the first job, the manufacturer confirms which installers it trusts, which fields it needs, and how fresh issuer status must be. It also confirms how it normally collects the same information. [Manufacturer acceptance requirements](developer.md#what-the-manufacturer-needs)
 

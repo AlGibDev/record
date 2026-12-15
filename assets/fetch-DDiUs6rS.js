@@ -1,0 +1,1 @@
+export{n as fetchClient}from"./search-default-CbC92lM2.js";

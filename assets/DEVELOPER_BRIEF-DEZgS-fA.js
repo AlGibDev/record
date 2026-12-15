@@ -98,6 +98,10 @@ Start with the [property vault contract](PROPERTY_VAULT.md). Keep the public ID 
 
 Test a canceled closing, a disputed sale and an approved claim without backups. Reconstruct a parcel before and after a split, then prove that successor roles cannot read a sibling’s private records. The synthetic identity registry is a separate implementation from the batch publisher.
 
+Model the recorded version and permission to act separately. On a disputed finalization, store v8, end v7 grants and leave both parties blocked. In a second run, let v8 activate, then complete a sale to v9 while a recovery job is pending. A fresh check at release must stop the obsolete v8 job. [Fault scenarios](PROPERTY_VAULT.md#failure-cases-to-reproduce)
+
+Document who administers the recovery services, where plaintext appears and how an old backup is restored without reactivating revoked keys. Prove independence by removing a provider and by revoking a custodian. An approval count alone gives no assurance about common administrators.
+
 ### What blockchain verifies
 
 The installer and manufacturer issue their own signed statements. Live warranty exchange uses private signatures and fresh issuer status. For the synthetic demonstration, Record groups salted commitments into a Merkle tree and publishes one batch root through the existing **Ethereum Attestation Service on Base Sepolia**. An outside verifier checks synthetic inclusion using the exported proof and a public node. The chain carries batch metadata and a root. Personal identities, documents, and grants stay off-chain. A correction can supersede a claim while its old inclusion proof still verifies as historical evidence. [EAS deployments](https://docs.attest.org/docs/quick--start/contracts), [Merkle inclusion proofs](https://www.rfc-editor.org/rfc/rfc9162.html#section-2.1)
@@ -151,6 +155,8 @@ A paid customer testimonial published by Figure describes a $40,000 renovation f
 ### What the manufacturer needs
 
 Agree on the manufacturer’s normal registration workflow before the first live job. Record its accepted installer organizations and signing keys or trust sources, required fields, minimum property binding, and how fresh issuer status must be. Confirm the evidence it ordinarily collects so the pilot can tell which request the signed record replaced. Record those requirements in the versioned \`record.warranty-share/v1\` template for the pilot. [Evidence readiness and corrections](https://algibdev.github.io/record/read/evidence/#first-templates)
+
+Agree on a separate fallback for an installer that closes. Record which source the manufacturer will accept, whether an inspection is needed and how the decision will be recorded. For later transfers, pin the applicable terms edition, transfer count, clock start, required evidence and notice channel. [Warranty decisions after a sale](EVIDENCE_SPEC.md#warranty-decisions-after-a-sale)
 
 | What the manufacturer receives | What it checks |
 | --- | --- |

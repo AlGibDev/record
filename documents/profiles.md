@@ -25,7 +25,11 @@ Keep email addresses, government identifiers, wallet addresses and predictable h
 
 ### Authority after a sale
 
-For [registry-backed homes](vault.md), resolve the active controller version and the current role for each disclosure. Bind the grant to that version, a recipient alias and exact evidence. Recheck holds, revocation and source restrictions before issuing or retrieving a package. A superseded key can verify a historical approval without authorizing another read.
+For [registry-backed homes](vault.md), resolve the active controller version and the current role for each disclosure. Bind the grant to that version, a recipient alias and exact evidence. Recheck holds, revocation and source restrictions before issuing or retrieving a package. A superseded key may support a [historical approval](vault.md#check-a-historical-signature) with trusted timing evidence. It cannot authorize another read.
+
+Keep three actions distinct in the interface. **Claim this home** requests review of a role. **Share installation evidence** presents a source statement. **Request warranty service** starts a manufacturer decision. Each has its own actor, purpose, case and outcome. Never copy a seller’s grant, invitation or case alias to the buyer.
+
+The receipt lists only eligible revisions and their recovery outcomes. Adding a private household file must leave buyer-visible counts, errors, notification text and timing of public updates unchanged. A mixed document needs an issuer-signed summary that excludes personal details.
 
 A [claim without a handoff](vault.md#claim-a-home-without-a-handoff) is a private request to review control. Keep it distinct from a source’s assertion about the home. After a sale, split or merger, re-evaluate subject coverage and require new approvals. Never copy grants along lineage edges.
 
