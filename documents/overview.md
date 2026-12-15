@@ -10,6 +10,10 @@ A homeowner accepts a fictional $12,000 quote for six replacement windows. Each 
 2. **Confirm funds and payment.** The lender owns its approval and confirms availability. The payment rail reports whether the installer was paid. The homeowner can see both milestones.
 3. **Register the warranty.** The installer signs a record with the work date, installed models and counts, and enough information to tie the work to the home. The homeowner approves sharing it for the warranty case. The manufacturer checks the installer’s signature and current issuer status under its own rules. It decides whether to register the warranty and issues its own warranty statement if it does.
 
+## When the home changes hands
+
+The proposed [property vault](vault.md) gives the home a permanent on-chain identity. At closing, the buyer registers a fresh key. Eligible installation records can follow the home while the seller’s personal files remain separate. A buyer who missed the handoff can submit a private claim for independent review. Access to an old encrypted file depends on how it was protected.
+
 ## What each party can see
 
 Explore what each recipient can see for the same project. Private access depends on the case, the homeowner’s authorization and the source’s terms.

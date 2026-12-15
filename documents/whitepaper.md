@@ -32,6 +32,12 @@ If damaged framing adds $900, Record keeps the original $12,000 agreement and lo
 
 Equity gives the first project a reason to bring together the property, the work and the money. The next provider tests whether the evidence is worth keeping.
 
+## The next homeowner
+
+Years later a different owner may need to prove which windows were installed. The [property vault](vault.md) keeps the home’s on-chain identifier stable across that sale. The seller authorizes a change of control at closing and the buyer proves possession of fresh keys. The manufacturer still determines whether warranty coverage transfers.
+
+If nobody completed the handoff, the buyer can claim the existing home. Reviewers check independent evidence, notify affected parties and resolve challenges before any key change. The buyer may then recover eligible records through previously arranged protection or ask an issuer for a replacement. Personal records stay with each person.
+
 ## What prior projects teach us
 
 - **ProofChain and ReCheck Green Box.** ProofChain describes a home history built from statements signed by the parties responsible for the work or observation. ReCheck built a logbook that brings together documents, maintenance records, and sensor readings. Record combines those ideas in a private home history that preserves each statement alongside its source and supporting evidence. [ProofChain design](https://proofchain.world/how-it-works) · [ReCheck project summary](https://recheck.io/blog/events/digital-building-logbook-for-buildings)
@@ -58,6 +64,8 @@ A disclosure binds the recipient and case to the approved evidence revisions und
 The same exchange can support a mortgage application with property, income, and asset evidence, or a narrower identity check with a reusable credential and a current issuer status. Each takes its fields from the relevant records under its own policy. Consumer search, shopping, and social activity support the person’s private experience and stay outside mortgage and identity-check requests.
 
 ## What the blockchain does
+
+The proposed [identity registry](vault.md#what-goes-on-chain) lets a verifier check the home’s controller version. A separate batch proof answers whether a signed statement was included at publication. The two demonstrations use fictional data and have independent acceptance criteria.
 
 Record keeps profiles, evidence, permissions and the project ledger in a private database. Public lookup reads an approved property view. Authorized applications receive scoped records in a versioned exchange format.
 

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 405.274 277.3" width="405.274" height="277.3" style="--bg:#fcfcfb;--fg:#242a30;--line:#646f78;--accent:#41677d;--muted:#4c575f;--surface:#f4f6f7;--border:#87949e">
+<style>
+  text { font-family: 'Geist', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="A" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Split" points="115.88583333333335,53.900000000000006 115.88583333333335,65.9 86.14000000000001,65.9 86.14000000000001,120.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Split" points="162.47316666666669,53.900000000000006 162.47316666666669,65.9 192.21900000000002,65.9 192.21900000000002,120.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Merge" points="192.21900000000002,157.10000000000002 192.21900000000002,211.40000000000003 229.12783333333334,211.40000000000003 229.12783333333334,223.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Merge" points="305.708,157.10000000000002 305.708,211.40000000000003 268.7991666666667,211.40000000000003 268.7991666666667,223.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="86.14000000000001,157.10000000000002 86.14000000000001,179.10000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="A" data-to="B" data-label="Split">
+  <rect x="67.14000000000001" y="72.9" width="37.846000000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="86.06300000000002" y="88.05000000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Split</text>
+</g>
+<g class="edge-label" data-from="A" data-to="C" data-label="Split">
+  <rect x="173.21900000000002" y="72.9" width="37.846000000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="192.14200000000002" y="88.05000000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Split</text>
+</g>
+<g class="edge-label" data-from="C" data-to="E" data-label="Merge">
+  <rect x="167.21900000000002" y="174.10000000000002" width="49.132" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="191.78500000000003" y="189.25000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Merge</text>
+</g>
+<g class="edge-label" data-from="D" data-to="E" data-label="Merge">
+  <rect x="280.708" y="174.10000000000002" width="49.132" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="305.274" y="189.25000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Merge</text>
+</g>
+<g class="node" data-id="A" data-label="Original parcel A" data-shape="rectangle">
+  <rect x="69.29850000000002" y="17" width="139.762" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="139.17950000000002" y="35.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Original parcel A</text>
+</g>
+<g class="node" data-id="B" data-label="Parcel B" data-shape="rectangle">
+  <rect x="39.60050000000001" y="120.2" width="93.07900000000001" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="86.14000000000001" y="138.65" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Parcel B</text>
+</g>
+<g class="node" data-id="C" data-label="Parcel C" data-shape="rectangle">
+  <rect x="145.67950000000002" y="120.2" width="93.07900000000001" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="192.21900000000002" y="138.65" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Parcel C</text>
+</g>
+<g class="node" data-id="E" data-label="New parcel E" data-shape="rectangle">
+  <rect x="189.4565" y="223.40000000000003" width="119.01400000000001" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="248.9635" y="241.85000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">New parcel E</text>
+</g>
+<g class="node" data-id="D" data-label="Neighbor D" data-shape="rectangle">
+  <rect x="251.75850000000003" y="120.2" width="107.89899999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="305.708" y="138.65" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Neighbor D</text>
+</g>
+<g class="node" data-id="F" data-label="B remains active" data-shape="rectangle">
+  <rect x="17" y="179.10000000000002" width="138.28000000000003" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="86.14000000000001" y="197.55" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">B remains active</text>
+</g>
+</svg>

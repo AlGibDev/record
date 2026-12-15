@@ -10,15 +10,22 @@ For the first build, publish each batch through the existing Ethereum Attestatio
 
 | Use | Proposed rail | Result |
 | --- | --- | --- |
+| Property identity | Dedicated versioned registry on an isolated chain for the vault demonstration | Resolve an opaque home ID and verify controller changes and lineage commitments. [Registry fields](vault.md#what-goes-on-chain) |
 | Property evidence | EAS batch attestations, first exercised on Base Sepolia | An independent verifier can establish that a signed statement was included in a finalized batch. Homeowners can use an ordinary account. |
 | Merchant settlement | The existing payment or capital provider by default. A regulated partner can offer stablecoin settlement where appropriate. | An approved payment can release to a merchant wallet with a traceable on-chain receipt. Customer-facing order and funding logic stays the same. |
 | Loan origination, ownership and capital markets | Partner infrastructure where the equity instrument uses it. Figure’s loan registry and loan marketplace on Provenance provide a concrete precedent. | Partner identifiers link the financing agreement to the order and ledger. The capital provider maintains the loan registry. [Figure 10-Q](https://www.sec.gov/Archives/edgar/data/2064124/000162828026074112/figr-20260930.htm), [Provenance loan origination architecture](https://developer.provenance.io/docs/learn/provenance-applications/loan-origination-system-los/) |
 
 Base Sepolia (`84532`) is the proposed interoperability test network. Base Mainnet (`8453`) is a candidate for public evidence after the pilot. The verifier selects approved registry addresses by network and protocol version. Provider IDs, subject IDs and application IDs are independent of wallet addresses. The EAS schema publishes a batch root and fixed technical metadata independently of the types of claims in the batch. Each underlying claim has separate issuer status. [Base network IDs](https://docs.base.org/base-chain/api-reference/ethereum-json-rpc-api/eth_chainId), [Ethereum Attestation Service](https://docs.attest.org/docs/quick--start/faqs)
 
+## Property identity and control
+
+The [property vault](vault.md) uses a stable subject ID and a changing commitment to the controller’s verification keys. An authorized handoff or independently reviewed succession can advance one expected version. Test creation, cancellation before submission, competing updates, compromised keys, reorganization, retired subjects and a verifier reading the chain independently. Keep challenges and recovery decisions private.
+
+The custom batch registry described below concerns evidence inclusion only. Keep the property state machine, trust configuration and transaction history separate. A batch publisher cannot rotate a homeowner’s keys. The first private warranty pilot can run independently of both registries.
+
 ## What lives where
 
-**Public registry.** A Merkle root, random batch ID, leaf count, format version and registry identity. A platform key submits the transaction so the homeowner’s wallet stays outside it.
+**Public batch registry.** A Merkle root, random batch ID, leaf count, format version and registry identity. A platform key submits the transaction so the homeowner’s wallet stays outside it.
 
 **Private records.** Grants, issuer keys, revisions, membership in the tree, encrypted files and restricted claims. The authorized recipient gets the signed statement and an inclusion path.
 

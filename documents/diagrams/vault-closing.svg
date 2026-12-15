@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 495.9585 609.5409999999999" width="495.9585" height="609.5409999999999" style="--bg:#fcfcfb;--fg:#242a30;--line:#646f78;--accent:#41677d;--muted:#4c575f;--surface:#f4f6f7;--border:#87949e">
+<style>
+  text { font-family: 'Geist', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="A" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="237.04950000000002,53.900000000000006 237.04950000000002,75.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="237.04950000000002,112.80000000000001 237.04950000000002,134.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="237.04950000000002,171.70000000000002 237.04950000000002,193.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Canceled" points="192.58925000000002,327.08075 192.58925000000002,383.54100000000005 85.02850000000001,383.54100000000005 85.02850000000001,437.841" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Pending" points="237.04950000000002,371.54100000000005 237.04950000000002,437.841" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D" data-to="G" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Verified" points="281.50975000000005,327.08074999999997 281.50975000000005,383.54100000000005 395.7395,383.54100000000005 395.7395,437.841" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="G" data-to="H" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="395.7395,474.741 395.7395,496.741" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="H" data-to="I" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="395.7395,533.641 395.7395,555.641" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="D" data-to="E" data-label="Canceled">
+  <rect x="53.52850000000001" y="390.54100000000005" width="62.794000000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="84.92550000000001" y="405.69100000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Canceled</text>
+</g>
+<g class="edge-label" data-from="D" data-to="F" data-label="Pending">
+  <rect x="208.54950000000002" y="390.54100000000005" width="56.854000000000006" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="236.97650000000002" y="405.69100000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Pending</text>
+</g>
+<g class="edge-label" data-from="D" data-to="G" data-label="Verified">
+  <rect x="368.2395" y="390.54100000000005" width="54.478" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="395.4785" y="405.69100000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Verified</text>
+</g>
+<g class="node" data-id="A" data-label="Seller proposes handoff" data-shape="rectangle">
+  <rect x="145.67950000000005" y="17" width="182.73999999999995" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="237.04950000000002" y="35.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Seller proposes handoff</text>
+</g>
+<g class="node" data-id="B" data-label="Buyer proves fresh key" data-shape="rectangle">
+  <rect x="146.05" y="75.9" width="181.999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="237.04950000000002" y="94.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Buyer proves fresh key</text>
+</g>
+<g class="node" data-id="C" data-label="Review eligible records" data-shape="rectangle">
+  <rect x="147.16150000000005" y="134.8" width="179.77599999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="237.04950000000002" y="153.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Review eligible records</text>
+</g>
+<g class="node" data-id="D" data-label="Closing confirmed?" data-shape="diamond">
+  <polygon points="237.04950000000002,193.7 325.97,282.6205 237.04950000000002,371.541 148.12900000000002,282.6205" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="237.04950000000002" y="282.6205" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Closing confirmed?</text>
+</g>
+<g class="node" data-id="E" data-label="Expire invitation" data-shape="rectangle">
+  <rect x="17" y="437.841" width="136.05700000000002" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="85.02850000000001" y="456.291" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Expire invitation</text>
+</g>
+<g class="node" data-id="F" data-label="Wait for evidence" data-shape="rectangle">
+  <rect x="166.05700000000002" y="437.841" width="141.985" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="237.04950000000002" y="456.291" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Wait for evidence</text>
+</g>
+<g class="node" data-id="G" data-label="Hold and submit v8" data-shape="rectangle">
+  <rect x="321.04200000000003" y="437.841" width="149.39499999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="395.7395" y="456.291" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Hold and submit v8</text>
+</g>
+<g class="node" data-id="H" data-label="Confirm and retire v7" data-shape="rectangle">
+  <rect x="314.373" y="496.741" width="162.73300000000003" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="395.7395" y="515.191" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Confirm and retire v7</text>
+</g>
+<g class="node" data-id="I" data-label="Release eligible keys" data-shape="rectangle">
+  <rect x="312.5205" y="555.641" width="166.438" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="395.7395" y="574.091" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Release eligible keys</text>
+</g>
+</svg>

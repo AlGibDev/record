@@ -92,6 +92,12 @@ Use **TypeScript, one Next.js app, and PostgreSQL** for subjects, typed relation
 
 Evaluate the quote and warranty templates on demand in TypeScript against authorized rows in PostgreSQL. Show the holder or authorized operator whether the case is ready, a required item is missing, or current evidence cannot be established. Keep the input revisions so a correction can flag affected selections and quotes for review. An agreement keeps the revisions it was accepted against. Material changes use the amendment flow. Accepting a quote, issuing a disclosure, and retrieving it each require a current authority check. Add a background readiness view when repeated checks show a measured need. [Evidence readiness and corrections](https://algibdev.github.io/record/read/evidence/)
 
+### Implement the property vault
+
+Start with the [property vault contract](vault.md). Keep the public ID distinct from private subject aliases. Model transfer, missed handoff and device recovery as separate commands with an expected version, operation ID, approval policy and expiry. Persist the decision and outbox reference together. Reconcile the finalized registry state before applying new authority. Keep recovery of individual encrypted files independently retryable.
+
+Test a canceled closing, a disputed sale and an approved claim without backups. Reconstruct a parcel before and after a split, then prove that successor roles cannot read a sibling’s private records. The synthetic identity registry is a separate implementation from the batch publisher.
+
 ### What blockchain verifies
 
 The installer and manufacturer issue their own signed statements. Live warranty exchange uses private signatures and fresh issuer status. For the synthetic demonstration, Record groups salted commitments into a Merkle tree and publishes one batch root through the existing **Ethereum Attestation Service on Base Sepolia**. An outside verifier checks synthetic inclusion using the exported proof and a public node. The chain carries batch metadata and a root. Personal identities, documents, and grants stay off-chain. A correction can supersede a claim while its old inclusion proof still verifies as historical evidence. [EAS deployments](https://docs.attest.org/docs/quick--start/contracts), [Merkle inclusion proofs](https://www.rfc-editor.org/rfc/rfc9162.html#section-2.1)

@@ -37,13 +37,22 @@ Each pattern addresses a decision the pilot has to handle.
 | **Automotive history reports** | CARFAX gives owners a route to request a correction. Give the home record a coverage statement and an owner-visible correction process. A superseding signed claim updates the current view while the earlier proof remains verifiable as historical evidence. [CARFAX correction workflow](https://support.carfax.com/article/request-a-correction-to-a-carfax-report) |
 | **Procurement matching** | Accounts payable teams match the purchase order, receipt and invoice before releasing payment. Use the accepted quote revision, accepted work or milestone, and actual payment amount as Record’s equivalent. Compare line scope and amount. Route discrepancies to a person. [Oracle procurement matching](https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/implementing-procurement.pdf) |
 
+## Property identity demonstration
+
+Run the [vault acceptance suite](vault.md#implementation-and-acceptance) on an isolated chain using fictional homes. It has its own release decision. The private warranty pilot can proceed independently.
+
+1. Register one property and verify its public binding outside the application. Start survey, permitting, financing and warranty cases with distinct approvals.
+2. Rehearse a sale, cancellation, missed handoff, challenge, denial, appeal and approved change with fresh keys. Repeat with an unavailable seller and with a lost device.
+3. Prove which files can be recovered under each custody policy. Check for forbidden reads during holds, after cutover and across parcel successors.
+4. Reconcile an interrupted chain update and report recovery coverage, unresolved files and unauthorized disclosure counts separately from live warranty adoption.
+
 ## Blockchain that works with an existing contract
 
 Publish the Record Anchor v1 batch commitment through the existing EAS contract. Use one resolver-free schema with `bytes32 batchId`, `bytes32 root`, `uint64 leafCount` and `uint16 formatVersion`. The publisher submits one non-revocable attestation per sealed batch with a zero-address recipient and no expiry. The export includes the attestation UID and transaction hash. [Blockchain proof format](chain.md), [EAS schema registration](https://docs.attest.org/docs/tutorials/create-a-schema)
 
 An outside verifier checks the finalized transaction, chain, EAS deployment, schema, publisher, payload and inclusion path. It checks the issuer signature and current statement status separately. A correction can supersede the signed claim while the original inclusion proof remains valid as history. [EAS attestation reads](https://docs.attest.org/docs/tutorials/get-an-attestation)
 
-Publish only aggregate commitments and their technical metadata. Persist each batch and publication attempt before submission. Reconcile an uncertain send against the transaction and publisher nonce before retrying. A chain outage leaves the batch pending while the project can still issue and share a private receipt. [Base finality](https://docs.base.org/base-chain/specs/protocol/consensus/derivation)
+For Record Anchor v1, publish only aggregate commitments and their technical metadata. Persist each batch and publication attempt before submission. Reconcile an uncertain send against the transaction and publisher nonce before retrying. A chain outage leaves the batch pending while the project can still issue and share a private receipt. [Base finality](https://docs.base.org/base-chain/specs/protocol/consensus/derivation)
 
 The EAS deployments returned bytecode in the recorded Base Sepolia RPC check. The next milestone is registering the project schema and publishing a synthetic fixture. [Base Sepolia network verification](https://docs.base.org/base-chain/api-reference/ethereum-json-rpc-api/eth_chainId)
 

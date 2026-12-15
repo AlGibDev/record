@@ -16,6 +16,12 @@ Return the template version, check time and the permitted requirement outcomes. 
 
 Readiness is advisory. Accepting a quote and issuing or retrieving an evidence package each use the relevant Record command and a current authority check. A disclosure binds the recipient and case to approved evidence revisions. A correction or different attachment requires fresh approval for a changed package. An earlier delivery remains the record of what was sent, and future retrieval follows the current grant and source rules.
 
+### Changes in control or property boundaries
+
+A [vault transfer](vault.md#transfer-at-closing) invalidates authority tied to the old controller even if the survey is still accurate. Keep prior deliveries as history. Mark unresolved authority or ambiguous [property lineage](vault.md#property-lineage) as `unknown` for affected actions and block release. A declined request confers no access. A verified new owner may still need a replacement for an encrypted file.
+
+Test a corrected survey after a split. The permit and finance cases that depended on the old boundary need review. An unaffected building’s installation receipt retains its original provenance. Neither successor inherits a disclosure grant.
+
 ### First templates
 
 | Template | Required evidence in the pilot |

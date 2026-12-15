@@ -1,1 +1,0 @@
-export{n as fetchClient}from"./search-default-Csv0rgaZ.js";

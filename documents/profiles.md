@@ -23,6 +23,12 @@ Give a public property its own reference. In a private share, use randomly mappe
 
 Keep email addresses, government identifiers, wallet addresses and predictable hashes outside the alias scheme. [OpenID Connect pairwise identifiers](https://openid.net/specs/openid-connect-core-1_0.html#PairwiseAlg)
 
+### Authority after a sale
+
+For [registry-backed homes](vault.md), resolve the active controller version and the current role for each disclosure. Bind the grant to that version, a recipient alias and exact evidence. Recheck holds, revocation and source restrictions before issuing or retrieving a package. A superseded key can verify a historical approval without authorizing another read.
+
+A [claim without a handoff](vault.md#claim-a-home-without-a-handoff) is a private request to review control. Keep it distinct from a source’s assertion about the home. After a sale, split or merger, re-evaluate subject coverage and require new approvals. Never copy grants along lineage edges.
+
 ### When a professional is also a homeowner
 
 Property A’s inspection records the professional role in which the inspector performed the work, including the firm and date when available. The inspection event and its report are separate records. A corrected report can have a new revision or issuer while the original event still identifies who performed the work and in what role.
