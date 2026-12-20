@@ -1,0 +1,1 @@
+export{n as fetchClient}from"./search-default-Bub75w3d.js";

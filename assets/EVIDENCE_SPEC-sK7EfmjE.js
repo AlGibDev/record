@@ -76,7 +76,7 @@ For physical work, preserve the earlier history and recheck terms. A repair date
 
 ## Ripple
 
-Trace a correction to the decisions that used the old revision. For the kitchen window, a width correction affects the product selection. A model correction can affect a registration. A corrected loan reference stays in the financing file.
+Imagine Evergreen registered the six windows in [Lot Lake’s example](https://lotlake.com/#exchange). Northline then corrects the kitchen window’s model. Ripple checks which decisions used the old receipt. It sends nothing to Evergreen.
 
 <!-- reader:ripple -->
 

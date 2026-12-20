@@ -138,6 +138,8 @@ The holder’s workspace can check which requirements are ready before approval.
 
 ### What I shared
 
+[Try the receipt in Lot Lake](https://lotlake.com/#exchange). The simulation shows how sharing and revocation work. The proposed pilot below adds signature checks and a separately approved order number.
+
 **Evergreen Windows · Warranty case WR-7k4.** On December 19, 2026 at 14:00 UTC, you approved a Drop with Northline Glass’s signed installation receipt R1 and a separate order number. The service signed the delivery manifest at 14:03 UTC. Access expires January 18, 2027. The [registration decision](PROFILE_SPEC.md#what-the-homeowner-keeps) arrived the next day.
 
 The receipt covers six Alpine 400 windows installed on April 16. The homeowner sees 24 Juniper Point. Evergreen gets the agreed home reference H17. The Drop excludes the quote, payment, loan, permit and inspection. The signed receipt stays intact. If the only original includes the price, request a narrower signed statement from Northline before sharing.
