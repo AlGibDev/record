@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432.48699999999997 310.5" width="432.48699999999997" height="310.5" style="--bg:#fcfcfb;--fg:#242a30;--line:#646f78;--accent:#41677d;--muted:#4c575f;--surface:#f4f6f7;--border:#87949e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432.4869999999999 310.5" width="432.4869999999999" height="310.5" style="--bg:#fcfcfb;--fg:#242a30;--line:#646f78;--accent:#41677d;--muted:#4c575f;--surface:#f4f6f7;--border:#87949e">
 <style>
   text { font-family: 'Geist', system-ui, sans-serif; }
   svg {
@@ -25,38 +25,38 @@
     <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
   </marker>
 </defs>
-<polyline class="edge" data-from="A" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="108.7405,53.900000000000006 108.7405,65.9 211.61225,65.9 211.61225,77.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="B" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="314.484,53.900000000000006 314.484,65.9 211.61225,65.9 211.61225,77.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="C" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="211.61225,114.80000000000001 211.61225,136.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="D" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="211.61225,173.70000000000002 211.61225,195.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="E" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="211.61225,232.60000000000002 211.61225,244.60000000000002 116.15050000000001,244.60000000000002 116.15050000000001,256.6" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
-<polyline class="edge" data-from="E" data-to="G" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="211.61225,232.60000000000002 211.61225,244.60000000000002 307.07399999999996,244.60000000000002 307.07399999999996,256.6" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="108.7405,53.900000000000006 108.7405,65.9 211.61224999999996,65.9 211.61224999999996,77.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="314.484,53.900000000000006 314.484,65.9 211.61224999999996,65.9 211.61224999999996,77.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="211.61224999999996,114.80000000000001 211.61224999999996,136.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="211.61224999999996,173.70000000000002 211.61224999999996,195.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="211.61224999999996,232.60000000000002 211.61224999999996,244.60000000000002 119.67025,244.60000000000002 119.67025,256.6" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E" data-to="G" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="211.61224999999996,232.60000000000002 211.61224999999996,244.60000000000002 303.5542499999999,244.60000000000002 303.5542499999999,256.6" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
 <g class="node" data-id="A" data-label="Parcel, permit and listing" data-shape="rectangle">
   <rect x="17" y="17" width="183.481" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
   <text x="108.7405" y="35.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Parcel, permit and listing</text>
 </g>
 <g class="node" data-id="C" data-label="Connect and attribute" data-shape="rectangle">
-  <rect x="129.13424999999998" y="77.9" width="164.95600000000002" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="211.61225" y="96.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Connect and attribute</text>
+  <rect x="129.13424999999995" y="77.9" width="164.95600000000002" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="211.61224999999996" y="96.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Connect and attribute</text>
 </g>
 <g class="node" data-id="B" data-label="Purchases and credentials" data-shape="rectangle">
   <rect x="213.481" y="17" width="202.00599999999994" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
   <text x="314.484" y="35.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Purchases and credentials</text>
 </g>
-<g class="node" data-id="D" data-label="Claims and relationships" data-shape="rectangle">
-  <rect x="119.50125" y="136.8" width="184.22199999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="211.61225" y="155.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Claims and relationships</text>
+<g class="node" data-id="D" data-label="Lot Lake property history" data-shape="rectangle">
+  <rect x="115.42574999999997" y="136.8" width="192.373" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="211.61224999999996" y="155.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Lot Lake property history</text>
 </g>
 <g class="node" data-id="E" data-label="Check disclosure policy" data-shape="rectangle">
-  <rect x="119.50125" y="195.70000000000002" width="184.22199999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="211.61225" y="214.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Check disclosure policy</text>
+  <rect x="119.50124999999998" y="195.70000000000002" width="184.22199999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="211.61224999999996" y="214.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Check disclosure policy</text>
 </g>
 <g class="node" data-id="F" data-label="Public and personal views" data-shape="rectangle">
-  <rect x="18.482000000000028" y="256.6" width="195.33699999999996" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="116.15050000000001" y="275.05" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Public and personal views</text>
+  <rect x="22.001750000000015" y="256.6" width="195.33699999999996" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="119.67025" y="275.05" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Public and personal views</text>
 </g>
-<g class="node" data-id="G" data-label="Named partner case" data-shape="rectangle">
-  <rect x="226.819" y="256.6" width="160.51" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="307.07399999999996" y="275.05" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Named partner case</text>
+<g class="node" data-id="G" data-label="Drop for one case" data-shape="rectangle">
+  <rect x="230.33874999999995" y="256.6" width="146.43099999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="303.5542499999999" y="275.05" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Drop for one case</text>
 </g>
 </svg>

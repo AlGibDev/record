@@ -1,18 +1,18 @@
-var e=`# Record property vault and identity
+var e=`# Drop property vault and identity
 
 *Proposed protocol · December 2026 · Synthetic examples*
 
 A buyer moves in and discovers a leak around one of six replacement windows. The installer has closed. The manufacturer wants the model, installation date and evidence that its warranty follows the home. The seller never handed over the vault.
 
-With Record, the buyer would find the existing property, prove their authority, register a fresh key and request the eligible installation record. If the file cannot be recovered, the buyer can still control the vault and ask the manufacturer to reissue evidence. The previous owner’s loan application stays private throughout.
+With Drop, the buyer could find the existing property, prove their authority, register a fresh key and request the eligible installation record. If the file cannot be recovered, the buyer can still control the vault and ask the manufacturer to reissue evidence. The previous owner’s loan application stays private throughout.
 
-**The home keeps its identity. Each controller keeps their own private keys.** A sale changes who can authorize future use. The terms for each product determine what coverage continues and what the buyer must do. The manufacturer assesses the request. A court or land authority can resolve a title question outside Record.
+**The home keeps its identity. Each controller keeps their own private keys.** A sale changes who can authorize future use. The terms for each product determine what coverage continues and what the buyer must do. The manufacturer assesses the request. A court or land authority can resolve a title question outside Drop.
 
 > [!NOTE] Scope of the proposal
 >
-> These are design and test requirements. The examples use fictional homes, approvals and keys. The proposed registry tracks control of a Record vault. It has no power to convey real estate, settle a loan or resolve a legal dispute.
+> These are design and test requirements. The examples use fictional homes, approvals and keys. The proposed registry tracks control of a property vault. It has no power to convey real estate, settle a loan or resolve a legal dispute.
 
-**What the evidence supports.** [ReCheck](https://recheck.io/blog/events/digital-building-logbook-for-buildings) describes a transferable building logbook. [HM Land Registry](https://hmlandregistry.blog.gov.uk/2019/05/24/could-blockchain-be-the-future-of-the-property-market/) replayed a completed sale. [Commonlands](https://commonlands.org/legal#appendix-d) documents how to verify a land certificate against a published hash. Each answers a different question. The [precedents reviewed](BLOCKCHAIN_PRECEDENTS.md#what-the-vault-must-demonstrate) leave the full missing-seller case unproven. Record must show that a verified buyer can recover eligible evidence while the seller’s private history remains undiscoverable.
+**What the evidence supports.** [ReCheck](https://recheck.io/blog/events/digital-building-logbook-for-buildings) describes a transferable building logbook. [HM Land Registry](https://hmlandregistry.blog.gov.uk/2019/05/24/could-blockchain-be-the-future-of-the-property-market/) replayed a completed sale. [Commonlands](https://commonlands.org/legal#appendix-d) documents how to verify a land certificate against a published hash. Each answers a different question. The [precedents reviewed](BLOCKCHAIN_PRECEDENTS.md#what-the-vault-must-demonstrate) leave the full missing-seller case unproven. Drop must show that a verified buyer can recover eligible evidence while the seller’s private history remains undiscoverable.
 
 ## One home across two owners
 
@@ -55,7 +55,7 @@ A normal closing and an approved control claim are alternative paths. Starting f
 ## Identity, vault and exchange
 
 \`\`\`mermaid
-%% vault-boundaries | The registry authenticates a key binding. Record checks authority and source terms before the vault releases a case-specific package.
+%% vault-boundaries | The registry authenticates a key binding. Drop checks authority and source terms before the vault releases a case-specific package.
 flowchart TB
     A["On-chain property version"] --> B["Verify public key binding"]
     C["Owner signs one request"] --> B
@@ -87,7 +87,7 @@ The registry can enforce unique IDs. Detecting two IDs for the same physical hom
 
 ### What goes on-chain
 
-The proposed **property registry** records identity and control over time. **Record Anchor v1** publishes a batch commitment for independently checking evidence inclusion. The **payment provider** records settlement. Each has its own identifiers, authorization and failure handling.
+The proposed **property registry** records identity and control over time. A separate [batch commitment](CHAIN_SPEC.md#batch-commitment-format-v1) lets a recipient check inclusion independently. The **payment provider** records settlement. Each has its own identifiers, authorization and failure handling.
 
 | Public field | Meaning and limit |
 | --- | --- |
@@ -109,7 +109,7 @@ Suppose a key was retired on June 1. A signature first seen on June 5 carries a 
 
 Each signed transition binds the registry domain, property ID, action, expected version and state digest, next controller or lineage commitment, both destination key bindings and a salted commitment to the approved manifest where applicable, policy version, one-use operation ID and expiry. Keep the evidence bundle private. The registry enforces the applicable signer set and version. A service submitting a transaction cannot authorize it alone.
 
-- Record reserves the transition, persists its audit entry and queues an opaque operation reference together. Place a hold before a verified change can invalidate authority.
+- Drop reserves the transition, persists its audit entry and queues an opaque operation reference together. Place a hold before a verified change can invalidate authority.
 - An identical retry returns the saved outcome after authorization. Reject changed input under the same ID. Competing transitions from the same version cannot both succeed.
 - Track submitted, observed, finalized and applied separately. On timeout or reorganization, reconcile the canonical transaction and registry state before resubmission. Keep sensitive reads and changes on hold during disagreement.
 - Once finalized, record the new binding, advance the local version and invalidate previous grants and sessions in one private transaction. Preserve all active holds. Activate the new role and queue recovery only when permitted. Recovery can finish later. A crash between chain and application leaves work pending and resumable.
@@ -143,7 +143,7 @@ flowchart TB
 
 ### When cancellation arrives late
 
-At 10 a.m. the closing professional confirms the transfer. Record submits the signed change from v7 to v8. At 10:04 a.m. the professional reports a conflicting order. Record immediately holds both parties’ sensitive actions. A private cancellation cannot recall a transaction already in flight.
+At 10 a.m. the closing professional confirms the transfer. Drop submits the signed change from v7 to v8. At 10:04 a.m. the professional reports a conflicting order. Drop immediately holds both parties’ sensitive actions. A private cancellation cannot recall a transaction already in flight.
 
 | Registry outcome | Required action |
 | --- | --- |
@@ -155,7 +155,7 @@ Immediately before delivery, check the current role, binding, policy, hold set, 
 
 ## Claim a home without a handoff
 
-The buyer can choose **Claim this home** even if the seller is absent, refuses to cooperate or lost every device. A control claim asks Record to recognize a new controller. A source claim in the profile protocol is a statement of fact that may support that request.
+The buyer can choose **Claim this home** even if the seller is absent, refuses to cooperate or lost every device. A control claim asks Drop to recognize a new controller. A source claim in the profile protocol is a statement of fact that may support that request.
 
 \`\`\`mermaid
 %% vault-claim | An unverified request changes nothing. A credible conflict pauses sensitive actions until an independent decision.
@@ -195,9 +195,9 @@ For each action, version the accepted sources, independent verification method, 
 
 Give each hold a scope, owner, next review date, escalation deadline and release decision. A claimant can respond during a hold. If two independently verified conflicts exist, denying one leaves the other in force. Escalate unsafe notice, suspected coercion and failed delivery to a trained reviewer without exposing another party’s address.
 
-Record the effective event and the time Record first verified it. If a Monday sale comes to light on Thursday, identify intervening disclosures for incident review. Measure that delay separately from releases after the hold. A later decision cannot retract a delivered copy.
+Record the effective event and the time Drop first verified it. If a Monday sale comes to light on Thursday, identify intervening disclosures for incident review. Measure that delay separately from releases after the hold. A later decision cannot retract a delivered copy.
 
-Choose accepted evidence, notice intervals, review quorum and appeals with local partners before use. A recorder entry, title professional or closing attorney may supply evidence where appropriate. Record defers unresolved ownership questions to the competent authority.
+Choose accepted evidence, notice intervals, review quorum and appeals with local partners before use. A recorder entry, title professional or closing attorney may supply evidence where appropriate. Drop defers unresolved ownership questions to the competent authority.
 
 | Situation | What reviewers need to establish |
 | --- | --- |
@@ -279,13 +279,13 @@ The product terms determine whether coverage continues. Opening a file, register
 | Published terms | Consequence for the buyer |
 | --- | --- |
 | [Andersen E-Series, February 2015 edition](https://www.andersenwindows.com/-/media/Project/AndersenCorporation/AndersenWindows/AndersenWindows/files/technical-docs/warranty/warranty-windows-patiodoorsincludingstormwatch--e-series-9060302-feb2015.pdf#page=3) provides for transfer on a qualifying sale. Covered factory glazing and hardware have respective 20-year and 10-year terms from retail purchase. | A sale after 12 years leaves eight years on the illustrated glass term. The hardware term has elapsed. A leak still needs a defect assessment under the applicable exclusions. |
-| [Simonton replacement warranty, residential 5500 example](https://www.simonton.com/wp-content/uploads/Widen%20Assets/Documents/SIM25_Replacement-Warranty_7106249991101_MS_IMG_WEB-SPREAD.pdf#page=3) allows one transfer by the original residential holder for specified coverage. It requires notice within 30 days of the ownership change, the online transfer form and the product order number. | Check the transfer history. Count from the ownership change even if Record approves the buyer weeks later. Keep proof of submission and the response. |
+| [Simonton replacement warranty, residential 5500 example](https://www.simonton.com/wp-content/uploads/Widen%20Assets/Documents/SIM25_Replacement-Warranty_7106249991101_MS_IMG_WEB-SPREAD.pdf#page=3) allows one transfer by the original residential holder for specified coverage. It requires notice within 30 days of the ownership change, the online transfer form and the product order number. | Check the transfer history. Count from the ownership change even if Drop approves the buyer weeks later. Keep proof of submission and the response. |
 
 These editions illustrate two policies. Confirm the actual terms with the manufacturer for every product and case. A replacement sash may have a different history from the other five windows.
 
-**Day 29 of a disputed handoff.** The buyer has a copy of the terms. Direct them to the manufacturer with their own documents. The dispute stays open. When a claimant lacks access, show general guidance only. A personalized deadline requires authorized evidence of the terms and dates. Record cannot extend it.
+**Day 29 of a disputed handoff.** The buyer has a copy of the terms. Direct them to the manufacturer with their own documents. The dispute stays open. When a claimant lacks access, show general guidance only. A personalized deadline requires authorized evidence of the terms and dates. Drop cannot extend it.
 
-**Seller contact unavailable.** [Simonton’s transfer form](https://www.simonton.com/support/warranty-information/transfer-your-window-and-door-warranty/) marks the previous homeowner’s email as required. Record cannot infer it or fill it from a private file. Ask the manufacturer promptly whether it accepts another route using your own documents. Keep proof of any submission. An exception or extension is never automatic.
+**Seller contact unavailable.** [Simonton’s transfer form](https://www.simonton.com/support/warranty-information/transfer-your-window-and-door-warranty/) marks the previous homeowner’s email as required. Drop cannot infer it or fill it from a private file. Ask the manufacturer promptly whether it accepts another route using your own documents. Keep proof of any submission. An exception or extension is never automatic.
 
 **Reply arrives after closing.** Keep the response with the original case under its retention rules. An authorized operator checks the original applicant’s independent rights while access is pending. Never forward the reply to the buyer or use the seller’s expired property grant. A separate eligible disclosure needs the new buyer’s approval. A seller-only file must leave buyer-visible messages and counts unchanged.
 
@@ -293,9 +293,9 @@ These editions illustrate two policies. Confirm the actual terms with the manufa
 
 **A second sale.** Suppose this fictional policy permits one transfer. Show “Transfer limit reached” only if the manufacturer confirms the first transfer. If the history is unknown, request issuer review.
 
-### If Record closes
+### If Drop closes
 
-Could a homeowner still request service? In this proposed synthetic exercise, start on a clean device with no Record account, connection or cached data.
+Could a homeowner still request service? In this proposed synthetic exercise, start on a clean device with no Drop account, connection or cached data.
 
 Use a copy the owner obtained earlier under the source’s export terms. Include the signed installation, permitted product details, dated verification material and any applicable terms and registration reference such as REG-42. A readable summary gives the source, dates and service instructions. Exclude signing keys, bearer links, grants and seller data. A saved manifest documents only the earlier delivery. A buyer needs separate authority.
 

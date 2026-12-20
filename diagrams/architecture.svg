@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 892.2909999999999 265.40000000000003" width="892.2909999999999" height="265.40000000000003" style="--bg:#FBFBFA;--fg:#23272B;--line:#818B94;--accent:#647079;--muted:#555E67;--surface:#FCFCFC;--border:#C2C7CC" class="architecture" role="img" aria-labelledby="diagram-title" aria-describedby="diagram-description"><title id="diagram-title">Record evidence and disclosure architecture</title><desc id="diagram-description">Source evidence feeds claims and relationships. Disclosure policy controls public lookup and scoped case delivery. Eligible signed receipts can be batched, with a single commitment going on-chain.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 892.2909999999999 265.40000000000003" width="892.2909999999999" height="265.40000000000003" style="--bg:#FBFBFA;--fg:#23272B;--line:#818B94;--accent:#647079;--muted:#555E67;--surface:#FCFCFC;--border:#C2C7CC" class="architecture" role="img" aria-labelledby="diagram-title" aria-describedby="diagram-description"><title id="diagram-title">Drop by Lot Lake</title><desc id="diagram-description">Source evidence feeds claims and relationships. Disclosure policy controls public lookup and delivery of a warranty Drop. Eligible signed receipts can be batched, with a single commitment going on-chain.</desc>
 <style>
   text { font-family: Geist, Inter, system-ui, sans-serif; }
   svg {
@@ -58,10 +58,10 @@
 <polyline class="edge" data-from="Policy" data-to="Public" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="634.587,133.25 646.587,133.25 646.587,80.9 680.587,80.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
 <polyline class="edge" data-from="Policy" data-to="Private" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="634.587,146.70000000000002 680.587,146.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
 <polyline class="edge" data-from="Policy" data-to="Chain" data-style="dotted" data-arrow-start="false" data-arrow-end="true" points="634.587,160.15 646.587,160.15 646.587,212.50000000000003 680.587,212.50000000000003" fill="none" stroke="#5278A7" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead-235278A7)" />
-<g class="node" data-id="Claims" data-label="Claims &amp; relationships
+<g class="node" data-id="Claims" data-label="Lot Lake
 Source and effective date" data-shape="rectangle">
   <rect x="235.474" y="119.80000000000001" width="189.409" height="53.800000000000004" rx="0" ry="0" fill="#F3F4F5" stroke="#A9B0B7" stroke-width="0.75" />
-  <text x="330.1785" y="146.70000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="#1B1F23"><tspan x="330.1785" dy="-3.9000000000000012">Claims &amp; relationships</tspan><tspan x="330.1785" dy="16.900000000000002">Source and effective date</tspan></text>
+  <text x="330.1785" y="146.70000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="#1B1F23"><tspan x="330.1785" dy="-3.9000000000000012">Lot Lake</tspan><tspan x="330.1785" dy="16.900000000000002">Source and effective date</tspan></text>
 </g>
 <g class="node" data-id="Policy" data-label="Disclosure policy
 Case, purpose, recipient" data-shape="rectangle">
@@ -83,10 +83,10 @@ Published property facts" data-shape="rectangle">
   <rect x="680.587" y="54" width="185.70399999999998" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
   <text x="773.439" y="80.9" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="773.439" dy="-3.9000000000000012">Public lookup</tspan><tspan x="773.439" dy="16.900000000000002">Published property facts</tspan></text>
 </g>
-<g class="node" data-id="Private" data-label="Approved case
-Scoped disclosure" data-shape="rectangle">
-  <rect x="680.587" y="119.80000000000001" width="153.841" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
-  <text x="757.5074999999999" y="146.70000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="757.5074999999999" dy="-3.9000000000000012">Approved case</tspan><tspan x="757.5074999999999" dy="16.900000000000002">Scoped disclosure</tspan></text>
+<g class="node" data-id="Private" data-label="Warranty Drop
+Approved records" data-shape="rectangle">
+  <rect x="680.587" y="119.80000000000001" width="152.359" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="756.7665" y="146.70000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="756.7665" dy="-3.9000000000000012">Warranty Drop</tspan><tspan x="756.7665" dy="16.900000000000002">Approved records</tspan></text>
 </g>
 <g class="node" data-id="Chain" data-label="Batch proof
 On-chain commitment" data-shape="rectangle">

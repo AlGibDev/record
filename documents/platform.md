@@ -1,8 +1,10 @@
-# Record
+# Drop
 
 *Proposed platform architecture · December 2026*
 
-Record is a proposed homeowner product for planning work, comparing and accepting quotes, paying for work and keeping the evidence. Its exchange protocol lets authorized recipients reuse that evidence. A completed job adds a dated account of what was installed and who supplied the warranty, which can inform a later quote, insurance submission or sale.
+**Drop by Lot Lake** starts with one handoff. A homeowner approves a signed installation receipt for a manufacturer’s warranty case. Lot Lake supplies the property history. Drop checks authority, delivers the approved evidence and saves the recipient’s response. The [first build](build.md) can use a manually matched job and the manufacturer’s existing process.
+
+The rest of this specification describes how the same evidence could support quotes, payments, repairs and a sale. Each new use has its own requirements and permissions.
 
 
 ## Design around the homeowner’s next job
@@ -56,7 +58,7 @@ Give the public property projection its own data access, search index and cache 
 | Claims and profiles | `claims`, `claim_evidence`, `evidence`, `claim_resolutions`, `profile_views`, `activity_events`, `needs` | Store observed and effective times separately. Claims can supersede earlier ones. Version resolver policies. Retain only the permitted scope and duration. Scoped resolution selects eligible claims before filtering, search or aggregation. |
 | Catalog and providers | `organizations`, `provider_capabilities`, `service_areas`, `provider_credential_checks`, `catalog_items`, `variants`, `offers`, `external_references` | Geography, category, availability and credentials are independent checks. Map ordinary retail products to GTIN or supplier SKU when present. Provider-specific service identifiers remain namespaced. [Google product variant vocabulary](https://developers.google.com/search/docs/appearance/structured-data/product-variants/) |
 | Projects and sales | `projects`, `quote_requests`, `quotes`, `quote_revisions`, `quote_lines`, `agreements`, `orders`, `order_lines`, `work_orders`, `milestones`, `change_orders`, `returns`, `disputes` | Store the evidence revision references used by the quote. Snapshot terms, seller, currency and tax at acceptance. Unique accepted revision per contracting intent. A material scope or price change creates a signed amendment and any additional spending approval. [Measurement correction rules](evidence.md#correct-a-measurement) |
-| Equity and funds | `equity_snapshots`, `funding_applications`, `funding_agreements`, `funding_authorizations`, `order_allocations`, `payment_attempts`, `transfers`, `refunds`, `journal_entries`, `journal_lines`, `reconciliation_items` | Partner external IDs are unique within a connection. Monetary values are integer minor units with explicit currency. A balanced, append-only journal records financial movements Record is responsible for tracking. Provider balances reconcile to independent statements. |
+| Equity and funds | `equity_snapshots`, `funding_applications`, `funding_agreements`, `funding_authorizations`, `order_allocations`, `payment_attempts`, `transfers`, `refunds`, `journal_entries`, `journal_lines`, `reconciliation_items` | Partner external IDs are unique within a connection. Monetary values are integer minor units with explicit currency. A balanced, append-only journal records financial movements Drop is responsible for tracking. Provider balances reconcile to independent statements. |
 | Disclosure and proofs | `access_grants`, `disclosures`, `issuer_keys`, `attestations`, `anchor_batches`, `anchor_members`, `anchor_transactions` | Recipient, fields, subject, purpose and expiry scope each grant. Store status and issuer-key history and keep proof bytes as long as policy allows. Anchor membership stays off-chain. |
 | Integration | `partner_connections`, `commands`, `inbound_events`, `outbox_events`, `delivery_attempts` | A mutation writes its state and outbox event in the same database transaction. Unique operation keys and provider event IDs prevent duplicate effects. Append external observations and reconcile mismatches. |
 
@@ -72,7 +74,7 @@ Enforce tenant isolation with database row security and apply field and purpose 
 4. **Connect.** Filter providers by category, service area, availability and required credentials before ranking by fit, lead time and homeowner preferences. Preserve a rank explanation and label paid placement when used. At the homeowner’s request, send the selected provider only the quote fields needed for its stage. Obtain separate authority for a site visit, disclosure to another provider or marketing outreach.
 5. **Close the loop.** Preserve the installer’s work claim and the manufacturer’s warranty claim with their respective issuers and revisions. Link them to the home and project alongside quote and invoice references. The customer can see and dispute added facts. Future owners can receive eligible property claims under a new authorization. The previous household’s activity and financing stay private.
 
-## Record exchange protocol
+## Drop exchange protocol
 
 The [public and private profile protocol](profiles.md) defines subject references, request templates, per-case authority, and the exact disclosure boundary for partner applications.
 
@@ -129,23 +131,23 @@ Use durable operation IDs and provider idempotency keys. Lock funding authorizat
 | Funding | Application created → provider decision → usable, expired or suspended | The capital provider sets availability. Completed disclosures, holds and release conditions are tracked independently. |
 | Work | Awaiting start → active → submitted → accepted or disputed | The work provider submits evidence. The authorized customer or a contractually designated reviewer accepts it. A dispute holds the affected unpaid milestone. |
 | Payment | Requested → authorized → submitted → settled, failed or pending reconciliation | A rail confirms the movement. Refunds and reversals are linked compensating records. |
-| Warranty case | Pending → registered or declined | The manufacturer decides registration. Record tracks its decision and the version of the installation evidence it relied on. |
+| Warranty case | Pending → registered or declined | The manufacturer decides registration. Drop tracks its decision and the version of the installation evidence it relied on. |
 
 ### Example from measurement to warranty
 
 This fictional project includes optional equity financing and a later sale. An ordinary payment skips the lending steps. The first pilot ends at the manufacturer’s registration decision.
 
-1. **Measure the openings.** The homeowner selects six openings and asks for replacement quotes. An installer records dimensions and any unresolved conditions. Record exposes only the minimum relevant profile data to that installer.
-2. **Accept the scope.** The installer issues a site-measured quote for $12,000, with fabrication and acceptance milestones. The homeowner signs the exact revision, chooses an eligible funding option and completes the partner flow. Record displays quoted price separately from financing cost.
+1. **Measure the openings.** The homeowner selects six openings and asks for replacement quotes. An installer records dimensions and any unresolved conditions. Drop exposes only the minimum relevant profile data to that installer.
+2. **Accept the scope.** The installer issues a site-measured quote for $12,000, with fabrication and acceptance milestones. The homeowner signs the exact revision, chooses an eligible funding option and completes the partner flow. Drop displays quoted price separately from financing cost.
 3. **Confirm available funds.** The capital provider confirms usable funding and conditions. If the funding agreement supports milestone draws, approved amounts are allocated against the order. A payment request links the signed agreement, actual payee, approved milestone and amount. Fabrication and release follow the applicable contract gates.
 4. **Approve changes.** An unexpected opening repair raises the quote by $900. The installer submits a change order. Execution of additional scope requires a separate acceptance and funding approval or payment choice. The original agreement still explains the initial commitment.
 5. **Complete the work.** The installer signs `installation.completed` with its organization, the work date, installed models and counts, and the agreed minimum property binding. The homeowner can accept or dispute line items. The payment rail reports settlement independently.
-6. **Share for warranty registration.** The homeowner approves the signed claim for the independent manufacturer’s warranty case. The manufacturer verifies the approved package and decides whether to register. It signs its own warranty statement if registration succeeds.
+6. **Share for warranty registration.** The homeowner approves a Drop for the independent manufacturer’s warranty case. The manufacturer verifies the approved package and decides whether to register. It signs its own warranty statement if registration succeeds.
 7. **Carry eligible history forward.** After a [confirmed sale](vault.md#transfer-at-closing) or [reviewed claim](vault.md#claim-a-home-without-a-handoff), activate fresh buyer keys only when all required checks pass. Evaluate each eligible record independently. The seller’s personal data, payment history and account authorizations remain scoped to the seller. Warranty transfer eligibility follows the issuer’s terms. [Follow one window](platform.md#one-window-over-time).
 
 ### Record the manufacturer’s decision
 
-Open one case per live job. The homeowner approves a specific installation revision under `record.warranty-share/v1`. Record timestamps delivery of the [approved package](profiles.md#manufacturer-warranty-disclosure).
+Open one case per live job. The homeowner approves a specific installation revision under `record.warranty-share/v1`. Drop timestamps delivery of the [approved Drop](profiles.md#manufacturer-warranty-disclosure).
 
 An authenticated callback or authorized operator records the manufacturer’s dated decision. Keep pending or declined cases without creating a warranty. For a registration, link the manufacturer’s signed `warranty.issued` when received. Registration alone never decides a later repair. [What the homeowner keeps](profiles.md#what-the-homeowner-keeps)
 
@@ -153,14 +155,14 @@ Record which approved revision the manufacturer relied on, which request it skip
 
 ### One window over time
 
-W03 is the kitchen opening in the [six-window job](evidence.md#one-registration-request). Only authorized participants see product references. Later work here leaves the other five windows unchanged.
+W03 is the kitchen opening at 24 Juniper Point in the [six-window job](evidence.md#one-registration-request). Only authorized participants see product references. Later work here leaves the other five windows unchanged.
 
 | Event | Responsible party | What changes | Next action |
 | --- | --- | --- | --- |
 | Inspection | Inspector | Reports a cracked frame at W03. | Owner requests a quote. |
-| Measurement | Elm Works | Records the opening dimensions. | Owner accepts the measured scope. |
-| Installation | Elm Works | Signs for U1 at W03. The label matches order 700042, line 003. | Close the finding only after the inspector confirms resolution. |
-| Registration | Northlight Windows | Returns REG-42. | Owner keeps the service reference. |
+| Measurement | Northline Glass | Records the opening dimensions. | Owner accepts the measured scope. |
+| Installation | Northline Glass | Signs for U1 at W03. The label matches order 700042, line 003. | Close the finding only after the inspector confirms resolution. |
+| Registration | Evergreen Windows | Returns REG-42 for case WR-7k4. | Owner keeps the service reference. |
 | Sale | Independent closing partner | Confirms the transfer of ownership. | Buyer requests eligible records and checks [transfer terms](vault.md#when-a-warranty-follows-the-home). |
 | Leak eight years after installation | Buyer | Reports a new issue at W03. | Check the label and request a manufacturer assessment. |
 | Service decision | Manufacturer | Identifies U1 and requests an inspection. | Technician checks the leak before quoting work. |

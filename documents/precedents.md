@@ -1,8 +1,8 @@
-# Blockchain precedents for Neighborhood Intelligence
+# Blockchain precedents for Drop
 
 Research brief · December 7, 2026
 
-The closest examples cover different parts of Record. ProofChain published a home-history design. Commonlands took person-and-property documentation into a lending pilot. Figure operates a marketplace and registry for loan assets. The evidence behind each claim is described below.
+The closest examples cover different parts of Drop. ProofChain published a home-history design. Commonlands took person-and-property documentation into a lending pilot. Figure operates a marketplace and registry for loan assets. The evidence behind each claim is described below.
 
 ## Closest attempts
 
@@ -39,7 +39,7 @@ Other examples cover narrower parts of the concept. Ottó described privacy-pres
 
 ## What the vault must demonstrate
 
-The projects above document parts of a handoff. None of the sources reviewed demonstrates a new buyer recovering selected private records without the seller while unrelated personal history stays undiscoverable. That is the test for [Record’s vault](vault.md#compare-the-outcomes).
+The projects above document parts of a handoff. None of the sources reviewed demonstrates a new buyer recovering selected private records without the seller while unrelated personal history stays undiscoverable. That is the test for [Drop’s vault](vault.md#compare-the-outcomes).
 
 | Evidence | Design decision | How to test it |
 | --- | --- | --- |
@@ -50,12 +50,12 @@ The projects above document parts of a handoff. None of the sources reviewed dem
 
 The [warranty comparison](vault.md#when-a-warranty-follows-the-home) adds a separate commercial test. Can a manufacturer use the recovered evidence for the next owner under the applicable terms? Record the manufacturer’s actual decision, including any repeat collection.
 
-## What Record would need to show
+## What Drop would need to show
 
 **Start with one real handoff.** A window replacement with ordinary payment qualifies. The homeowner approves sharing the installer’s signed record privately with an independent manufacturer. It checks the signature and current status and decides whether to register the warranty. Count reuse only if the manufacturer confirms it registered the warranty, relied on that record and skipped its usual request for the same evidence.
 
-**Test publication separately.** Use synthetic receipts to publish a batch commitment. An outside party checks whether a specific receipt was included at publication. The issuer’s signature and current status remain separate checks. Keep profiles, contact details, permissions and documents off-chain. [EAS batch timestamping](https://docs.attest.org/docs/developer-tools/verify-timestamp), [Record chain design](chain.md)
+**Test publication separately.** Use synthetic receipts to publish a batch commitment. An outside party checks whether a specific receipt was included at publication. The issuer’s signature and current status remain separate checks. Keep profiles, contact details, permissions and documents off-chain. [EAS batch timestamping](https://docs.attest.org/docs/developer-tools/verify-timestamp), [Drop chain design](chain.md)
 
-**A relationship can be useful in one context and private in another.** For example, a service recipient can verify the contractor's role in a particular job without receiving that contractor's personal property relationships. Keep permissions on the relationship as well as on the fields. Neighborhood intelligence can use appropriately aggregated service patterns and authorized provider coverage. The cross-application design is tested when partners can reuse evidence while receiving only the relationships and facts they are allowed to see. [Record profile model](profiles.md)
+**A relationship can be useful in one context and private in another.** For example, a service recipient can verify the contractor's role in a particular job without receiving that contractor's personal property relationships. Keep permissions on the relationship as well as on the fields. Neighborhood intelligence can use appropriately aggregated service patterns and authorized provider coverage. The cross-application design is tested when partners can reuse evidence while receiving only the relationships and facts they are allowed to see. [Drop profile model](profiles.md)
 
 **Count real reuse.** Measure completed jobs, usable issuer-signed receipts and cases where a second organization accepted the evidence and skipped collection. Count publication separately as a technical milestone.

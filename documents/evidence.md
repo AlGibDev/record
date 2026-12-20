@@ -1,6 +1,6 @@
 # Evidence readiness and corrections
 
-The first window project needs to answer two questions. Does the case have usable evidence for its next step? If a source corrects something, which decisions need review? This specification covers those checks for one installer and one independent warranty recipient. [First-build scope](build.md) · [Profile exchange](profiles.md)
+**Readiness** asks whether a case has usable evidence now. **[Ripple](#ripple)** asks which decisions used an earlier version of a corrected fact. Both checks run inside a case the user is allowed to see. [First build](build.md) · [Profile exchange](profiles.md)
 
 ## Evaluate a case
 
@@ -14,7 +14,7 @@ Use an internal TypeScript function over indexed PostgreSQL rows. The server aut
 
 Return the template version, check time and the permitted requirement outcomes. Keep the input revisions and resolver version available to explain the result to an authorized reviewer. Show the holder or authorized operator what they can act on. A partner sees only the approved presentation and its allowed missing fields. A private claim outside that scope cannot change partner-visible results, counts, notifications or cache identifiers. [Case and disclosure policy](profiles.md#request-authorize-deliver)
 
-Readiness is advisory. Accepting a quote and issuing or retrieving an evidence package each use the relevant Record command and a current authority check. A disclosure binds the recipient and case to approved evidence revisions. A correction or different attachment requires fresh approval for a changed package. An earlier delivery remains the record of what was sent, and future retrieval follows the current grant and source rules.
+Readiness is advisory. Quote acceptance, delivery and retrieval each require current authority. A Drop binds one recipient, purpose and case to the approved revisions. Changing a revision or attachment requires fresh approval. Future retrieval follows the current grant and source rules.
 
 ### Changes in control or property boundaries
 
@@ -33,9 +33,11 @@ Confirm exact requirements and freshness with the installer and the warranty rec
 
 ### One registration request
 
-On May 12, 2026, the fictional installer Elm Works signs for six units of model A6 at home reference H17, valid only in this case. Northlight Windows, the fictional manufacturer, accepts Elm Works and requires order 700042 for registration. The homeowner approves the order as a separate case answer.
+At 24 Juniper Point, Northline Glass signs for six Alpine 400 windows installed on April 16, 2026. In [Lot Lake’s fictional example](https://lotlake.com/#exchange), Evergreen Windows requests the installation receipt for case WR-7k4. Its view excludes the quote, permit and inspection.
 
-Elm Works reads line 003 on the product label at opening W03 that day. Record who observed the match and when. An order may cover several units. The model, order or line alone cannot establish which unit is in W03. If the installer missed the line, the owner can check the label later.
+For the pilot rehearsal, add one requirement. Evergreen needs order 700042 to match the installation to its own records. In this example the order identifies the purchase but cannot confirm which windows went in. The owner approves that number separately. The Drop includes case-specific home reference H17. It excludes the owner’s full project file.
+
+Northline records seeing line 003 on the product label at opening W03 on April 16. The model, order or line alone cannot identify which unit is in W03. If the installer missed the line, the owner can check the label later.
 
 | What the check finds | State | Next action |
 | --- | --- | --- |
@@ -72,11 +74,25 @@ For a correction, keep R1, its delivery and the original decision. Obtain fresh 
 
 For physical work, preserve the earlier history and recheck terms. A repair date alone cannot restart coverage. This distinction draws on [GS1’s event history](https://ref.gs1.org/standards/epcis/2.0.1/#page=76) and [owner correction requests at CARFAX](https://support.carfax.com/article/request-a-correction-to-a-carfax-report).
 
+## Ripple
+
+Trace a correction to the decisions that used the old revision. For the kitchen window, a width correction affects the product selection. A model correction can affect a registration. A corrected loan reference stays in the financing file.
+
+For the first job, store the revision IDs used by the quote, the delivered Drop and the manufacturer’s reported decision. On correction, look up direct references to the superseded revision and follow a flagged selection to its quote. Check the case and role before displaying a reason. An authorized operator can resolve uncertain dependencies manually.
+
+| Finding | Action |
+| --- | --- |
+| The old revision was used | Open one review per affected item and correction. Save the decision, reason, reviewer and time when resolved. |
+| Complete inputs show no dependency | Leave the item alone. The other five measurements still stand. |
+| The inputs are incomplete | Mark the affected action unknown. Have the operator verify the source before proceeding. |
+
+A review grants no access. Keep the old delivery and decision. Only the issuer can correct its statement, only an authorized holder can approve a changed Drop, and only the manufacturer can change its warranty decision. No partner notification or automatic resend follows a correction.
+
 ## Correct a measurement
 
 Use the same stable opening reference and add a new claim revision with a link to the superseded revision. Record the issuer, collection method, units, effective time and observed time. Select the new eligible revision for current use once it meets the resolver policy. Keep the old revision available in the authorized history under the applicable retention terms.
 
-Use the recorded input revision references to find product selections and quotes that relied on the earlier measurement. Record a review flag tied to the affected item and correction. Reapplying the same correction keeps one flag per affected item. Unrelated openings and quotes keep their prior status.
+For W03, the installer revises the measured width from 914 mm to 900 mm. Check the product selection and the quote that used it. The warranty case requires models and counts. A width change alone leaves that case untouched.
 
 - **Before acceptance.** Check the referenced revisions and review state when accepting the current quote. If a correction has already made it stale, put the quote back in review and have the installer issue a current revision before acceptance. Use a transaction or version check so concurrent acceptance and correction see a consistent order.
 - **After acceptance.** Keep the signed revision and its evidence references. Route the impact to the installer and homeowner. If the work or price changes, use the existing amendment approval and funding or payment checks. Record the review outcome whether or not the agreement changes.
@@ -92,6 +108,8 @@ Use the six-opening project. Give one opening a homeowner measurement and then a
 | Required source status unavailable | The case shows `unknown`. An old readiness result confers no authority for release. |
 | Measurement changes while the quote is open | The affected selection and quote need review. Acceptance of the stale revision fails. Replaying the correction creates no duplicate flag. |
 | Measurement changes after acceptance | The signed agreement and its evidence references remain intact. The review appears in project history and any material change follows the amendment flow. |
+| R1 supplied the model used for registration and the installer issues R2 | Review the registration privately. Block reuse of superseded R1. A new approval can release R2 after fresh checks. Preserve the original result and count one case. |
+| Input history missing | Hold the dependent action for review. Do not infer that a missing reference proves independence. |
 | Private-only evidence changes | An unrelated case or public view returns the same content, counts, ordering and cache identifiers. |
 | A grant is revoked before release | A revocation committed before release prevents new delivery. Delivery already made retains its exact revision set under the applicable retention terms. |
 | Manufacturer receives the signed installation evidence | The independent recipient can use the approved models, counts, work date and property binding for a real follow-on task. Record whether it still has to request evidence from the homeowner. |

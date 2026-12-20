@@ -1,16 +1,20 @@
 var e=`# Executive overview
 
-You’ve just replaced six windows. Why look up the model numbers for the warranty when the installer already has them? With {{brand}}, the installer signs a record of the work. The manufacturer can use it with your permission.
+**Drop by Lot Lake** is a proposal for sharing evidence of work on a home. The installer already knows which six windows went in. Why should the homeowner have to find the model numbers again?
+
+[Lot Lake](https://lotlake.com/) organizes the home’s history. **A Drop** contains the records you approve for one recipient, purpose and case. You can share a signed installation receipt for a warranty while keeping the price private.
 
 ## One project, a record the next provider can use
 
-A project connects the home, the people involved and the evidence each can provide. The installation belongs in the home’s history. Your purchase belongs in your private account. Each fact keeps its source and date.
+Follow one fictional job at 24 Juniper Point.
 
 <!-- reader:steps -->
 
-1. **Agree on the work.** In this fictional example you accept a $12,000 quote for six windows. Any extra work needs separate approval.
-2. **Keep the receipt.** The installer signs a record of the models, quantities, installation date and home. The payment provider confirms settlement. If you use home equity, the lender handles approval and confirms when funds are available.
-3. **Share once.** Review exactly what the manufacturer requests and approve it for this registration. The manufacturer checks the installer’s signature and current status, then decides. Keep its response and any product reference for future service.
+1. **Agree on the work.** You accept a $12,000 quote for six windows. Any extra work needs separate approval.
+2. **Keep the receipt.** Northline Glass signs for six Alpine 400 windows installed on April 16. The payment provider confirms settlement separately.
+3. **Approve the Drop.** Evergreen Windows gets the signed receipt and a separately approved order number for this registration. It checks the signature and current status, then decides. Keep its reply for future service.
+
+If Northline corrects a model, [Ripple](EVIDENCE_SPEC.md#ripple) shows which decisions used the old receipt. The original Drop stays on file. You decide whether to send the correction. Evergreen decides whether the registration changes.
 
 ## When the home changes hands
 

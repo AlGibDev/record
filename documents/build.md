@@ -1,12 +1,26 @@
-# Record first build
+# Drop first build
 
 **Architecture decision brief · December 2026**
 
-Choose one paid window replacement already on an installer’s schedule. Use one service area, one homeowner, one product family and one independent manufacturer. In the six-window example, an ordinary payment through the existing provider qualifies.
+**Can a homeowner register a warranty without looking up the window models twice?** Start with one paid job already on the schedule, one homeowner, one installer and one independent manufacturer. Use the existing payment provider.
 
 > [!NOTE] Release boundary
 >
-> The first job uses private signed records. Financing is optional. A public permit import, automated property matching, neighborhood analysis and buyer handoffs can wait. Public proofs and vault control use separate fictional exercises.
+> Get the manufacturer to name one request it will skip if it accepts the installer’s statement. If an order lookup already answers the question, stop and find a real gap before building.
+
+## The smallest useful build
+
+Use a single private case. The operator matches the job manually, the homeowner reviews a Drop, and the manufacturer responds in its usual workflow. The operator can verify and log that response. The job needs no new partner portal.
+
+| Moment | What the person sees | What to save |
+| --- | --- | --- |
+| Review | Recipient, warranty purpose, exact receipt, extra answers, expiry, retention and excluded details. Approve or decline. | Decision, authority and approved revisions. A decline sends nothing. |
+| Delivery | Sent, blocked or awaiting a status check. | Dated manifest, status, delivered revisions and any failure reason. Retry the same delivery safely. |
+| Reply | Pending, registered or declined. Show the reference if supplied. | Manufacturer response, revision used, request skipped or repeated, and time. |
+
+For [Ripple](evidence.md#ripple), record the exact inputs and look them up on correction. Rehearse corrections with test data before the job. A reviewer handles exceptions. Use the existing case tables. The pilot needs no subscriptions or automatic resending.
+
+Lot Lake can supply a single matched property record. Broader imports, automated matching, financing, neighborhood analysis and ownership transfers can wait. Keep public proofs and vault exercises separate and synthetic.
 
 ## Order of implementation
 
@@ -20,62 +34,13 @@ Choose one paid window replacement already on an installer’s schedule. Use one
 
 Before the first live job, confirm the manufacturer’s accepted installers and trust sources, required product and property fields, issuer status freshness, normal collection step, and how it will report decisions. Use its requirements in `record.warranty-share/v1`. [Manufacturer acceptance contract](developer.md#what-the-manufacturer-needs)
 
-1. **Issue the evidence.** The installer signs `installation.completed` with its identity, installed models and counts, work date, and the agreed minimum property binding. Evaluate the template on demand and show unresolved requirements to the homeowner or authorized operator. [Evidence readiness and corrections](https://algibdev.github.io/record/read/evidence/)
-2. **Deliver under an approved grant.** Bind the manufacturer and warranty case to the approved revision. Recheck current authority and issuer status at release. Send the original signed claim, fresh signed issuer status, and the Record-signed delivery manifest. Save the delivered revision set.
+1. **Issue the evidence.** The installer signs `installation.completed` with its identity, installed models and counts, work date, and the agreed minimum property binding. Evaluate the template on demand and show unresolved requirements to the homeowner or authorized operator. [Evidence readiness and corrections](evidence.md)
+2. **Deliver the Drop.** Bind the manufacturer and warranty case to the approved revision. Recheck current authority and issuer status at release. Send the original signed claim, fresh signed issuer status, and the Drop-signed delivery manifest. Save the delivered revision set.
 3. **Capture the warranty decision.** The manufacturer verifies the issuer, signature, current status, and required fields in its own workflow. It reports the registration result, whether it relied on the installer’s statement, and which evidence it asked for again, if any. If registration succeeds, retain its separately issued warranty statement under the applicable sharing terms.
 
-## Five cross-industry patterns to borrow
-
-Each pattern addresses a decision the pilot has to handle.
-
-| Pattern | Use in Record |
-| --- | --- |
-| **Supply chain asset lifecycle** | GS1 EPCIS can associate an item with a parent or location and later remove that association. Keep a window opening as a stable record, and log each installation, removal or correction with the actor, date and evidence. The same model works for an appliance, HVAC unit or roof assembly. Adopt the full EPCIS vocabulary when a supplier asks for it. [GS1 EPCIS AssociationEvent](https://ref.gs1.org/standards/epcis/2.0.1/#page=96) |
-| **Aviation cargo data sharing** | IATA ONE Record gives participants a shared shipment view while contributors govern access to their data. Record can assemble a project view using adopted facts and partner references. Fetch a restricted file from its source when the recipient needs it and has permission. [IATA ONE Record](https://www.iata.org/en/programs/cargo/e/one-record) |
-| **Open banking permissions** | Show the homeowner who can access which fields, for what purpose and until when. The grant is scoped to one project and recipient. Ending the grant stops new access. Reuse that pattern for an installer’s quote request or a lender’s application handoff. [Open Banking consent and revocation](https://standards.openbanking.org.uk/customer-experience-guidelines/dashboards/ais-consent-dashboard-revocation-refresh/latest/) |
-| **Automotive history reports** | CARFAX gives owners a route to request a correction. Give the home record a coverage statement and an owner-visible correction process. A superseding signed claim updates the current view while the earlier proof remains verifiable as historical evidence. [CARFAX correction workflow](https://support.carfax.com/article/request-a-correction-to-a-carfax-report) |
-| **Procurement matching** | Accounts payable teams match the purchase order, receipt and invoice before releasing payment. Use the accepted quote revision, accepted work or milestone, and actual payment amount as Record’s equivalent. Compare line scope and amount. Route discrepancies to a person. [Oracle procurement matching](https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/implementing-procurement.pdf) |
-
-## Property identity demonstration
-
-Run the [vault acceptance suite](vault.md#implementation-and-acceptance) on an isolated chain using fictional homes. It has its own release decision. The private warranty pilot can proceed independently.
-
-1. Register one property and verify its public binding outside the application. Start survey, permitting, financing and warranty cases with distinct approvals.
-2. Rehearse a sale, cancellation, missed handoff, challenge, denial, appeal and approved change with fresh keys. Repeat with an unavailable seller and with a lost device.
-3. Prove which files can be recovered under each custody policy. Check for forbidden reads during holds, after cutover and across parcel successors.
-4. Reconcile an interrupted chain update and report recovery coverage, unresolved files and unauthorized disclosure counts separately from live warranty adoption.
-
-### Evidence required for expansion
-
-Run the [seven failure cases](vault.md#failure-cases-to-reproduce) against both the isolated registry and the [witnessed directory](chain.md#what-the-registry-must-prove). Retain the fixture, policy version, event order, independent verdicts and reasons for every difference. Require zero double successors and zero unauthorized releases. Report the gap between effective sale and detection separately.
-
-| Measure | Denominator |
-| --- | --- |
-| Recovery coverage | Readable revisions out of all eligible revisions. Also report success among those with a working key path. Count reissues separately. |
-| Timely notice | Notices submitted on time out of cases requiring notice. Identify missing dates and unresolved deadlines explicitly. |
-| Continued coverage | Manufacturer-confirmed transfers out of all transfer requests, with pending and denied cases visible. |
-| Alternative evidence | Cases resolved by another source out of cases where standard status could not be established. Exclude them from first-registration reuse. |
-
-Mark empty groups unmeasured. A live custody trial requires an independent review and restore drill. A public identifier needs an outside verifier who demonstrates a benefit over the private directory and an acceptable privacy assessment. Neither follows from a successful warranty registration.
-
-## Blockchain that works with an existing contract
-
-Publish the Record Anchor v1 batch commitment through the existing EAS contract. Use one resolver-free schema with `bytes32 batchId`, `bytes32 root`, `uint64 leafCount` and `uint16 formatVersion`. The publisher submits one non-revocable attestation per sealed batch with a zero-address recipient and no expiry. The export includes the attestation UID and transaction hash. [Blockchain proof format](chain.md), [EAS schema registration](https://docs.attest.org/docs/tutorials/create-a-schema)
-
-An outside verifier checks the finalized transaction, chain, EAS deployment, schema, publisher, payload and inclusion path. It checks the issuer signature and current statement status separately. A correction can supersede the signed claim while the original inclusion proof remains valid as history. [EAS attestation reads](https://docs.attest.org/docs/tutorials/get-an-attestation)
-
-For Record Anchor v1, publish only aggregate commitments and their technical metadata. Persist each batch and publication attempt before submission. Reconcile an uncertain send against the transaction and publisher nonce before retrying. A chain outage leaves the batch pending while the project can still issue and share a private receipt. [Base finality](https://docs.base.org/base-chain/specs/protocol/consensus/derivation)
-
-The EAS deployments returned bytecode in the recorded Base Sepolia RPC check. The next milestone is registering the project schema and publishing a synthetic fixture. [Base Sepolia network verification](https://docs.base.org/base-chain/api-reference/ethereum-json-rpc-api/eth_chainId)
-
-| Blockchain option | When it earns its place |
-| --- | --- |
-| **EAS batch proof** | First choice when the demo needs an Ethereum-readable proof and an independent recipient. The existing contract is enough. |
-| **OpenTimestamps** | Use if the verifier only needs independent proof that a document or commitment existed by a certain time. It anchors to Bitcoin. The issuer still signs the statement. [OpenTimestamps](https://opentimestamps.org/) |
-| **Custom contract or partner stablecoin payment** | Add when a qualified payer and payee need on-chain money movement, or when another smart contract has to enforce a business rule the current registry cannot express. Choose partner settlement first when available. |
-| **Tokenized financing asset** | Use the capital provider’s registry when the product requires on-chain loan ownership or transfer. Figure’s Provenance implementation is a separate rail for that purpose. [Figure loan origination on Provenance](https://developer.provenance.io/docs/learn/provenance-applications/loan-origination-system-los/) |
-
 ## Failure cases to rehearse
+
+Test the handoff before the live job. Scenarios involving a sale or a closed installer belong to the separate recovery exercise.
 
 - **An accepted quote expires during fabrication.** Keep the accepted agreement and its terms. Prevent a new acceptance of the expired revision. A revised scope requires a new approval under the relevant contract.
 - **The installer corrects a site measurement.** Rehearse 914 mm to 900 mm for the same opening before and after quote acceptance. Flag affected selections and quotes. Review an open quote before acceptance. Keep the signed revision and approve an amendment if work or price changes.
@@ -115,6 +80,59 @@ Each decision needs its own evidence. A demonstration cannot establish partner a
 | Batch proof | Synthetic | An independent client verifies the [Base Sepolia sample](chain.md#what-the-first-blockchain-demo-must-prove) and rejects altered data and untrusted publishers. Live use needs a verifier’s request and privacy review. |
 | Vault control | Synthetic | Compare [recovery and disclosure checks](vault.md#implementation-and-acceptance) before considering custody. |
 
-Use on-demand SQL as the readiness baseline. Add a background projection when recurring checks across real cases show a measurable need. [Evaluation and expansion gates](https://algibdev.github.io/record/read/evidence/#when-to-expand)
+Use on-demand SQL as the readiness baseline. Add a background projection when recurring checks across real cases show a measurable need. [Evaluation and expansion gates](evidence.md#when-to-expand)
 
 Start with the installer, existing payment provider and manufacturer. Add another use case only when the next recipient names the evidence it accepts and the team can support and reconcile that exchange. Programmable settlement requires a partner responsible for custody, payout and reconciliation.
+
+## Five cross-industry patterns to borrow
+
+Each pattern addresses a decision the pilot has to handle.
+
+| Pattern | Use in Drop |
+| --- | --- |
+| **Supply chain asset lifecycle** | GS1 EPCIS can associate an item with a parent or location and later remove that association. Keep a window opening as a stable record, and log each installation, removal or correction with the actor, date and evidence. The same model works for an appliance, HVAC unit or roof assembly. Adopt the full EPCIS vocabulary when a supplier asks for it. [GS1 EPCIS AssociationEvent](https://ref.gs1.org/standards/epcis/2.0.1/#page=96) |
+| **Aviation cargo data sharing** | IATA ONE Record gives participants a shared shipment view while contributors govern access to their data. Drop can assemble a project view using adopted facts and partner references. Fetch a restricted file from its source when the recipient needs it and has permission. [IATA ONE Record](https://www.iata.org/en/programs/cargo/e/one-record) |
+| **Open banking permissions** | Show the homeowner who can access which fields, for what purpose and until when. The grant is scoped to one project and recipient. Ending the grant stops new access. Reuse that pattern for an installer’s quote request or a lender’s application handoff. [Open Banking consent and revocation](https://standards.openbanking.org.uk/customer-experience-guidelines/dashboards/ais-consent-dashboard-revocation-refresh/latest/) |
+| **Automotive history reports** | CARFAX gives owners a route to request a correction. Give the home record a coverage statement and an owner-visible correction process. A superseding signed claim updates the current view while the earlier proof remains verifiable as historical evidence. [CARFAX correction workflow](https://support.carfax.com/article/request-a-correction-to-a-carfax-report) |
+| **Procurement matching** | Accounts payable teams match the purchase order, receipt and invoice before releasing payment. Use the accepted quote revision, accepted work or milestone, and actual payment amount as Drop’s equivalent. Compare line scope and amount. Route discrepancies to a person. [Oracle procurement matching](https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/implementing-procurement.pdf) |
+
+## Property identity demonstration
+
+This is a separate exercise with fictional homes. The warranty pilot can proceed without it.
+
+Run the [vault acceptance suite](vault.md#implementation-and-acceptance) on an isolated chain using fictional homes. It has its own release decision. The private warranty pilot can proceed independently.
+
+1. Register one property and verify its public binding outside the application. Start survey, permitting, financing and warranty cases with distinct approvals.
+2. Rehearse a sale, cancellation, missed handoff, challenge, denial, appeal and approved change with fresh keys. Repeat with an unavailable seller and with a lost device.
+3. Prove which files can be recovered under each custody policy. Check for forbidden reads during holds, after cutover and across parcel successors.
+4. Reconcile an interrupted chain update and report recovery coverage, unresolved files and unauthorized disclosure counts separately from live warranty adoption.
+
+### Evidence required for expansion
+
+Run the [seven failure cases](vault.md#failure-cases-to-reproduce) against both the isolated registry and the [witnessed directory](chain.md#what-the-registry-must-prove). Retain the fixture, policy version, event order, independent verdicts and reasons for every difference. Require zero double successors and zero unauthorized releases. Report the gap between effective sale and detection separately.
+
+| Measure | Denominator |
+| --- | --- |
+| Recovery coverage | Readable revisions out of all eligible revisions. Also report success among those with a working key path. Count reissues separately. |
+| Timely notice | Notices submitted on time out of cases requiring notice. Identify missing dates and unresolved deadlines explicitly. |
+| Continued coverage | Manufacturer-confirmed transfers out of all transfer requests, with pending and denied cases visible. |
+| Alternative evidence | Cases resolved by another source out of cases where standard status could not be established. Exclude them from first-registration reuse. |
+
+Mark empty groups unmeasured. A live custody trial requires an independent review and restore drill. A public identifier needs an outside verifier who demonstrates a benefit over the private directory and an acceptable privacy assessment. Neither follows from a successful warranty registration.
+
+## Blockchain that works with an existing contract
+
+Publish a version 1 batch commitment through the existing EAS contract. Use one resolver-free schema with `bytes32 batchId`, `bytes32 root`, `uint64 leafCount` and `uint16 formatVersion`. The publisher submits one non-revocable attestation per sealed batch with a zero-address recipient and no expiry. The export includes the attestation UID and transaction hash. [Blockchain proof format](chain.md), [EAS schema registration](https://docs.attest.org/docs/tutorials/create-a-schema)
+
+An outside verifier checks the finalized transaction, chain, EAS deployment, schema, publisher, payload and inclusion path. It checks the issuer signature and current statement status separately. A correction can supersede the signed claim while the original inclusion proof remains valid as history. [EAS attestation reads](https://docs.attest.org/docs/tutorials/get-an-attestation)
+
+Publish only aggregate commitments and their technical metadata. Persist each batch and publication attempt before submission. Reconcile an uncertain send against the transaction and publisher nonce before retrying. A chain outage leaves the batch pending while the project can still issue and share a private receipt. [Base finality](https://docs.base.org/base-chain/specs/protocol/consensus/derivation)
+
+The EAS deployments returned bytecode in the recorded Base Sepolia RPC check. The next milestone is registering the project schema and publishing a synthetic fixture. [Base Sepolia network verification](https://docs.base.org/base-chain/api-reference/ethereum-json-rpc-api/eth_chainId)
+
+| Blockchain option | When it earns its place |
+| --- | --- |
+| **EAS batch proof** | First choice when the demo needs an Ethereum-readable proof and an independent recipient. The existing contract is enough. |
+| **OpenTimestamps** | Use if the verifier only needs independent proof that a document or commitment existed by a certain time. It anchors to Bitcoin. The issuer still signs the statement. [OpenTimestamps](https://opentimestamps.org/) |
+| **Custom contract or partner stablecoin payment** | Add when a qualified payer and payee need on-chain money movement, or when another smart contract has to enforce a business rule the current registry cannot express. Choose partner settlement first when available. |
+| **Tokenized financing asset** | Use the capital provider’s registry when the product requires on-chain loan ownership or transfer. Figure’s Provenance implementation is a separate rail for that purpose. [Figure loan origination on Provenance](https://developer.provenance.io/docs/learn/provenance-applications/loan-origination-system-los/) |

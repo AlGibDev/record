@@ -1,12 +1,12 @@
 var e=`# {{brand}}
 
-**A profile engine for property and consumers**
+**Drop by Lot Lake · Private sharing for one case**
 
 *Developer discussion draft · December 2026*
 
-{{brand}} connects a **property profile**, which describes a place and its history, with a **consumer profile**, which holds a person’s authorized activity, preferences, purchases and credentials. A person can act in different roles across different homes.
+[Lot Lake](https://lotlake.com/) organizes property history. Each installation links a home, an installer and a date. Personal purchases and financing stay in a separate consumer profile.
 
-**Record** connects evidence to those profiles and applies a recipient’s access policy. The same model can supply an eligible permit for public lookup, measurements for a quote or approved property and applicant evidence for financing.
+**A Drop** is the dated evidence package approved for one recipient, purpose and case. **[Ripple](EVIDENCE_SPEC.md#ripple)** follows a correction back to decisions that used the earlier revision. Start with a warranty registration. The same history could later support a repair or a sale under fresh authority.
 
 ## How data moves through {{brand}}
 
@@ -17,10 +17,10 @@ A connector resolves the subject, records what its source asserted, and attaches
 flowchart TB
     A["Parcel, permit and listing"] --> C["Connect and attribute"]
     B["Purchases and credentials"] --> C
-    C --> D["Claims and relationships"]
+    C --> D["Lot Lake property history"]
     D --> E["Check disclosure policy"]
     E --> F["Public and personal views"]
-    E --> G["Named partner case"]
+    E --> G["Drop for one case"]
 \`\`\`
 
 [Explore the interactive architecture](#architecture)
@@ -28,11 +28,13 @@ flowchart TB
 **What a recipient can verify.** A signature identifies the issuer and detects changes to their statement. Imported and derived facts carry sources and methods. An optional blockchain receipt proves inclusion in a published batch. Personal data stays off-chain.
 
 
-## The Record protocol
+## The Drop protocol
 
 A profile is assembled from **subjects, claims, and relationships**. A connector emits a typed claim or relationship with a source reference, effective and observed times, evidence, and a sharing policy. A permit, a measured dimension, and a consumer’s stated preference can each keep their provenance when displayed together.
 
-**The application case is the unit of sharing.** A versioned template defines what the recipient requires, which sources it accepts, and how fresh the evidence must be. A request binds the recipient, case, and subjects. A grant records what an authorized person approved. The response is an exact, dated snapshot of the values and evidence delivered.
+**Keep permission, delivery and outcome separate.** A versioned template defines required fields, acceptable sources and freshness. A grant records what someone approved. A Drop captures what the service actually delivered. Only the recipient can say what it used. One case can have a corrected delivery and still count as one registration.
+
+Keep existing template IDs such as \`record.warranty-share/v1\`, signing headers and proof inputs stable. The product name is display text. A change to signed bytes would require a separately versioned format.
 
 ### Trace one imported fact
 
@@ -90,7 +92,7 @@ Use **TypeScript, one Next.js app, and PostgreSQL** for subjects, typed relation
 
 ### Evidence readiness and corrections
 
-Evaluate the quote and warranty templates on demand in TypeScript against authorized rows in PostgreSQL. Show the holder or authorized operator whether the case is ready, a required item is missing, or current evidence cannot be established. Keep the input revisions so a correction can flag affected selections and quotes for review. An agreement keeps the revisions it was accepted against. Material changes use the amendment flow. Accepting a quote, issuing a disclosure, and retrieving it each require a current authority check. Add a background readiness view when repeated checks show a measured need. [Evidence readiness and corrections](https://algibdev.github.io/record/read/evidence/)
+Evaluate the quote and warranty templates on demand in TypeScript against authorized rows in PostgreSQL. Show the holder or authorized operator whether the case is ready, a required item is missing, or current evidence cannot be established. Keep the input revisions so a correction can flag affected selections and quotes for review. An agreement keeps the revisions it was accepted against. Material changes use the amendment flow. Accepting a quote, issuing a disclosure, and retrieving it each require a current authority check. Add a background readiness view when repeated checks show a measured need. [Evidence readiness and corrections](EVIDENCE_SPEC.md)
 
 ### Implement the property vault
 
@@ -104,7 +106,7 @@ Document who administers the recovery services, where plaintext appears and how 
 
 ### What blockchain verifies
 
-The installer and manufacturer issue their own signed statements. Live warranty exchange uses private signatures and fresh issuer status. For the synthetic demonstration, Record groups salted commitments into a Merkle tree and publishes one batch root through the existing **Ethereum Attestation Service on Base Sepolia**. An outside verifier checks synthetic inclusion using the exported proof and a public node. The chain carries batch metadata and a root. Personal identities, documents, and grants stay off-chain. A correction can supersede a claim while its old inclusion proof still verifies as historical evidence. [EAS deployments](https://docs.attest.org/docs/quick--start/contracts), [Merkle inclusion proofs](https://www.rfc-editor.org/rfc/rfc9162.html#section-2.1)
+The installer and manufacturer issue their own signed statements. Live warranty exchange uses private signatures and fresh issuer status. For the synthetic demonstration, Drop groups salted commitments into a Merkle tree and publishes one batch root through the existing **Ethereum Attestation Service on Base Sepolia**. An outside verifier checks synthetic inclusion using the exported proof and a public node. The chain carries batch metadata and a root. Personal identities, documents, and grants stay off-chain. A correction can supersede a claim while its old inclusion proof still verifies as historical evidence. [EAS deployments](https://docs.attest.org/docs/quick--start/contracts), [Merkle inclusion proofs](https://www.rfc-editor.org/rfc/rfc9162.html#section-2.1)
 
 Use OpenID for Verifiable Presentations for wallet-based credential sharing when a receiving partner supports it. [OpenID4VP](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html)
 
@@ -133,37 +135,37 @@ Existing systems offer examples for individual parts of the design. {{brand}}’
 
 | Design choice | What informed it |
 | --- | --- |
-| **Batch signed service receipts** | ProofChain published a home-history design with batch anchors. Record adopts the pattern for eligible installation and warranty statements. |
-| **Give the recipient a portable proof** | Commonlands documented a field pilot in which an independent organization used evidence tied to a person and property. Record tests whether an independent manufacturer can use the installer’s record for warranty registration. |
-| **Leave loan authority with the lender** | Figure’s Provenance implementation is a separate system for loan assets. Record keeps only a scoped project reference and the lender’s confirmed status. |
+| **Batch signed service receipts** | ProofChain published a home-history design with batch anchors. Drop adopts the pattern for eligible installation and warranty statements. |
+| **Give the recipient a portable proof** | Commonlands documented a field pilot in which an independent organization used evidence tied to a person and property. Drop tests whether an independent manufacturer can use the installer’s record for warranty registration. |
+| **Leave loan authority with the lender** | Figure’s Provenance implementation is a separate system for loan assets. Drop keeps only a scoped project reference and the lender’s confirmed status. |
 
 The [blockchain precedents](BLOCKCHAIN_PRECEDENTS.md) describe each project’s evidence and sources, including building logbooks, reusable credentials, title and settlement.
 
 
 ## The equity project from quote to warranty
 
-A paid customer testimonial published by Figure describes a $40,000 renovation funded in part by a HELOC. The optional equity example uses a separate, fictional **$12,000 six-window replacement**. The homeowner accepts a revisioned quote and completes a lender-hosted application. The homeowner pays through the existing rail unless the partner approves direct disbursement. Record tracks the lender decision, available funding, and settled payment separately. [Figure homeowner story](https://www.figure.com/blog/figure-out-40k-home-transformation-with-a-heloc/)
+A paid customer testimonial published by Figure describes a $40,000 renovation funded in part by a HELOC. The optional equity example uses a separate, fictional **$12,000 six-window replacement**. The homeowner accepts a revisioned quote and completes a lender-hosted application. The homeowner pays through the existing rail unless the partner approves direct disbursement. Drop tracks the lender decision, available funding, and settled payment separately. [Figure homeowner story](https://www.figure.com/blog/figure-out-40k-home-transformation-with-a-heloc/)
 
 | Where the data lives | What goes there |
 | --- | --- |
 | **Public web, off-chain** | Eligible permit facts and coverage from the public property view. Publication of a permit follows source terms and says only what the source confirms. |
-| **Record, restricted off-chain** | Home and consumer profile links, quote versions, measurements, grant and disclosure records, job photos, acceptance, purchase details, and payment reconciliation. The installer sees the scope, site details and its own payment status. |
-| **Lender and payment provider** | The lender keeps underwriting, application documents and the loan ledger. The processor confirms the payment movement. Record keeps scoped references and status as permitted. |
-| **Manufacturer’s private warranty package** | The installer’s signed completion statement, fresh issuer status, and the case-specific Record delivery manifest. Borrower financing stays with the lender and the restricted project workflow. |
-| **Public Base Sepolia, synthetic data** | One EAS attestation from a Record publisher containing \`batchId\`, \`root\`, \`leafCount\` and \`formatVersion\`. Each eligible signed statement uses its own random salt. Addresses, project prices, identity links, grants and documents stay off-chain. |
+| **Drop, restricted off-chain** | Home and consumer profile links, quote versions, measurements, grant and disclosure records, job photos, acceptance, purchase details, and payment reconciliation. The installer sees the scope, site details and its own payment status. |
+| **Lender and payment provider** | The lender keeps underwriting, application documents and the loan ledger. The processor confirms the payment movement. Drop keeps scoped references and status as permitted. |
+| **Manufacturer’s private warranty package** | The installer’s signed completion statement, fresh issuer status, and the case-specific Drop delivery manifest. Borrower financing stays with the lender and the restricted project workflow. |
+| **Public Base Sepolia, synthetic data** | One EAS attestation from a Drop publisher containing \`batchId\`, \`root\`, \`leafCount\` and \`formatVersion\`. Each eligible signed statement uses its own random salt. Addresses, project prices, identity links, grants and documents stay off-chain. |
 
 ### What the manufacturer needs
 
-Start with one job and one product family. Ask the manufacturer which usual request an installer’s statement would replace. If an order lookup already answers it, stop this test. These public examples describe intake. Acceptance of Record would need separate confirmation.
+Start with one job and one product family. Ask the manufacturer which usual request an installer’s statement would replace. If an order lookup already answers it, stop this test. These public examples describe intake. Acceptance of Drop would need separate confirmation.
 
-| Requirement | Source | Purpose | Can stay outside Record |
+| Requirement | Source | Purpose | Can stay outside Drop |
 | --- | --- | --- | --- |
 | Order number, installation date, collection and counts | [Simonton registration form](https://www.simonton.com/support/warranty-information/register-your-window-and-door-warranty/) | Identify the order and installed products. | The homeowner can enter personal details directly with Simonton. |
 | Sales order and line number | [Milgard service guidance](https://www.milgard.com/frequently-asked-questions) | Identify a window for service. Milgard treats registration as optional for coverage. | The manufacturer can keep the full service file. |
 
 For the [fictional registration](EVIDENCE_SPEC.md#one-registration-request), confirm accepted installers and keys, required identifiers, minimum home match and maximum status age in \`record.warranty-share/v1\`. Agree on a delivery channel and how the manufacturer will confirm reliance or a repeat request.
 
-The manufacturer checks the original \`installation.completed\` signature, fresh signed status and Record’s delivery manifest against the approved case. It issues \`warranty.issued\` on registration. A correction needs a new installer statement and fresh approval. [Disclosure contract](PROFILE_SPEC.md#manufacturer-warranty-disclosure) · [Pilot measures](BUILD_SCOPE.md#measure-pilot-reuse)
+The manufacturer checks the original \`installation.completed\` signature, fresh signed status and Drop’s delivery manifest against the approved case. It issues \`warranty.issued\` on registration. A correction needs a new installer statement and fresh approval. [Disclosure contract](PROFILE_SPEC.md#manufacturer-warranty-disclosure) · [Pilot measures](BUILD_SCOPE.md#measure-pilot-reuse)
 
 Agree separately on alternatives if the installer closes. For later transfers confirm the product terms, permitted transfer count, evidence, deadline and notice channel. [Warranty decisions after a sale](EVIDENCE_SPEC.md#warranty-decisions-after-a-sale)
 

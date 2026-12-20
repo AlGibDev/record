@@ -1,17 +1,17 @@
-# Record market research
+# Drop market research
 
 *Market research · December 2026*
 
 ## The opportunity to test
 
-A homeowner already works with separate installers, retailers and financing providers. The opportunity is to carry approved evidence between them. The first commercial test is whether an independent manufacturer can register a window warranty using the installer’s signed record and skip its usual request for the same evidence.
+A homeowner already works with separate installers, retailers and financing providers. A Drop could carry approved evidence between them. The first commercial test is whether an independent manufacturer can register a window warranty using the installer’s signed record and skip its usual request for the same evidence.
 
-Start with window replacement, one service area, and an installer already receiving homeowner demand. Windows test several difficult handoffs at once, including sizing, labor and materials, quote revisions, funding, installation, and warranty. A later category, such as closets or storage, would need its own operator and a defined use for the resulting evidence. Harvard’s remodeling research offers a way to size category spend in the relevant geography and household segment. Its national home improvement and repair figures cover a much wider market than this product could initially serve. [Harvard Joint Center for Housing Studies remodeling research](https://www.jchs.harvard.edu/research-areas/remodeling/lira)
+Start with window replacement, one service area, and an installer already receiving homeowner demand. Start by asking the warranty team which step takes the most repeat work. Compare the Drop with the cheapest existing route, including an order lookup or an emailed receipt. A later category, such as closets or storage, would need its own operator and a defined use for the resulting evidence. Harvard’s remodeling research offers a way to size category spend in the relevant geography and household segment. Its national home improvement and repair figures cover a much wider market than this product could initially serve. [Harvard Joint Center for Housing Studies remodeling research](https://www.jchs.harvard.edu/research-areas/remodeling/lira)
 
 
 ## The closest existing products
 
-| Existing capability | Implication for Record |
+| Existing capability | Implication for Drop |
 | --- | --- |
 | Hometap combines equity tracking, estimated improvement costs and returns, personalized insights, and partner offers. It may consider receipts and photos for certain renovation adjustments under its investment terms. [Hometap](https://www.hometap.com/faqs) | A homeowner dashboard and a document upload have direct precedents. Test whether an independent manufacturer can use the installer’s signed completion evidence in its existing registration workflow. |
 | Haven, formerly HomeBinder, starts with the inspection, coordinates services for a specific household, and shops home insurance through partners. [Haven](https://www.haven.living/about) | Inspection-led onboarding and service matching already exist. Measure how often authorized evidence prefill produces a usable quote or avoids re-collection. |
@@ -61,7 +61,7 @@ The five fictional deliveries break down as 3 confirmed, 1 repeat, 1 pending. Th
 
 Compare jobs of similar complexity for the same product and channel. From evidence preparation to the decision or cutoff, time consent, signing, follow-up, corrections and support. Count operator minutes once. Report elapsed waiting time, pending cases and completion rates separately.
 
-| Participant | Usual | Record |
+| Participant | Usual | With a Drop |
 | --- | --- | --- |
 | Homeowner | 12 | 3 |
 | Installer | 2 | 4 |
