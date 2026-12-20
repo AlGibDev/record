@@ -2,16 +2,17 @@ var e=`# {{brand}} blockchain design
 
 *Proposed protocol · December 2026*
 
-A contractor can sign a record of what was installed, and the homeowner can export it. An authorized recipient can check the signature and independently verify inclusion in a public batch. Project payouts use a separate contract and reconciliation process. [Platform specification](PLATFORM_SPEC.md#equity-and-commerce-lifecycle)
+The live window pilot shares the installer’s signed record privately with an independent manufacturer under a homeowner grant. The manufacturer applies its own issuer and evidence rules and makes the warranty decision. The Base Sepolia demonstration uses fictional receipts to test independent publication proof. Project payouts have their own authorization and reconciliation process. [Platform specification](PLATFORM_SPEC.md#equity-and-commerce-lifecycle)
 
-For the first build, publish each batch through the existing Ethereum Attestation Service contract on Base Sepolia. The build brief specifies this transport. The custom registry interface below applies if a later integration needs its own on-chain rules. [First-build decision](BUILD_SCOPE.md)
+Publish the synthetic testnet batch through the existing Ethereum Attestation Service contract on Base Sepolia. The build brief specifies this transport. The custom registry interface below applies if a later integration needs its own on-chain rules. [First-build decision](BUILD_SCOPE.md)
 
 ## Which chain does what
 
 | Use | Proposed rail | Result |
 | --- | --- | --- |
 | Property identity demonstration | Versioned registry on an isolated chain with fictional homes | Verify changes of controller and compare with a witnessed directory. [Registry fields](PROPERTY_VAULT.md#what-goes-on-chain) |
-| Property evidence | EAS batch attestations, first exercised on Base Sepolia | An independent verifier can establish that a signed statement was included in a finalized batch. Homeowners can use an ordinary account. |
+| Live warranty evidence | Private signed exchange under the manufacturer’s case grant | The manufacturer verifies the evidence and decides registration. Homeowners can use an ordinary account. |
+| Synthetic publication proof | EAS batch attestations on Base Sepolia | An independent verifier can establish that exact fixture bytes were committed in a finalized batch. |
 | Merchant settlement | The existing payment or capital provider by default. A regulated partner can offer stablecoin settlement where appropriate. | An approved payment can release to a merchant wallet with a traceable on-chain receipt. Customer-facing order and funding logic stays the same. |
 | Loan origination, ownership and capital markets | Partner infrastructure where the equity instrument uses it. Figure’s loan registry and loan marketplace on Provenance provide a concrete precedent. | Partner identifiers link the financing agreement to the order and ledger. The capital provider maintains the loan registry. [Figure 10-Q](https://www.sec.gov/Archives/edgar/data/2064124/000162828026074112/figr-20260930.htm), [Provenance loan origination architecture](https://developer.provenance.io/docs/learn/provenance-applications/loan-origination-system-los/) |
 
@@ -35,14 +36,14 @@ Test whether sale dates, transaction inputs, funding accounts, recurring commitm
 
 **Public batch registry.** A Merkle root, random batch ID, leaf count, format version and registry identity. A platform key submits the transaction so the homeowner’s wallet stays outside it.
 
-**Private records.** Grants, issuer keys, revisions, membership in the tree, encrypted files and restricted claims. The authorized recipient gets the signed statement and an inclusion path.
+**Private records.** Grants, issuer keys, revisions, membership in the tree, encrypted files and restricted claims. An authorized recipient gets the signed statement and current issuer status. An inclusion path accompanies an authorized published proof.
 
 Review what metadata and separate disclosures can reveal together. A small batch or distinctive publication time can make a specific project easier to identify. [EDPB blockchain and personal data guidance](https://www.edpb.europa.eu/documents/guideline/guidelines-022025-on-processing-of-personal-data-through-blockchain_en)
 
-Public pages can publish proof packages when the underlying statement is eligible for public release. Private packages are encrypted in transit and storage and available to a named recipient under a scoped grant. Use an independently signed minimal summary when a recipient needs only part of an installation record, or a supported selective-disclosure credential when the issuer and verifier agree on one. For identity and financial credentials, use a recipient-bound credential presentation. The first pilot anchors installation or warranty statements only. [OpenID for Verifiable Presentations](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html), [SD-JWT](https://www.rfc-editor.org/rfc/rfc9901.html)
+Public pages can publish proof packages when the underlying statement is eligible for public release. Private packages are encrypted in transit and storage and available to a named recipient under a scoped grant. Use an independently signed minimal summary when a recipient needs only part of an installation record, or a supported selective-disclosure credential when the issuer and verifier agree on one. For identity and financial credentials, use a recipient-bound credential presentation. The testnet demonstration anchors synthetic installation or warranty statements. [OpenID for Verifiable Presentations](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html), [SD-JWT](https://www.rfc-editor.org/rfc/rfc9901.html)
 
 \`\`\`mermaid
-%% proof-boundary | The private package delivers signed bytes, salt and path. The public registry publishes a batch root that a verifier checks independently.
+%% proof-boundary | The synthetic proof package carries the signed fixture, salt and path. The public registry publishes the batch root for independent verification.
 flowchart TB
     A["Exact signed bytes"] --> B["Hash with random salt"]
     B --> C["Ordered Merkle tree"]
@@ -57,9 +58,13 @@ flowchart TB
 
 For the fictional $12,000 project, Record keeps the home-to-person links, exact quote revision, lender case reference, provider-confirmed availability and payment status, order ledger, approvals, and supporting files off-chain. Underwriting and the loan ledger remain with the capital provider. The payment rail confirms settlement separately. The public property projection may include an eligible permit imported from its authority.
 
-The installer issues a minimal \`installation.completed\` summary for the approved purpose. It can identify the issuing organization, work date, installed product model and count, and the minimum property binding a recipient needs. A manufacturer can issue its own \`warranty.issued\` statement. A Record delivery manifest binds the intended recipient, case and disclosed claims separately from the issuer-signed bytes. Each export needs authorization. If a second recipient needs a different signed summary or a correlation-sensitive property reference, have the issuer sign a new purpose-limited statement. Give it its own salt and inclusion proof if eligible. Reusing one signed statement and proof across recipients makes those presentations linkable.
+For the live pilot, the installer signs \`installation.completed\` with its organization, installed models and counts, work date, and the property binding agreed with the manufacturer. Under a homeowner grant for the \`record.warranty-share/v1\` case, Record delivers the original signed claim, fresh signed issuer status for that revision, and a Record-signed manifest binding the case, recipient, template version, delivery time, and revision. The manufacturer checks the issuer, signature, status, and case requirements and signs its own \`warranty.issued\` statement if it registers the warranty. [Warranty disclosure](PROFILE_SPEC.md#manufacturer-warranty-disclosure)
 
-For the testnet demo, seal fictional signed statements into a batch with a platform publisher and a zero-address recipient. Publish only \`batchId\`, \`root\`, \`leafCount\` and \`formatVersion\` in the attestation payload. The signed summary, salt, inclusion path, and fresh issuer status travel in the private exchange. Live records start with private signed exchange. A mainnet release requires an outside verifier with a use for independent publication and a reviewed batching policy for timing, leaf count and cross-disclosure correlation. [Developer walkthrough](DEVELOPER_BRIEF.md), [Blockchain precedents](BLOCKCHAIN_PRECEDENTS.md)
+Live reuse is established when the manufacturer confirms it registered the warranty using the approved installer claim and skipped its usual request for the same evidence. Live issuance, disclosure, and the manufacturer’s decision can proceed with the anchor worker or public RPC unavailable. [Pilot measures](BUILD_SCOPE.md#measure-pilot-reuse)
+
+For the Base Sepolia demonstration, seal fictional signed statements into a batch with a Record publisher and a zero-address recipient. Publish only \`batchId\`, \`root\`, \`leafCount\` and \`formatVersion\` in the attestation payload. The test verifier gets the exact signed fixture, its salt and inclusion path, the publication references, and signed test issuer status. A valid inclusion path against the finalized root establishes that those exact bytes were committed by publication time. The verifier reports issuer authority and current status independently of inclusion.
+
+A mainnet release requires a recipient with a use for independent publication and a reviewed policy for timing, leaf count, and cross-disclosure correlation. If a second recipient needs a different signed summary or a correlation-sensitive property reference, have the issuer sign a purpose-limited statement. Give it its own salt and inclusion proof if eligible. Reusing the same signed statement and proof across recipients makes the presentations linkable. [Developer walkthrough](DEVELOPER_BRIEF.md) · [Blockchain precedents](BLOCKCHAIN_PRECEDENTS.md)
 
 ## Record Anchor v1
 
@@ -154,10 +159,10 @@ If an equity instrument itself is meant to trade on-chain, first identify the le
 
 ## What the first blockchain demo must prove
 
-1. A test installer signs a fictional completed window installation. Record commits it with the other eligible fixtures, publishes a root to Base Sepolia, and exports the homeowner’s proof. An independent verifier checks it against that chain from outside Record’s application.
+1. A test installer signs a fictional completed window installation. Record commits it with the other eligible fixtures, publishes a root to Base Sepolia, and exports the synthetic proof package. An independent verifier checks the finalized root and path from outside Record’s application.
 2. The verifier rejects altered payloads, invalid signatures, incorrect salts, wrong paths and untrusted registries. It reports stale or revoked status independently from valid historical inclusion. The indexer correctly reports a pending or orphaned anchor.
 3. In the optional settlement demonstration, an accepted milestone releases test USDC once. Replays, wrong network or contract, changed beneficiary or amount, expired authorization and canceled authorization are rejected. A second authorized movement exercises refund reconciliation.
 4. Inspect transaction calldata and emitted events for leaks. They contain no personal information or property identifiers. Verify the independent recipient receives only the approved claims and can retain the exported proof.
 
-The commitment vector has been checked locally. Testnet deployment and partner integration are implementation milestones.
+The commitment vector has been checked locally. Track testnet verification as a technical milestone. The manufacturer’s live decision and reliance report supply the pilot reuse result. [Live outcome criteria](BUILD_SCOPE.md#measure-pilot-reuse)
 `;export{e as default};

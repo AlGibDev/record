@@ -10,7 +10,7 @@ Record is a proposed homeowner product for planning work, comparing and acceptin
 [Explore the interactive architecture](../#architecture)
 
 ```mermaid
-%% project-lifecycle | The home profile informs scope. Agreement, work acceptance, available funds and payment settlement are tracked independently.
+%% project-lifecycle | The project tracks agreement, work acceptance, funding and settlement. The manufacturer uses the signed installation record for its own warranty decision.
 flowchart TB
     A["Home and component"] --> B["Scope and quote"]
     B --> C["Accepted agreement"]
@@ -18,8 +18,10 @@ flowchart TB
     C --> E
     E --> F["Rail confirms settlement"]
     C --> G["Work accepted"]
-    G --> H["Installation and warranty"]
+    G --> H["Installer signs installation record"]
+    H --> I["Manufacturer decides warranty under approved grant"]
     H --> A
+    I -->|"Registered warranty"| A
 ```
 
 | Use case | Inputs used for fit | What the transaction produces |
@@ -68,7 +70,7 @@ Enforce tenant isolation with database row security and apply field and purpose 
 2. **Enrich.** Ingest permit, assessor and geographic feeds, licensed listing and valuation feeds, homeowner edits and evidence produced during service. Each source defines allowed display, downstream disclosure and retention. Use purpose-specific precedence. An installer’s field measurement is useful for fabrication. A portal estimate is useful for early planning. Preserve measurements with units, tolerance, collection method and the component they describe.
 3. **Suggest.** A home component’s service interval, a confirmed condition or an explicit saved project can generate a need candidate with a reason and timestamp. Inferred values carry model and source lineage. A homeowner can correct, dismiss or confirm them. Suggestions can use the user’s own preferences within their authorized use. A recommendation changes neither a lender decision nor a carrier’s rating inputs.
 4. **Connect.** Filter providers by category, service area, availability and required credentials before ranking by fit, lead time and homeowner preferences. Preserve a rank explanation and label paid placement when used. At the homeowner’s request, send the selected provider only the quote fields needed for its stage. Obtain separate authority for a site visit, disclosure to another provider or marketing outreach.
-5. **Close the loop.** Reconcile the provider’s quote, invoice, installation date and warranty into new property claims. The customer can see and dispute added facts. Future owners can receive eligible property claims through a new authorization without acquiring the prior household’s activity or financing profile.
+5. **Close the loop.** Preserve the installer’s work claim and the manufacturer’s warranty claim with their respective issuers and revisions. Link them to the home and project alongside quote and invoice references. The customer can see and dispute added facts. Future owners can receive eligible property claims under a new authorization. The previous household’s activity and financing stay private.
 
 ## Record exchange protocol
 
@@ -85,7 +87,8 @@ Use versioned JSON Schemas and HTTPS commands described with OpenAPI. Send async
 | `POST /v1/quotes/{id}/revisions` and `POST /v1/quote-revisions/{id}/acceptances` | Submit an offer or accept one exact version. Before accepting, check scope, actor authority, validity, availability, signed terms and agreed cancellation rules. |
 | `POST /v1/orders/{id}/funding-requests` and `POST /v1/orders/{id}/payment-allocations` | Start a partner funding flow or apply an approved payment source to an agreement. Return permitted amounts and next actions. Provider capability determines whether funds can be drawn, reserved or disbursed for that order. |
 | `POST /v1/work-orders/{id}/milestones/{milestoneId}/submissions` | Receive evidence from an authorized provider. Homeowner acceptance or dispute is a separate recorded action. Source evidence persists according to retention terms. |
-| `POST /v1/disclosure-requests` and `GET /v1/attestations/{id}/proof` | Ask a customer or authorized holder to share listed evidence. Fetch a portable proof for an authorized or publicly disclosable attestation. [Blockchain design](chain.md) |
+| `POST /v1/disclosure-requests` | Ask an authorized holder to share evidence for a named recipient and case. The approved warranty delivery contains signed private evidence and the delivery manifest. [Warranty disclosure](profiles.md#manufacturer-warranty-disclosure) |
+| `GET /v1/attestations/{id}/proof` | Fetch an inclusion proof for an authorized or publicly disclosable published attestation. The pilot exercises proof retrieval with synthetic Base Sepolia records. [Blockchain design](chain.md) |
 
 Every mutation accepts an `Idempotency-Key`. Store the organization, action, key and request hash. Return the saved outcome for an identical replay and `409` if the same key is reused with a changed body. An external operation returns `202` with an operation ID and status location. Use machine-readable errors for stale versions and expired grants.
 
@@ -126,17 +129,44 @@ Use durable operation IDs and provider idempotency keys. Lock funding authorizat
 | Funding | Application created → provider decision → usable, expired or suspended | The capital provider sets availability. Completed disclosures, holds and release conditions are tracked independently. |
 | Work | Awaiting start → active → submitted → accepted or disputed | The work provider submits evidence. The authorized customer or a contractually designated reviewer accepts it. A dispute holds the affected unpaid milestone. |
 | Payment | Requested → authorized → submitted → settled, failed or pending reconciliation | A rail confirms the movement. Refunds and reversals are linked compensating records. |
+| Warranty case | Pending → registered or declined | The manufacturer decides registration. Record tracks its decision and the version of the installation evidence it relied on. |
 
 ### Example from measurement to warranty
+
+This fictional project includes optional equity financing and a later sale. An ordinary payment skips the lending steps. The first pilot ends at the manufacturer’s registration decision.
 
 1. **Measure the openings.** The homeowner selects six openings and asks for replacement quotes. An installer records dimensions and any unresolved conditions. Record exposes only the minimum relevant profile data to that installer.
 2. **Accept the scope.** The installer issues a site-measured quote for $12,000, with fabrication and acceptance milestones. The homeowner signs the exact revision, chooses an eligible funding option and completes the partner flow. Record displays quoted price separately from financing cost.
 3. **Confirm available funds.** The capital provider confirms usable funding and conditions. If the funding agreement supports milestone draws, approved amounts are allocated against the order. A payment request links the signed agreement, actual payee, approved milestone and amount. Fabrication and release follow the applicable contract gates.
 4. **Approve changes.** An unexpected opening repair raises the quote by $900. The installer submits a change order. Execution of additional scope requires a separate acceptance and funding approval or payment choice. The original agreement still explains the initial commitment.
-5. **Complete the work.** The installer submits completion evidence. The homeowner can accept or dispute line items. Settlement uses the selected rail. The installation dates, products, warranty and source references return to the home profile. The homeowner can export a signed warranty or installation summary with an independently verifiable proof.
-6. **Carry eligible history forward.** After a [confirmed sale](vault.md#transfer-at-closing) or [reviewed claim](vault.md#claim-a-home-without-a-handoff), activate fresh buyer keys only when all required checks pass. Evaluate each eligible record independently. The seller’s personal data, payment history and account authorizations remain scoped to the seller. Warranty transfer eligibility follows the issuer’s terms.
+5. **Complete the work.** The installer signs `installation.completed` with its organization, the work date, installed models and counts, and the agreed minimum property binding. The homeowner can accept or dispute line items. The payment rail reports settlement independently.
+6. **Share for warranty registration.** The homeowner approves the signed claim for the independent manufacturer’s warranty case. The manufacturer verifies the approved package and decides whether to register. It signs its own warranty statement if registration succeeds.
+7. **Carry eligible history forward.** After a [confirmed sale](vault.md#transfer-at-closing) or [reviewed claim](vault.md#claim-a-home-without-a-handoff), activate fresh buyer keys only when all required checks pass. Evaluate each eligible record independently. The seller’s personal data, payment history and account authorizations remain scoped to the seller. Warranty transfer eligibility follows the issuer’s terms. [Follow one window](platform.md#one-window-over-time).
 
-Use this window project for the first proof. An installer-issued summary can be shared with a manufacturer or insurer under a new grant. Testnet publication contains a batch commitment to synthetic signed summaries. The live project stays able to issue and share private receipts independently of publication. [Developer walkthrough](developer.md), [Chain and privacy boundary](chain.md)
+### Record the manufacturer’s decision
+
+Open one case per live job. The homeowner approves a specific installation revision under `record.warranty-share/v1`. Record timestamps delivery of the [approved package](profiles.md#manufacturer-warranty-disclosure).
+
+An authenticated callback or authorized operator records the manufacturer’s dated decision. Keep pending or declined cases without creating a warranty. For a registration, link the manufacturer’s signed `warranty.issued` when received. Registration alone never decides a later repair. [What the homeowner keeps](profiles.md#what-the-homeowner-keeps)
+
+Record which approved revision the manufacturer relied on, which request it skipped and any repeat request with its reason. Preserve the original delivery and obtain fresh approval for corrections. Count the case once across retries. Test private delivery while the public node is offline. [Pilot measures](build.md#measure-pilot-reuse) · [Separate proof exercise](chain.md#what-the-first-blockchain-demo-must-prove)
+
+### One window over time
+
+W03 is the kitchen opening in the [six-window job](evidence.md#one-registration-request). Only authorized participants see product references. Later work here leaves the other five windows unchanged.
+
+| Event | Responsible party | What changes | Next action |
+| --- | --- | --- | --- |
+| Inspection | Inspector | Reports a cracked frame at W03. | Owner requests a quote. |
+| Measurement | Elm Works | Records the opening dimensions. | Owner accepts the measured scope. |
+| Installation | Elm Works | Signs for U1 at W03. The label matches order 700042, line 003. | Close the finding only after the inspector confirms resolution. |
+| Registration | Northlight Windows | Returns REG-42. | Owner keeps the service reference. |
+| Sale | Independent closing partner | Confirms the transfer of ownership. | Buyer requests eligible records and checks [transfer terms](vault.md#when-a-warranty-follows-the-home). |
+| Leak eight years after installation | Buyer | Reports a new issue at W03. | Check the label and request a manufacturer assessment. |
+| Service decision | Manufacturer | Identifies U1 and requests an inspection. | Technician checks the leak before quoting work. |
+| Repair | Technician | Documents a dated sash repair on U1. | Owner keeps the service report. |
+
+If the technician replaces the entire window instead, end U1’s association and record U2 at W03. Neither the sale nor service counts as another first registration.
 
 ### Reconcile a delayed payment
 
@@ -146,8 +176,10 @@ Store the $900 change as an amendment with its own authority and funding source.
 
 ## Launch and verification
 
-Start with one jurisdiction, one installer and one funding partner. A manual provider portal can exercise the same contract as a future integration. Add commerce, field service or licensed insurance adapters when that workflow needs them. [Shopify fulfillment interfaces](https://shopify.dev/docs/apps/build/orders-fulfillment/order-management-apps/build-fulfillment-solutions), [ServiceTitan estimates and sales](https://help.servicetitan.com/v1/docs/estimates-and-sales)
+Start with one paid job in one service area, one installer and one independent manufacturer. An ordinary payment through the existing provider supplies settlement confirmation. An authorized operator can record the manufacturer’s response without a second portal. Add a capital provider only for the equity example. Vault and publication tests use separate synthetic projects.
 
-Measure quote turnaround, signed conversion, contribution margin after returns and support, funding completion, settlement errors and independent evidence reuse. Rehearse duplicate callbacks, replayed acceptance, disputed work, extra scope, charge reversals, owner transfers and expired authorization before adding another category.
+Reserve commerce, field service and licensed insurance integrations for specific partner needs. [Shopify fulfillment interfaces](https://shopify.dev/docs/apps/build/orders-fulfillment/order-management-apps/build-fulfillment-solutions), [ServiceTitan estimates and sales](https://help.servicetitan.com/v1/docs/estimates-and-sales)
 
-Open decisions for the first implementation are the exact equity instrument and provider role, the merchant and finance liability allocation, the first jurisdiction, which proof issuer and verifier will participate, and whether any real payments need to settle on-chain. A checkout run on testnet can exercise the same order and settlement states with test assets while those commercial decisions are resolved.
+Measure quote turnaround, signed conversion, contribution margin after returns and support, funding completion, settlement errors and manufacturer-confirmed warranty reuse. Rehearse duplicate callbacks, replayed acceptance, disputed work, extra scope, charge reversals, owner transfers and expired authorization before adding another category.
+
+Before the first job, choose the jurisdiction and clarify merchant responsibilities and manufacturer acceptance and reporting. Decide the equity instrument and finance liability with a lending partner if that trial proceeds. Choose an outside verifier separately for the synthetic proof.

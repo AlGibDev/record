@@ -2,20 +2,19 @@
 
 **Architecture decision brief · December 2026**
 
-Follow one paid window replacement from the accepted quote through the manufacturer’s warranty decision. Use one installer, one service area, one payment provider, one capital provider for the equity handoff, and one independent manufacturer. An ordinary-payment job can rehearse the same installation and warranty workflow before the lender integration is ready. Track it as ordinary payment in the pilot.
+Choose one paid window replacement already on an installer’s schedule. Use one service area, one homeowner, one product family and one independent manufacturer. In the six-window example, an ordinary payment through the existing provider qualifies.
 
 > [!NOTE] Release boundary
 >
-> Live projects use the existing payment rail and private signed installation evidence. The Base Sepolia demonstration uses fictional records and a public batch commitment.
+> The first job uses private signed records. Financing is optional. A public permit import, automated property matching, neighborhood analysis and buyer handoffs can wait. Public proofs and vault control use separate fictional exercises.
 
 ## Order of implementation
 
-1. **Agree on the warranty workflow.** Confirm what the manufacturer accepts and how it reports reliance and repeat requests.
-2. **Resolve a property.** Import a single local dataset with known coverage and review ambiguous matches.
-3. **Check readiness.** Evaluate the quote and warranty templates on demand and retain the measurement revisions used in the quote.
-4. **Run a real handoff.** Record the accepted scope and the lender and payment provider’s distinct statuses. Deliver authorized installation evidence and capture the manufacturer’s warranty decision.
-5. **Exercise recovery.** Replay acceptance, payment callbacks, and delivery. Rehearse a disputed milestone, a revoked share, a corrected measurement, and a superseding claim.
-6. **Demonstrate independent inclusion.** Publish a synthetic batch and verify it from a separate client using the exported package and a public node.
+1. **Agree on a request to replace.** Ask the manufacturer which evidence it normally collects and how it would confirm using the installer’s record instead.
+2. **Check the job.** Manually match the property and installer’s job reference. Verify the homeowner’s role and source terms. Stop on an ambiguous match.
+3. **Keep the agreement.** Check quote readiness on demand. Retain the measurements and accepted quote revision. Record work acceptance separately from payment settlement.
+4. **Share with permission.** Check warranty readiness, then deliver the approved installer statement with fresh signed status and a signed manifest. An authorized operator can record the manufacturer’s decision in its existing workflow.
+5. **Check recovery.** Replay acceptance, payment callbacks and delivery. Rehearse disputes, revocation, measurement corrections and a superseding claim.
 
 ## Warranty handoff
 
@@ -83,33 +82,39 @@ The EAS deployments returned bytecode in the recorded Base Sepolia RPC check. Th
 - **The manufacturer cannot confirm issuer status.** Keep the case unresolved until the current status is established. Recheck before release and at the manufacturer’s decision under its status policy.
 - **The installer closes.** Recover the installation file with expired status. Block standard delivery. Try a separately approved manufacturer lookup or inspection and record the outcome.
 - **Notice is due during review.** Give general guidance while protecting the file. A buyer with their own records can contact the manufacturer directly. Preserve any authorized submission receipt.
-
 - **The payment callback arrives twice.** Store the provider event ID once per connection. Reconcile one obligation and one settlement. A timeout keeps the movement pending until the rail confirms its state.
 - **A grant is revoked before release.** Block new delivery when revocation has already committed. Preserve the exact earlier delivery under the applicable retention terms.
 - **The manufacturer requests the same evidence again.** Capture the requirement and reason in the case outcome. If the installer supersedes a claim, preserve the earlier delivery and obtain fresh approval before releasing the new revision.
 
 ## Measure pilot reuse
 
-Agree on the manufacturer’s usual registration steps before the first job. At intake, open one pilot project per live job. Track one manufacturer warranty case for that project. Count each project or case once across retries and corrected deliveries. Keep jobs with missing receipts, declined grants, pending decisions, and unsuccessful registrations visible in the counts.
+Before intake, fix the observation dates, one decision cutoff and the usual evidence request for the same product and channel. Open one project and one manufacturer case per live job. Count each once across attempts and corrections. Leave missing receipts, declined grants, pending decisions and unsuccessful registrations in the applicable denominators.
 
 | Measure | How to count it |
 | --- | --- |
 | **Completion** | Paid projects completed and accepted out of live pilot jobs started. |
 | **Usable signed evidence** | Completed jobs with a signed installation statement that meets the case template and current issuer requirements, out of completed jobs. |
 | **Approved delivery** | Cases in which the manufacturer received the usable statement under an approved grant, out of jobs with usable signed evidence. |
-| **Reuse without repeat collection** | Delivered cases where the manufacturer confirms it registered the warranty, relied on the installer’s statement, and skipped the usual request for the same evidence. Report the count out of delivered cases and out of all completed jobs. |
+| **Confirmed reuse** | Delivered cases where the manufacturer confirms it registered the warranty, relied on the installer’s statement, and skipped the usual request for the same evidence. Report the count out of delivered cases and out of all completed jobs. |
 | **Repeat collection** | Delivered cases where the manufacturer sought the same evidence again, out of delivered cases. Record which requirement prompted the request and why, such as an unsupported installer, missing model, property mismatch, or unresolved status. |
 
-Record whether the decision is pending, registered, or declined. For a decision made, record whether the manufacturer relied on the statement and which delivered revision it used. Capture the outcome through an authenticated partner callback or an authorized operator’s entry from the manufacturer’s workflow. Record delivery and decision times and compare the usual collection step with what happened in each case. Track intake-to-actionable-quote time, remeasurement, and time from a recorded correction to review. Use internal case and project references in the pilot tally. Keep the signed evidence and property details in the restricted case record. [Whitepaper pilot criteria](whitepaper.md#what-the-pilot-must-prove)
+Use an authenticated partner callback or authorized operator entry. Record delivery and decision times, the revision relied on and the manufacturer’s answer. Never treat a missing answer as success. Report attempts, delivery, pending cases, declines, missing outcomes, corrections, repeat requests and fallbacks separately. A corrected case keeps its dated original result alongside the update and counts once. Hold and review any unauthorized release immediately.
+
+Track quote time, remeasurement and correction-to-review time separately. Use internal references in the tally. Retain evidence and property details only in the restricted case. [White paper criteria](whitepaper.md#what-the-pilot-must-prove)
 
 ## Scope gates
 
-Use these gates to decide whether the pilot is ready to expand. Run the private exchange first. Consider public publication for live records after a verifier identifies a need and the batch policy passes privacy review. [Project walkthrough](developer.md#the-equity-project-from-quote-to-warranty), [Proof contract](chain.md), [Design precedents](precedents.md)
+Each decision needs its own evidence. A demonstration cannot establish partner adoption.
 
-1. **Prove the transaction.** Record one real quote revision, authorization, hosted payment, accepted installation, and usable signed installer statement. Exercise the lender-hosted handoff for the equity-funded case. Verify a synthetic project proof on Base Sepolia from a separate client, including rejection of a changed statement and a proof from an untrusted publisher.
-2. **Prove reuse.** Obtain at least one real warranty registration where the independent manufacturer confirms it relied on the approved private evidence and skipped its usual collection of the same facts. Report the full pilot counts and reasons for repeat requests. Add interchange adapters when a receiving partner can use them.
-3. **Expand with evidence.** Add a second use case when a recipient can name the evidence it will accept and the team can meet its support and reconciliation needs. Add programmable settlement when the payment partner can own custody, payout and reconciliation.
+| Decision | Scope | Evidence and next step |
+| --- | --- | --- |
+| Paid job | Live | Confirm authorized quote, accepted work, settled payment and usable signed statement. Test the private handoff. |
+| Manufacturer reuse | Live | One confirmed registration with an avoided request establishes feasibility. Report the full counts before repeating. |
+| Commercial continuation | Repeat cohort | Compare effort and require a [paid commitment](market.md#who-saves-time) before expanding. |
+| Equity handoff | Conditional | With a lending partner, test the [hosted application](developer.md#the-equity-project-from-quote-to-warranty). Reconcile funds and payment independently. |
+| Batch proof | Synthetic | An independent client verifies the [Base Sepolia sample](chain.md#what-the-first-blockchain-demo-must-prove) and rejects altered data and untrusted publishers. Live use needs a verifier’s request and privacy review. |
+| Vault control | Synthetic | Compare [recovery and disclosure checks](vault.md#implementation-and-acceptance) before considering custody. |
 
 Use on-demand SQL as the readiness baseline. Add a background projection when recurring checks across real cases show a measurable need. [Evaluation and expansion gates](https://algibdev.github.io/record/read/evidence/#when-to-expand)
 
-Select the installer, payment rail, capital provider, and independent manufacturer. Confirm the manufacturer’s acceptance policy and outcome reporting before the first live job. Use fictional project records for testnet work while those partners are selected.
+Start with the installer, existing payment provider and manufacturer. Add another use case only when the next recipient names the evidence it accepts and the team can support and reconcile that exchange. Programmable settlement requires a partner responsible for custody, payout and reconciliation.

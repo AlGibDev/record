@@ -31,6 +31,18 @@ Test a corrected survey after a split. The permit and finance cases that depende
 
 Confirm exact requirements and freshness with the installer and the warranty recipient. The first build can record the installer’s product choice and the measurement revisions it relies on. Automated fit requires versioned supplier dimensions and tolerances. [Project model](PLATFORM_SPEC.md#example-from-measurement-to-warranty) · [Signed installation statement](CHAIN_SPEC.md#equity-funded-window-replacement)
 
+### One registration request
+
+On May 12, 2026, the fictional installer Elm Works signs for six units of model A6 at home reference H17, valid only in this case. Northlight Windows, the fictional manufacturer, accepts Elm Works and requires order 700042 for registration. The homeowner approves the order as a separate case answer.
+
+Elm Works reads line 003 on the product label at opening W03 that day. Record who observed the match and when. An order may cover several units. The model, order or line alone cannot establish which unit is in W03. If the installer missed the line, the owner can check the label later.
+
+| What the check finds | State | Next action |
+| --- | --- | --- |
+| Required order missing | \`not_ready\` | Ask the homeowner for the order. |
+| Issuer status unavailable | \`unknown\` | Block standard delivery and recheck. |
+| Optional line absent, otherwise complete | \`ready\` | Check authority before release. |
+
 ## Warranty decisions after a sale
 
 Use separate cases for registration, a change of owner and a defect claim. Preserve the installation revision and link each opening to the applicable product, replacement parts and terms edition. Request order numbers, proof of purchase and dates only when the recipient requires them. [Manufacturer examples](PROPERTY_VAULT.md#when-a-warranty-follows-the-home)
@@ -41,9 +53,24 @@ Use separate cases for registration, a change of owner and a defect claim. Prese
 | Competing dates or unresolved unit match | Unknown. Escalate the conflict. Never create a deadline from the vault approval date. |
 | Recovered installation and expired installer status | Unknown for standard delivery. A readable file and historical inclusion can still be shown under the holder’s own authority. |
 | Manufacturer accepts its own registration or a new inspection | Evaluate a separate alternative using its actual source and a fresh authorization. Preserve the original unknown result. |
-| Corrected product or replacement sash | Review the affected opening, component, terms and deadline. Retain the original delivery and reauthorize a changed package. |
+| Wrong model in the record | Request a [correction](EVIDENCE_SPEC.md#after-registration) and preserve the earlier disclosure. |
+| Physical repair or replacement | Check the [service history](PLATFORM_SPEC.md#one-window-over-time), affected component, terms and deadline. |
 
 Keep notice submission, acknowledgement, transfer decision and service outcome distinct. A timely submission can coexist with a pending coverage decision.
+
+### After registration
+
+Consider three possible reports about the same kitchen window after the pilot.
+
+| Report | Unit at W03 | Who acts next |
+| --- | --- | --- |
+| Wrong model recorded | U1 unchanged | The homeowner asks the installer to review revision R1. The installer explains a rejection or issues R2. |
+| Sash repaired | U1 retained | The technician records which part changed, the date and the service report. |
+| Unit replaced | U1 ends, U2 begins | The installer dates the removal and installation, signs the new record and links the source documents. |
+
+For a correction, keep R1, its delivery and the original decision. Obtain fresh approval before releasing R2. Review stays pending until the manufacturer affirms, replaces or disputes its own statement. A retry adds no registration. If the issuer has closed and current status is unknown, ask the manufacturer about alternative evidence.
+
+For physical work, preserve the earlier history and recheck terms. A repair date alone cannot restart coverage. This distinction draws on [GS1’s event history](https://ref.gs1.org/standards/epcis/2.0.1/#page=76) and [owner correction requests at CARFAX](https://support.carfax.com/article/request-a-correction-to-a-carfax-report).
 
 ## Correct a measurement
 

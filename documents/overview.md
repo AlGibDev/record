@@ -1,46 +1,46 @@
 # Executive overview
 
-Record gives homeowners a way to carry evidence from one project to the next. The proposed pilot follows a window replacement through an equity handoff, installation and warranty registration.
+You’ve just replaced six windows. Why look up the model numbers for the warranty when the installer already has them? With Record, the installer signs a record of the work. The manufacturer can use it with your permission.
 
 ## One project, a record the next provider can use
 
-A homeowner accepts a fictional $12,000 quote for six replacement windows. Each party records the decision it owns. When the work is complete, the homeowner can share the installer’s signed record with an independent manufacturer for warranty registration.
+A project connects the home, the people involved and the evidence each can provide. The installation belongs in the home’s history. Your purchase belongs in your private account. Each fact keeps its source and date.
 
-1. **Agree on the work.** A dated quote names six openings, the proposed units and the labor. The homeowner accepts one revision. Extra work, such as an unexpected opening repair, needs a signed change and its own payment decision.
-2. **Confirm funds and payment.** The lender owns its approval and confirms availability. The payment rail reports whether the installer was paid. The homeowner can see both milestones.
-3. **Register the warranty.** The installer signs a record with the work date, installed models and counts, and enough information to tie the work to the home. The homeowner approves sharing it for the warranty case. The manufacturer checks the installer’s signature and current issuer status under its own rules. It decides whether to register the warranty and issues its own warranty statement if it does.
+1. **Agree on the work.** In this fictional example you accept a $12,000 quote for six windows. Any extra work needs separate approval.
+2. **Keep the receipt.** The installer signs a record of the models, quantities, installation date and home. The payment provider confirms settlement. If you use home equity, the lender handles approval and confirms when funds are available.
+3. **Share once.** Review exactly what the manufacturer requests and approve it for this registration. The manufacturer checks the installer’s signature and current status, then decides. Keep its response and any product reference for future service.
 
 ## When the home changes hands
 
-The home keeps its identity. A verified buyer uses fresh keys and makes new sharing choices. If the seller missed the handoff, the buyer can request independent review. They might recover a survey while an installation record stays locked. The seller’s private files stay separate. [Compare the handoff scenarios](vault.md#compare-the-outcomes).
+Imagine one window leaks eight years later. A verified buyer could use the installation history to identify it and ask for service. The manufacturer decides whether coverage transfers and whether it covers the repair. [Compare warranty terms](vault.md#when-a-warranty-follows-the-home).
 
-A notice deadline can arrive before that review ends. One published warranty calls for notice within 30 days of a sale. Another transfers with the property and retains different time limits for glass and hardware. [Compare the two manufacturers’ terms](vault.md#when-a-warranty-follows-the-home).
+If the seller missed the handoff, the buyer can request independent review. They might recover a survey while the installation record stays locked. The seller’s private files stay separate. [Compare handoff scenarios](vault.md#compare-the-outcomes).
 
 ## What each party can see
 
-Explore what each recipient can see for the same project. Private access depends on the case, the homeowner’s authorization and the source’s terms.
+Access depends on the person’s role, the specific request and the source’s sharing terms.
 
 | Recipient | Can receive | Outside this view |
 | --- | --- | --- |
-| Homeowner | The accepted quote, project history, finance and payment status, warranty and sharing choices available under their role. | Another applicant’s private evidence unless separately authorized. |
-| Installer | Site details, measurements, accepted scope, and status of its own payment. | Income documents, other providers’ quotes and remaining credit. |
-| Lender | Authorized applicant and property evidence for the equity application. | Shopping, social activity and unrelated home projects. |
-| Manufacturer | The signed installation record, fresh issuer status, and Record’s signed delivery record linking the approved evidence to its warranty case. | The price, loan and full project file. |
-| Verified next owner | Eligible history with a usable key path and receipts for their own cases. | Prior household files, grants and accounts. |
-| Public lookup | Eligible permits and published property characteristics with source and coverage dates. | Private households, financing and the existence of restricted receipts. |
+| Homeowner | Quote, project history, payment, warranty and sharing history. | Another applicant’s private records without permission. |
+| Installer | Site, measurements, accepted scope and payment status. | Income, competing quotes and remaining credit. |
+| Lender | Approved applicant and property evidence for an equity application. | Shopping and unrelated projects. |
+| Manufacturer | Approved installation details, issuer status and signed delivery record. | Price, loan and full project file. |
+| Verified next owner | Eligible history they can recover and their own case receipts. | Prior household files, permissions and accounts. |
+| Public lookup | Published permits and property facts with sources and dates. | Private households, financing and the existence of restricted receipts. |
 
 ## What the first pilot proves
 
-> [!NOTE] Scope of the pilot
+Start with one paid job, one installer and one independent manufacturer. An ordinary payment is enough. Agree in advance on [what the manufacturer accepts](developer.md#what-the-manufacturer-needs) and which request the record could replace.
+
+Count reuse only when the manufacturer confirms it registered the warranty using the signed record and skipped its usual request for the same evidence. Report successes out of delivered cases and all completed jobs. Track repeat requests and their reasons. [Pilot measures](build.md#measure-pilot-reuse)
+
+> [!NOTE] Separate demonstrations
 >
-> Live projects use privately shared signed receipts. Separate demonstrations use fictional data to test public batch proofs and changes of vault control. Neither demonstration transfers real estate.
-
-The pilot brings together one installer, one capital provider, and one independent manufacturer in one service area. Before the first job, the manufacturer confirms which installers it trusts, which fields it needs, and how fresh issuer status must be. It also confirms how it normally collects the same information. [Manufacturer acceptance requirements](developer.md#what-the-manufacturer-needs)
-
-Reuse counts when the manufacturer confirms it registered the warranty using the installer’s signed record and skipped its usual request for the same evidence. The pilot tracks jobs started and completed, usable signed records, and approved deliveries. It reports successful reuse out of both delivered cases and all completed jobs, and records why the manufacturer asked for evidence again. [Pilot measures](build.md#measure-pilot-reuse)
+> The first job uses private signed receipts. Experiments with public proofs and changes of vault control use fictional data.
 
 ## What a neighborhood can learn
 
-A homeowner could use published coverage to find an installer that serves their area. A provider could use approved monthly demand totals to decide where to add a measurement day. The pilot would withhold small groups or rare projects that could identify a household.
+Homeowners could search published service areas for an installer. Approved monthly demand totals could help installers choose where to add a measurement day. Withhold small groups or unusual projects that might identify a household.
 
-Read the [white paper](whitepaper.md) for the full proposal, the [developer brief](developer.md) for data flow, or the [market research](market.md) for the commercial test.
+Read the [white paper](whitepaper.md) for the proposal, the [developer brief](developer.md) for data flow or the [market research](market.md) for the commercial test.

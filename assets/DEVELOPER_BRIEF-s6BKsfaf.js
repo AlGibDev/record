@@ -82,7 +82,7 @@ Test that rule with a private ownership link. Add or remove the link and compare
 
 ## The first build
 
-Start with one paid window replacement in one service area, with one installer, one capital provider, and one independent manufacturer. An accepted installation adds a signed completion record to the home and a purchase to the consumer’s history, each with its own sharing rules. The manufacturer uses the homeowner-authorized installation evidence in its warranty workflow. Use a lender-hosted handoff for the equity-funded project. Track the lender’s decision, available funds, and payment settlement as distinct events.
+Choose one paid job in one service area, one installer and one independent manufacturer. Use ordinary payment and the existing provider’s settlement confirmation. The signed installation enters the home’s history. The purchase stays in the homeowner’s account. An authorized operator can record the manufacturer’s decision and any request it skipped. Add a capital provider only to test equity financing.
 
 ### Stack and graph
 
@@ -94,7 +94,7 @@ Evaluate the quote and warranty templates on demand in TypeScript against author
 
 ### Implement the property vault
 
-Start with the [property vault contract](PROPERTY_VAULT.md). Keep the public ID distinct from private subject aliases. Model transfer, missed handoff and device recovery as separate commands with an expected version, operation ID, approval policy and expiry. Persist the decision and outbox reference together. Reconcile the finalized registry state before applying new authority. Keep recovery of individual encrypted files independently retryable.
+Run this as a separate synthetic exercise using the [property vault contract](PROPERTY_VAULT.md). Keep the public ID distinct from private subject aliases. Model transfer, missed handoff and device recovery as separate commands with an expected version, operation ID, approval policy and expiry. Persist the decision and outbox reference together. Reconcile the finalized registry state before applying new authority. Keep recovery of individual encrypted files independently retryable.
 
 Test a canceled closing, a disputed sale and an approved claim without backups. Reconstruct a parcel before and after a split, then prove that successor roles cannot read a sibling’s private records. The synthetic identity registry is a separate implementation from the batch publisher.
 
@@ -142,7 +142,7 @@ The [blockchain precedents](BLOCKCHAIN_PRECEDENTS.md) describe each project’s 
 
 ## The equity project from quote to warranty
 
-A paid customer testimonial published by Figure describes a $40,000 renovation funded in part by a HELOC. The proposed pilot uses a separate, fictional **$12,000 six-window replacement**. The homeowner accepts a revisioned quote and completes a lender-hosted application. The homeowner pays through the existing rail unless the partner approves direct disbursement. Record tracks the lender decision, available funding, and settled payment separately. [Figure homeowner story](https://www.figure.com/blog/figure-out-40k-home-transformation-with-a-heloc/)
+A paid customer testimonial published by Figure describes a $40,000 renovation funded in part by a HELOC. The optional equity example uses a separate, fictional **$12,000 six-window replacement**. The homeowner accepts a revisioned quote and completes a lender-hosted application. The homeowner pays through the existing rail unless the partner approves direct disbursement. Record tracks the lender decision, available funding, and settled payment separately. [Figure homeowner story](https://www.figure.com/blog/figure-out-40k-home-transformation-with-a-heloc/)
 
 | Where the data lives | What goes there |
 | --- | --- |
@@ -154,19 +154,18 @@ A paid customer testimonial published by Figure describes a $40,000 renovation f
 
 ### What the manufacturer needs
 
-Agree on the manufacturer’s normal registration workflow before the first live job. Record its accepted installer organizations and signing keys or trust sources, required fields, minimum property binding, and how fresh issuer status must be. Confirm the evidence it ordinarily collects so the pilot can tell which request the signed record replaced. Record those requirements in the versioned \`record.warranty-share/v1\` template for the pilot. [Evidence readiness and corrections](https://algibdev.github.io/record/read/evidence/#first-templates)
+Start with one job and one product family. Ask the manufacturer which usual request an installer’s statement would replace. If an order lookup already answers it, stop this test. These public examples describe intake. Acceptance of Record would need separate confirmation.
 
-Agree on a separate fallback for an installer that closes. Record which source the manufacturer will accept, whether an inspection is needed and how the decision will be recorded. For later transfers, pin the applicable terms edition, transfer count, clock start, required evidence and notice channel. [Warranty decisions after a sale](EVIDENCE_SPEC.md#warranty-decisions-after-a-sale)
+| Requirement | Source | Purpose | Can stay outside Record |
+| --- | --- | --- | --- |
+| Order number, installation date, collection and counts | [Simonton registration form](https://www.simonton.com/support/warranty-information/register-your-window-and-door-warranty/) | Identify the order and installed products. | The homeowner can enter personal details directly with Simonton. |
+| Sales order and line number | [Milgard service guidance](https://www.milgard.com/frequently-asked-questions) | Identify a window for service. Milgard treats registration as optional for coverage. | The manufacturer can keep the full service file. |
 
-| What the manufacturer receives | What it checks |
-| --- | --- |
-| **Installer’s original signed \`installation.completed\` statement** with the issuing organization, installed models and counts, work date, and the agreed minimum property binding. | Verify the signature on the original bytes against a trusted key. Confirm that the installer is an acceptable issuer for this work and that the product and property details meet the case requirements. |
-| **Fresh signed issuer status** for that claim revision. | Check the status signature, revision reference, and expiry. Confirm the statement is current under the agreed policy. A superseded or revoked claim requires review. Stale or unavailable status leaves the check unresolved. |
-| **Record-signed delivery manifest** identifying the manufacturer, case, template version, delivery time, and approved claim revision. | Verify Record’s signature and match the package to the intended case and revision. Record checks the case-specific grant and source status at release. The installer’s signature covers the installation facts, and Record’s manifest identifies what it delivered. |
+For the [fictional registration](EVIDENCE_SPEC.md#one-registration-request), confirm accepted installers and keys, required identifiers, minimum home match and maximum status age in \`record.warranty-share/v1\`. Agree on a delivery channel and how the manufacturer will confirm reliance or a repeat request.
 
-The manufacturer decides whether to register the warranty and issues its own \`warranty.issued\` statement when it does. If it flags a wrong model, the installer issues a superseding claim. Keep the earlier delivery as sent and obtain fresh approval before releasing the corrected package. The live pilot uses private signed evidence. Inclusion proof accompanies the synthetic Base Sepolia fixture.
+The manufacturer checks the original \`installation.completed\` signature, fresh signed status and Record’s delivery manifest against the approved case. It issues \`warranty.issued\` on registration. A correction needs a new installer statement and fresh approval. [Disclosure contract](PROFILE_SPEC.md#manufacturer-warranty-disclosure) · [Pilot measures](BUILD_SCOPE.md#measure-pilot-reuse)
 
-Record the manufacturer’s decision, whether it relied on the installer’s claim, and any request to collect the same evidence again. The pilot counts reuse when the manufacturer registers the warranty using the authorized claim in place of its usual collection step. [Pilot measures](BUILD_SCOPE.md#measure-pilot-reuse)
+Agree separately on alternatives if the installer closes. For later transfers confirm the product terms, permitted transfer count, evidence, deadline and notice channel. [Warranty decisions after a sale](EVIDENCE_SPEC.md#warranty-decisions-after-a-sale)
 
 The [first-build scope](BUILD_SCOPE.md) sets the order and the acceptance gates. The [blockchain specification](CHAIN_SPEC.md) defines the independent verifier’s inputs and what each result means.
 `;export{e as default};

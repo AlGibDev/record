@@ -283,7 +283,29 @@ These editions illustrate two policies. Confirm the actual terms with the manufa
 
 **Day 29 of a disputed handoff.** The buyer has a copy of the terms. Direct them to the manufacturer with their own documents. The dispute stays open. When a claimant lacks access, show general guidance only. A personalized deadline requires authorized evidence of the terms and dates. Record cannot extend it.
 
-**The installer has closed.** The buyer recovers the signed installation but the last signed status has expired. Show “File readable. Current installer status unknown.” Block standard delivery. The manufacturer may accept its own registration lookup, a designated successor’s statement or a new inspection. Use a separately authorized case with its own source and outcome. If no alternative qualifies, leave the case unresolved. See [evidence decisions](evidence.md#warranty-decisions-after-a-sale).
+**Seller contact unavailable.** [Simonton’s transfer form](https://www.simonton.com/support/warranty-information/transfer-your-window-and-door-warranty/) marks the previous homeowner’s email as required. Record cannot infer it or fill it from a private file. Ask the manufacturer promptly whether it accepts another route using your own documents. Keep proof of any submission. An exception or extension is never automatic.
+
+**Reply arrives after closing.** Keep the response with the original case under its retention rules. An authorized operator checks the original applicant’s independent rights while access is pending. Never forward the reply to the buyer or use the seller’s expired property grant. A separate eligible disclosure needs the new buyer’s approval. A seller-only file must leave buyer-visible messages and counts unchanged.
+
+**The installer has closed.** In the [fictional kitchen window example](platform.md#one-window-over-time), the buyer identifies W03 from the label or an authorized record. The last signed status has expired. Show “File readable. Current installer status unknown.” Block standard delivery. With fresh authorization, the manufacturer may check its own registration, accept a successor’s statement or request an inspection. Keep the repair unresolved while transfer is pending. [Review a corrected model or later repair](evidence.md#after-registration).
+
+**A second sale.** Suppose this fictional policy permits one transfer. Show “Transfer limit reached” only if the manufacturer confirms the first transfer. If the history is unknown, request issuer review.
+
+### If Record closes
+
+Could a homeowner still request service? In this proposed synthetic exercise, start on a clean device with no Record account, connection or cached data.
+
+Use a copy the owner obtained earlier under the source’s export terms. Include the signed installation, permitted product details, dated verification material and any applicable terms and registration reference such as REG-42. A readable summary gives the source, dates and service instructions. Exclude signing keys, bearer links, grants and seller data. A saved manifest documents only the earlier delivery. A buyer needs separate authority.
+
+| Test | Expected result | Who checks and what remains open |
+| --- | --- | --- |
+| Permitted copy | Readable offline | Owner locates W03 and the service contact. Authenticity still needs checking. |
+| Missing trust material | Authenticity unknown | Reviewer can open the file but lacks an independently trusted issuer reference. |
+| Expired status | Standard delivery blocked | Reviewer checks the historical signature against a trusted reference. Archived status cannot establish current standing. |
+| Changed statement | Verification fails | Reviewer checks the altered bytes against the trusted key and requests an authentic replacement. |
+| Export prohibited | No copy | Owner checks the restriction and asks the source about reissue. |
+
+Report readability, historical verification, current status and service outcome separately. The owner could contact the manufacturer directly. Its decision may remain pending.
 
 ## Property lineage
 

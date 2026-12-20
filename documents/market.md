@@ -36,13 +36,12 @@ Figure’s loan origination system uses Provenance Blockchain for recording and 
 
 ## Pilot and commercial tests
 
-Recruit one window installer with an existing queue and a historical quote baseline, one capital provider with an approved equity workflow, and one independent manufacturer in one service area. Agree on the manufacturer’s accepted installers, required fields, issuer-status freshness, and normal registration steps before the first live job. An ordinary-payment job can rehearse the handoff while the lender integration is prepared. Track it as ordinary payment. Keep the lead, quote, contract, installation, and dispute counts alongside the warranty measures. [Manufacturer acceptance requirements](developer.md#what-the-manufacturer-needs)
+Start with one installer’s existing job in one service area. An ordinary payment qualifies. For one product family, ask an independent manufacturer which [registration request](developer.md#what-the-manufacturer-needs) it could skip and how it would confirm reliance. One success establishes feasibility. Repeat business at the same home tests longer-term value.
 
-1. **Provider value.** Time a minimum of 30 qualified projects across the existing and proposed flows. A suggested target is a 25% reduction in median intake-to-actionable-quote time with no increase in remeasurement or scope disputes. Record where installers still need to collect details or remeasure and why.
-2. **Evidence reuse.** The installer signs a completion record with the work date, installed models and counts, and the minimum information the manufacturer needs to tie the installation to the home. The homeowner approves it for that warranty case. The manufacturer receives the signed record, fresh issuer status and Record’s signed delivery manifest. It checks them under its own policy, decides whether to register the warranty, and issues its own warranty statement if it does. The pilot aims to observe at least one registration that used the installer’s record in place of the usual request for the same evidence.
-3. **Economics and funding.** Ask the operator to pay for continued use after the pilot. Track contribution per completed job after processor costs, incentives, support, refunds, disputes, and incremental fulfillment labor. Measure financing selection, applications, approvals, funding, and settlements separately. Keep the commercial case testable with ordinary payments, and include any compensation tied to financing only after review of the actual role, product, and jurisdiction.
+Keep two other questions separate from registration.
 
-Expansion follows the strongest observed source of demand. Repeat transactions from the same property test the long-term homeowner proposition. Manufacturer-confirmed warranty registrations with a skipped evidence request test whether the record saves work across organizations. Funded projects test the incremental value and operational cost of embedding equity.
+- **Quote speed.** Compare at least 30 qualified projects across existing and proposed flows. An illustrative target is a 25% reduction in median intake-to-actionable-quote time with no increase in remeasurement or scope disputes. Retain lead, quote, contract, installation and dispute counts.
+- **Optional equity financing.** Track selection, applications, approvals, funding and settlements independently. Compare contribution per completed job after fees, incentives, support, disputes, refunds and incremental labor. Review the actual role, product and jurisdiction before including financing compensation.
 
 ### Measure the second handoff
 
@@ -56,4 +55,26 @@ Count one manufacturer warranty case per live job. Retries and corrected deliver
 | Reuse without repeat collection | Delivered cases where the manufacturer confirms it registered the warranty, relied on the installer’s record, and skipped the usual request for the same evidence. Report against delivered cases and all completed jobs. | 3 of 5 delivered cases and 3 of 10 completed jobs. |
 | Repeat collection | Delivered cases where the manufacturer requested the same evidence again, out of delivered cases. Record what it requested and why. | 1 of 5 delivered cases drew a repeat request to confirm the model. |
 
-The tally is fictional. In this example, one delivered case was still pending. Before the pilot, document the manufacturer’s usual intake for comparable installations. Record registration outcomes and elapsed time from delivery to decision. Compare staff time or manual steps for the same evidence collection and review with the usual intake. Log why a case stopped or needed more work, including a declined grant, unsupported installer, missing field, or unavailable issuer status. [Pilot measures and outcome capture](build.md#measure-pilot-reuse)
+The five fictional deliveries break down as 3 confirmed, 1 repeat, 1 pending. That gives 3/5 delivered cases and 3/10 completed jobs. Registration after a repeat request still counts as a repeat. Mark an empty denominator unmeasured. Track subsequent repairs, transfers and manufacturer lookups separately. [Pilot measures and outcome capture](build.md#measure-pilot-reuse)
+
+### Who saves time
+
+Compare jobs of similar complexity for the same product and channel. From evidence preparation to the decision or cutoff, time consent, signing, follow-up, corrections and support. Count operator minutes once. Report elapsed waiting time, pending cases and completion rates separately.
+
+| Participant | Usual | Record |
+| --- | --- | --- |
+| Homeowner | 12 | 3 |
+| Installer | 2 | 4 |
+| Manufacturer | 8 | 5 |
+
+In this fictional example, active effort falls from 22 to 12 minutes. The 10 minutes saved include nine for the homeowner and three for the manufacturer, offset by two extra minutes for the installer.
+
+If the manufacturer pays, value its three minutes at its labor rate. Add direct costs avoided and subtract incremental support, integration cost per case and the offered price. Count each cost once. The homeowner’s time has independent value.
+
+Before repeating, agree on the payer, price, cohort size, observation period, baseline, minimum savings and acceptable error and repeat rates. These remain open. Proceed only with repeatable savings, acceptable quality, positive payer value and a paid commitment. Revise the process if it shifts uncompensated work to the installer. Stop if no genuine request disappears.
+
+### After the pilot
+
+In the [FORTIFIED process](https://fortifiedhome.org/getting-started/), an evaluator documents the work and IBHS reviews the evidence. Could an authorized label and installation record save a step during evaluation or [renewal](https://fortifiedhome.org/renew-your-designation/)? Investigate only if an evaluator identifies the specific item it could replace, the expected saving and any independent inspection still required. This question assumes no partnership, designation or premium reduction.
+
+For neighborhood planning, limit early tests to approved totals and defer forecasting until actual outcomes are available.

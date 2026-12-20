@@ -4,21 +4,21 @@ var e=`# {{brand}} white paper
 
 *Concept white paper · December 2026*
 
-Replacing six windows creates a quote, financing and payment decisions, a record of the work, and a warranty. Months later, the homeowner may need those facts again. The installer, lender and manufacturer each hold a different part of the file.
+A homeowner replaces six windows. The installer knows which models went in. The manufacturer needs those details to register the warranty. Could the homeowner approve sharing the installer’s signed record and skip a second round of paperwork?
 
-Record is a proposed protocol for connecting those facts and sharing them for a specific purpose. A property profile describes a home and its history. A consumer profile describes a person’s authorized activity and roles. The project connects both profiles while keeping each recipient’s access scoped to its own case.
+Record is a proposed way to carry that evidence from one decision to the next. A project connects a home, the people acting in specific roles and the facts each source can confirm. The property profile keeps the installation history. The consumer profile keeps the buyer’s purchase. A recipient sees only the evidence authorized for its own case.
 
-The first test is whether a manufacturer can register a warranty from the installer’s signed record and spare the homeowner another request for the same evidence.
+A manufacturer’s reply can be as useful as the original receipt. A product reference and the applicable terms could help a homeowner identify a leaking window years later, even if the installer has closed.
 
 > [!NOTE] Proposal status
 >
-> The project, participants and amounts in this paper are illustrative. The pilot would test the workflow with independent providers.
+> All participants, amounts and outcomes are illustrative. The first test needs one paid job, one installer and one independent manufacturer. An ordinary payment is enough.
 
-## Start with an equity-funded project
+## An optional equity example
 
-In an illustrative $12,000 window replacement, the homeowner shares the work scope and measurements with an installer and accepts a specific quote version. The homeowner applies for equity financing through the lender. Record distinguishes the lender’s approval, funds becoming available, and the installer being paid. If the scope or price changes, the homeowner approves the revised work and any additional funding before it proceeds.
+Suppose the homeowner accepts a $12,000 quote and a lending partner offers home equity financing. The homeowner applies directly with the lender. Record tracks three events separately. The lender approves the application and confirms when funds become available. The payment provider confirms when the installer gets paid.
 
-The installer signs a completion record identifying the installed products and the work performed. The payment provider confirms settlement separately. With the homeowner’s authorization, the manufacturer receives the installed models and counts, the work date, and enough information to tie the installation to the home. The manufacturer decides whether to register the warranty and issues its own statement. Eligible installation and warranty evidence can follow the home through an authorized transfer. The previous owner’s financing and personal records remain private.
+After installation the installer signs the work date, models, quantities and the details needed to identify the home. The homeowner approves that specific record for the manufacturer’s warranty case. The manufacturer checks the signature and current issuer status under its own policy, decides whether to register and issues its own warranty statement if it does.
 
 <!-- reader:figure:window-sashes -->
 
@@ -32,8 +32,6 @@ The installer signs a completion record identifying the installed products and t
 
 If damaged framing adds $900, Record keeps the original $12,000 agreement and logs a separate amendment. The homeowner approves the extra work and how to pay for it. The installer and homeowner can still see when the work was accepted while payment is pending.
 
-Equity gives the first project a reason to bring together the property, the work and the money. The next provider tests whether the evidence is worth keeping.
-
 ## The next homeowner
 
 Years later a different owner may need to prove which windows were installed. The [property vault](PROPERTY_VAULT.md) keeps the home’s identity stable across that sale. The buyer and required sellers approve the same handoff, an independent source confirms the event and the buyer proves possession of fresh keys. The original product terms govern coverage. A warranty notice may be due while control is still under review.
@@ -46,10 +44,10 @@ Consider a buyer who can open the installer’s original statement years after t
 
 - **ProofChain and ReCheck Green Box.** ProofChain describes a home history built from statements signed by the parties responsible for the work or observation. ReCheck built a logbook that brings together documents, maintenance records, and sensor readings. Record combines those ideas in a private home history that preserves each statement alongside its source and supporting evidence. [ProofChain design](https://proofchain.world/how-it-works) · [ReCheck project summary](https://recheck.io/blog/events/digital-building-logbook-for-buildings)
 - **Commonlands.** CARE’s Uganda pilot connected community-verified land and identity evidence to a microfinance partner’s lending workflow. Record borrows the order of operations. Start with one recipient, agree up front whose evidence it will accept and what decision it will support, then test the handoff in that workflow. [CARE pilot brief](https://data.unhcr.org/en/documents/details/111023) · [Commonlands verification](https://commonlands.org/legal)
-- **Figure and Provenance.** Figure uses a blockchain-backed registry to track loan ownership and servicing rights in production. For Record’s pilot, the capital provider keeps the loan and its ledger. Record carries the funding and payment status needed to coordinate the work. [Figure 2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/2064124/000206412426000009/figr-20251231.htm)
+- **Figure and Provenance.** Figure uses a blockchain-backed registry to track loan ownership and servicing rights in production. In the optional equity example, the capital provider keeps the loan and its ledger. Record carries the funding and payment status needed to coordinate the work. [Figure 2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/2064124/000206412426000009/figr-20251231.htm)
 - **FinClusive, Verida, and cheqd.** The partners announced reusable identity and business verification credentials with private sharing and current status checks. Record applies that pattern to a specific case, where the holder approves a disclosure and the recipient checks issuer status under its own policy. [Credential launch announcement](https://cheqd.io/blog/introducing-the-first-regulatory-compliant-reusable-kyc-kyb-digital-credential-solution/)
 
-The precedents range from published designs to field pilots and production systems. Record’s pilot tests whether these ideas can support a single handoff from equity-funded work to a manufacturer’s warranty decision. [Precedents review](BLOCKCHAIN_PRECEDENTS.md)
+The precedents range from published designs to field pilots and production systems. Record’s pilot tests whether these ideas can support a single handoff from installation to a manufacturer’s warranty decision. [Precedents review](BLOCKCHAIN_PRECEDENTS.md)
 
 ## How the protocol works
 
@@ -89,17 +87,17 @@ flowchart TB
     E -.-> C
 \`\`\`
 
-The prototype uses synthetic installation receipts with the Ethereum Attestation Service on Base Sepolia. Live projects begin with private signed receipts. Public publication for live records depends on an independent recipient needing it and on a privacy review of batch timing and metadata. The pilot uses the existing payment rail. A future settlement integration can support milestone payouts through a qualified partner that owns disbursement and reconciliation.
+The prototype uses synthetic installation receipts with the Ethereum Attestation Service on Base Sepolia. Live projects begin with private signed receipts. Publishing live commitments would require a clear recipient need and a privacy review of batch timing and metadata. The pilot uses the existing payment rail. A future settlement integration can support milestone payouts through a qualified partner that owns disbursement and reconciliation.
 
 ## From one project to neighborhood intelligence
 
 With permission, a completed installation can become evidence for maintenance, an insurance quote or a later sale. At neighborhood scale, providers can share the areas they serve and use approved demand totals to decide where to offer work.
 
-A service-area summary needs a clear time window and known coverage. Precise dates, small areas or unusual work can reveal a household, so the pilot would review which groups to combine, delay or withhold.
+A service-area summary needs a clear time window and known coverage. Precise dates, small areas or unusual work can reveal a household, so providers would need to combine, delay or withhold some totals.
 
 ## What the pilot must prove
 
-The pilot brings together one installer, one capital provider, and one independent manufacturer in one service area. Before the first job, the manufacturer states which issuers, fields, and status checks it requires for warranty registration. The pilot counts jobs started and completed, usable signed statements, approved deliveries, and warranty registrations that used the statement in place of collecting the same evidence again. Record tracks repeat requests and their reasons, time to an actionable quote, and time from correction to review.
+Before the first job, an independent manufacturer names the evidence it usually requests and the installer records it would accept instead. Count reuse only when the manufacturer confirms it registered the warranty, relied on the approved installer record and skipped that request. Report successes against both delivered cases and all completed jobs, including failures and pending decisions. [Pilot measures](BUILD_SCOPE.md#measure-pilot-reuse)
 
-The pilot rehearses a measurement correction and a grant revoked before release. It begins with private signed records and checks whether the manufacturer can complete registration with them. The commercial hypothesis is that partners will pay for maintained integrations and evidence they can use in their own workflows, while the exchange format stays open. [First-build scope](BUILD_SCOPE.md)
+One successful exchange establishes feasibility. To decide whether to repeat it, compare the work each party does under the usual process and under Record. Do homeowners save time? Does the installer take on extra work? Would a partner pay for the savings? Test financing, public proof and changes of vault control separately. [Commercial tests](MARKET_RESEARCH.md#pilot-and-commercial-tests)
 `;export{e as default};
