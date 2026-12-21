@@ -6,7 +6,7 @@
 
 [Lot Lake](https://lotlake.com/) organizes property history. Each installation links a home, an installer and a date. Personal purchases and financing stay in a separate consumer profile.
 
-**A Drop** is the dated evidence package approved for one recipient, purpose and case. **[Ripple](evidence.md#ripple)** follows a correction back to decisions that used the earlier revision. Start with a warranty registration. The same history could later support a repair or a sale under fresh authority.
+**A Drop** is a dated snapshot of evidence approved for one recipient, purpose and case. **[Ripple](evidence.md#ripple)** traces a new or revised record to the calculations or decisions that depend on it. Start with one warranty registration. Store the revisions Evergreen says it used separately from the revisions delivered.
 
 ## How data moves through Drop
 

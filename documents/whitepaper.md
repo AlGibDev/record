@@ -6,7 +6,7 @@
 
 A homeowner replaces six windows. The installer knows which models went in. The manufacturer needs those details to register the warranty. Could the homeowner approve sharing the installer’s signed record and skip a second round of paperwork?
 
-**Drop by Lot Lake** is a proposal to let a homeowner do just that. [Lot Lake](https://lotlake.com/) organizes the home’s history, with a source and date for each record. A **Drop** is the evidence the homeowner approves for one recipient, purpose and case. The installer signs a short installation receipt so the manufacturer can verify the work without seeing the invoice.
+**Drop by Lot Lake** is a proposal to let a homeowner do just that. [Lot Lake](https://lotlake.com/) organizes the home’s history, with a source and date for each record. A **Drop** is a snapshot of the evidence the homeowner approves for one recipient, purpose and case. The installer signs a short installation receipt so the manufacturer can verify the work without seeing the invoice.
 
 A manufacturer’s reply can be as useful as the original receipt. A product reference and the applicable terms could help a homeowner identify a leaking window years later, even if the installer has closed.
 

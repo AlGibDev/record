@@ -18,7 +18,7 @@ Use a single private case. The operator matches the job manually, the homeowner 
 | Delivery | Sent, blocked or awaiting a status check. | Dated manifest, status, delivered revisions and any failure reason. Retry the same delivery safely. |
 | Reply | Pending, registered or declined. Show the reference if supplied. | Manufacturer response, revision used, request skipped or repeated, and time. |
 
-For [Ripple](EVIDENCE_SPEC.md#ripple), record the exact inputs and look them up on correction. Rehearse corrections with test data before the job. A reviewer handles exceptions. Use the existing case tables. The pilot needs no subscriptions or automatic resending.
+For [Ripple](EVIDENCE_SPEC.md#ripple), store the inputs to each decision separately from what was delivered. On correction, look up the superseded revision in the existing case tables. Rehearse with test data before the job. A reviewer handles missing inputs. The pilot needs no subscriptions or automatic resending.
 
 Lot Lake can supply a single matched property record. Broader imports, automated matching, financing, neighborhood analysis and ownership transfers can wait. Keep public proofs and vault exercises separate and synthetic.
 

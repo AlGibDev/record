@@ -2,7 +2,7 @@
 
 **Drop by Lot Lake** is a proposal for sharing evidence of work on a home. The installer already knows which six windows went in. Why should the homeowner have to find the model numbers again?
 
-[Lot Lake](https://lotlake.com/) organizes the home’s history. **A Drop** contains the records you approve for one recipient, purpose and case. You can share a signed installation receipt for a warranty while keeping the price private.
+[Lot Lake](https://lotlake.com/) keeps the home’s history, with a source and date for each record. **A Drop** is a snapshot of the evidence you approve for one recipient, purpose and case. You can share a signed installation receipt for a warranty while keeping the price private.
 
 ## One project, a record the next provider can use
 
@@ -12,7 +12,9 @@ Follow one fictional job at 24 Juniper Point.
 2. **Keep the receipt.** Northline Glass signs for six Alpine 400 windows installed on April 16. The payment provider confirms settlement separately.
 3. **Approve the Drop.** Evergreen Windows gets the signed receipt and a separately approved order number for this registration. It checks the signature and current status, then decides. Keep its reply for future service.
 
-If Northline corrects a model, [Ripple](evidence.md#ripple) shows which decisions used the old receipt. The original Drop stays on file. You decide whether to send the correction. Evergreen decides whether the registration changes.
+[Ripple](evidence.md#ripple) shows what depends on a record when it changes. If Northline corrects the kitchen window’s model, the registration needs review because Evergreen used the original receipt. The first Drop stays on file. You decide whether to share a new one. Evergreen decides whether to update the registration.
+
+Ripple also works without a Drop. In [Lot Lake’s property history](https://lotlake.com/#repository), a county revision changes the assessed value and land share. Lot coverage stays the same.
 
 ## When the home changes hands
 

@@ -1,6 +1,6 @@
 # Evidence readiness and corrections
 
-**Readiness** asks whether a case has usable evidence now. **[Ripple](#ripple)** asks which decisions used an earlier version of a corrected fact. Both checks run inside a case the user is allowed to see. [First build](build.md) · [Profile exchange](profiles.md)
+**Readiness** asks whether a case has usable evidence now. **[Ripple](#ripple)** asks which calculations or decisions depend on a new or revised record. Both checks respect what the viewer can see. [First build](build.md) · [Profile exchange](profiles.md)
 
 ## Evaluate a case
 
@@ -76,9 +76,13 @@ For physical work, preserve the earlier history and recheck terms. A repair date
 
 ## Ripple
 
-Imagine Evergreen registered the six windows in [Lot Lake’s example](https://lotlake.com/#exchange). Northline then corrects the kitchen window’s model. Ripple checks which decisions used the old receipt. It sends nothing to Evergreen.
+Adding a record to Lot Lake keeps the history current. Sharing a Drop gives someone a dated copy. Ripple follows the inputs to a calculation or decision. A new record matters when a calculation or decision uses it. A correction points back to the revision it replaces.
 
-For the first job, store the revision IDs used by the quote, the delivered Drop and the manufacturer’s reported decision. On correction, look up direct references to the superseded revision and follow a flagged selection to its quote. Check the case and role before displaying a reason. An authorized operator can resolve uncertain dependencies manually.
+**Without sharing.** In [the history of 24 Juniper Point](https://lotlake.com/#repository), the county revises the assessed value from $646,000 to $628,000. The land value stays at $246,000, so its share rises from 38.1% to 39.2%. Lot coverage depends on dimensions and stays the same.
+
+**After sharing.** In [the warranty demo](https://lotlake.com/#exchange), the owner shares the installation receipt on December 19. Evergreen confirms it used that receipt for registration REG-42 on December 20. On December 21, Northline corrects the kitchen window from Alpine 400 to Alpine 450. Ripple flags REG-42 for review. The first Drop stays intact. The correction stays private until the owner approves a new Drop for case WR-7k4.
+
+For the first job, store the revision IDs behind the quote, the delivered Drop and the manufacturer’s reported decision separately. A delivery receipt proves what went out. Only the manufacturer can confirm what it used. On correction, look up direct references to the superseded revision and follow a flagged selection to its quote. Check the case and role before displaying a reason. An authorized operator can resolve uncertain dependencies manually.
 
 | Finding | Action |
 | --- | --- |
@@ -86,7 +90,7 @@ For the first job, store the revision IDs used by the quote, the delivered Drop 
 | Complete inputs show no dependency | Leave the item alone. The other five measurements still stand. |
 | The inputs are incomplete | Mark the affected action unknown. Have the operator verify the source before proceeding. |
 
-A review grants no access. Keep the old delivery and decision. Only the issuer can correct its statement, only an authorized holder can approve a changed Drop, and only the manufacturer can change its warranty decision. No partner notification or automatic resend follows a correction.
+A review grants no access. Keep the old delivery and decision. Only the issuer can correct its statement, only an authorized holder can approve a new Drop, and only the manufacturer can change its warranty decision. No partner notification or automatic resend follows a correction.
 
 ## Correct a measurement
 
