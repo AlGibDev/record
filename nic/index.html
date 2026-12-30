@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#050506" />
     <style>html{background:#050506}</style>
@@ -16,11 +16,11 @@
     <link rel="icon" href="./mark.svg" />
     <title>NIC · Neighborhood Intelligence Cube</title>
     <link rel="preload" as="image" type="image/avif" href="./bg-light.avif" fetchpriority="low" />
-    <script type="module" crossorigin src="./assets/index-CMQ5VlTa.js"></script>
+    <script type="module" crossorigin src="./assets/index-ChTI-u1X.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-Dl_DZoUm.js">
-    <link rel="modulepreload" crossorigin href="./assets/react-D5entB1X.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-PnIfX78E.js">
     <link rel="modulepreload" crossorigin href="./assets/three-X3ke2lnl.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-CvVHjdTG.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-C7rRct8V.css">
     <meta name="description" content="Follow a home improvement from permit to inspection. See what residents and service providers can learn when they connect records and compare costs.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="NIC · Neighborhood Intelligence Cube">
@@ -50,6 +50,7 @@
         <img width="36" height="38" src="./mark.svg" alt="" /><span id="brand">NIC</span>
       </div>
       <h1>Neighborhood Intelligence Cube</h1>
+      <button class="handset" id="example-switch" aria-haspopup="dialog" aria-expanded="false"></button>
       <span class="mode">Demo</span>
       <nav aria-label="Demo controls">
         <button id="guide" aria-label="How it works"><span>How it works</span></button>
@@ -67,6 +68,7 @@
           <div id="sources" class="nodes" role="group" aria-label="Data sources">
             <button class="caption" id="all">All sources</button>
           </div>
+          <button class="handset" id="view-switch" aria-haspopup="dialog" aria-expanded="false"></button>
           <div class="object">
             <div class="shade"></div>
             <canvas
@@ -93,11 +95,13 @@
         <div id="relation"></div>
       </div>
       <section class="assistant" aria-label="Ask a question">
+        <div class="handset sheet-grip" aria-hidden="true"></div>
         <div class="bar">
           <button id="ask" aria-expanded="false" aria-controls="conversation"></button>
           <button id="event"></button>
         </div>
         <div class="answer">
+          <span class="orb" aria-hidden="true"></span>
           <div aria-live="polite" aria-atomic="true" id="result"></div>
           <button id="why"></button>
         </div>
@@ -106,6 +110,7 @@
       <footer>Illustrative data only · No live connections</footer>
     </main>
     <dialog aria-labelledby="heading">
+      <div class="handset sheet-grip" aria-hidden="true"></div>
       <button aria-label="Close" class="round" id="close"></button>
       <div id="detail"></div>
     </dialog>
