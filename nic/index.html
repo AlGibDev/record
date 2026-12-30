@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#050506" />
+    <style>html{background:#050506}</style>
+    <link
+      rel="preload"
+      href="./assets/instrument-sans-latin-wght-normal-C3if3YWj.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="icon" href="./mark.svg" />
+    <title>NIC · Neighborhood Intelligence Cube</title>
+    <link rel="preload" as="image" type="image/avif" href="./bg-light.avif" fetchpriority="low" />
+    <script type="module" crossorigin src="./assets/index-CMQ5VlTa.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-Dl_DZoUm.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-D5entB1X.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-X3ke2lnl.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-CvVHjdTG.css">
+    <meta name="description" content="Follow a home improvement from permit to inspection. See what residents and service providers can learn when they connect records and compare costs.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="NIC · Neighborhood Intelligence Cube">
+    <meta property="og:site_name" content="NIC">
+    <meta property="og:description" content="Follow a home improvement from permit to inspection. See what residents and service providers can learn when they connect records and compare costs.">
+    <meta property="og:url" content="https://algibdev.github.io/record/nic/">
+    <meta property="og:image" content="https://algibdev.github.io/record/nic/nic.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Neighborhood Intelligence Cube with nine tiles per side showing a permit, inspection, installation date and warranty records.">
+    <meta property="og:video" content="https://algibdev.github.io/record/nic/nic.mp4">
+    <meta property="og:video:type" content="video/mp4">
+    <meta property="og:video:width" content="1200">
+    <meta property="og:video:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NIC · Neighborhood Intelligence Cube">
+    <meta name="twitter:description" content="Follow a home improvement from permit to inspection. See what residents and service providers can learn when they connect records and compare costs.">
+    <meta name="twitter:image" content="https://algibdev.github.io/record/nic/nic.jpg">
+    <meta name="twitter:image:alt" content="Neighborhood Intelligence Cube with nine tiles per side showing a permit, inspection, installation date and warranty records.">
+    <meta property="og:image:secure_url" content="https://algibdev.github.io/record/nic/nic.jpg">
+    <meta property="og:video:secure_url" content="https://algibdev.github.io/record/nic/nic.mp4">
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img width="36" height="38" src="./mark.svg" alt="" /><span id="brand">NIC</span>
+      </div>
+      <h1>Neighborhood Intelligence Cube</h1>
+      <span class="mode">Demo</span>
+      <nav aria-label="Demo controls">
+        <button id="guide" aria-label="How it works"><span>How it works</span></button>
+        <button class="round" id="motion"></button>
+        <button class="round" id="reset" title="Reset demo" aria-label="Reset demo"></button>
+      </nav>
+    </header>
+    <main>
+      <div class="examples" role="group" aria-label="Explore examples"></div>
+      <div class="network">
+        <section class="stage" aria-label="Interactive data network">
+          <div class="floor"></div>
+          <span id="tile-readout" hidden></span>
+          <canvas id="streams" aria-hidden="true"></canvas>
+          <div id="sources" class="nodes" role="group" aria-label="Data sources">
+            <button class="caption" id="all">All sources</button>
+          </div>
+          <div class="object">
+            <div class="shade"></div>
+            <canvas
+              id="cube"
+              tabindex="0"
+              aria-label="Rotate with arrow keys. Press Enter to explore the front face."
+              role="button"
+            ></canvas>
+          </div>
+          <div id="roles" class="nodes" role="group" aria-label="Choose a role">
+            <div class="caption">View as</div>
+          </div>
+        </section>
+        <aside hidden id="record" aria-label="Selected record">
+          <button class="round" id="return" aria-label="Close record" title="Back to discoveries"></button>
+        </aside>
+      </div>
+      <div class="lineage">
+        <button
+          class="hint"
+          aria-label="Explore nine tiles per face"
+          title="Drag to rotate or select a tile"
+        ></button>
+        <div id="relation"></div>
+      </div>
+      <section class="assistant" aria-label="Ask a question">
+        <div class="bar">
+          <button id="ask" aria-expanded="false" aria-controls="conversation"></button>
+          <button id="event"></button>
+        </div>
+        <div class="answer">
+          <div aria-live="polite" aria-atomic="true" id="result"></div>
+          <button id="why"></button>
+        </div>
+        <div id="conversation"></div>
+      </section>
+      <footer>Illustrative data only · No live connections</footer>
+    </main>
+    <dialog aria-labelledby="heading">
+      <button aria-label="Close" class="round" id="close"></button>
+      <div id="detail"></div>
+    </dialog>
+    <noscript>This interactive demo needs JavaScript.</noscript>
+  </body>
+</html>
