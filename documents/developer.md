@@ -1,14 +1,30 @@
-# Drop
+# Cube
 
-**Drop by Lot Lake · Private sharing for one case**
+**NIC · Neighborhood Intelligence Cube · Connecting datasets for a decision**
 
 *Developer discussion draft · December 2026*
 
-[Lot Lake](https://lotlake.com/) organizes property history. Each installation links a home, an installer and a date. Personal purchases and financing stay in a separate consumer profile.
+Cube organizes property history. Each installation links a home, an installer and a date. Personal purchases and financing stay in a separate consumer profile.
 
-**A Drop** is a dated snapshot of evidence approved for one recipient, purpose and case. **[Ripple](evidence.md#ripple)** traces a new or revised record to the calculations or decisions that depend on it. Start with one warranty registration. Store the revisions Evergreen says it used separately from the revisions delivered.
+**A packet** is a dated snapshot of evidence approved for one recipient, purpose and case. **[Impact review](evidence.md#impact-review)** traces a new or revised record to the calculations or decisions that depend on it. Start with one warranty registration. Store the revisions Evergreen says it used separately from the revisions delivered.
 
-## How data moves through Drop
+## Build a face once
+
+The Cube exposes stable [interfaces](network.md#how-faces-connect) to individual and combined sources. Start with the smallest typed answer. Can the authority’s final inspection be linked to this permit and scope? A short result can support multiple authorized tasks while the full report stays at its source.
+
+NIC can translate a task into a proposed query and explain an answer. The application owns the role, authorized tools and release checks. Keep reads, subscriptions, draft actions and external effects separate. An event can trigger a new evaluation without granting access to a new record. See [agent behavior](network.md#agent-roles-and-triggers).
+
+## Three contracts for extending the network
+
+1. **Publish a dataset.** A contributor maps its own keys, units, revisions and removal signals to shared claims or events. Preserve lineage and coverage. Start with a reviewed file. Add a live connector when freshness or workload calls for it.
+2. **Define a decision.** An application names a purpose, required evidence, audience and action. Evaluate permitted records first. A resident can compare appointments privately. A planner receives only reviewed totals under a different policy.
+3. **Return a result.** A participant reports the event it can confirm. Keep the selected action, approved disclosure, delivered revisions and actual outcome distinct. A declined request ends one provider’s branch. Record unknown outcomes without guessing why.
+
+For the calendar example, let one source publish appointments and another publish daily capacity. A single query should support date-level comparisons across both. A specific hour requires finer evidence. See the [network specification](network.md#worked-source-mapping) for the fixture and [application routes](network.md#access-for-applications).
+
+Extend the existing claim, relationship and integration tables as use cases earn them. Keep booking, contracting and payment with the systems responsible for them. An external transaction system can contribute an authorized result without giving us its negotiation workflow.
+
+## How data moves through Cube
 
 A connector resolves the subject, records what its source asserted, and attaches dates and permissions. The destination reads only the claims and relationships the policy allows.
 
@@ -17,10 +33,11 @@ A connector resolves the subject, records what its source asserted, and attaches
 flowchart TB
     A["Parcel, permit and listing"] --> C["Connect and attribute"]
     B["Purchases and credentials"] --> C
-    C --> D["Lot Lake property history"]
+    C --> D["Dated profiles and relationships"]
     D --> E["Check disclosure policy"]
     E --> F["Public and personal views"]
-    E --> G["Drop for one case"]
+    E --> G["Packet for one case"]
+    E --> H["Private options"]
 ```
 
 [Explore the interactive architecture](../#architecture)
@@ -28,11 +45,11 @@ flowchart TB
 **What a recipient can verify.** A signature identifies the issuer and detects changes to their statement. Imported and derived facts carry sources and methods. An optional blockchain receipt proves inclusion in a published batch. Personal data stays off-chain.
 
 
-## The Drop protocol
+## The Cube protocol
 
 A profile is assembled from **subjects, claims, and relationships**. A connector emits a typed claim or relationship with a source reference, effective and observed times, evidence, and a sharing policy. A permit, a measured dimension, and a consumer’s stated preference can each keep their provenance when displayed together.
 
-**Keep permission, delivery and outcome separate.** A versioned template defines required fields, acceptable sources and freshness. A grant records what someone approved. A Drop captures what the service actually delivered. Only the recipient can say what it used. One case can have a corrected delivery and still count as one registration.
+**Keep permission, delivery and outcome separate.** A versioned template defines required fields, acceptable sources and freshness. A grant records what someone approved. A packet captures what the service actually delivered. Only the recipient can say what it used. One case can have a corrected delivery and still count as one registration.
 
 Keep existing template IDs such as `record.warranty-share/v1`, signing headers and proof inputs stable. The product name is display text. A change to signed bytes would require a separately versioned format.
 
@@ -106,11 +123,11 @@ Document who administers the recovery services, where plaintext appears and how 
 
 ### What blockchain verifies
 
-The installer and manufacturer issue their own signed statements. Live warranty exchange uses private signatures and fresh issuer status. For the synthetic demonstration, Drop groups salted commitments into a Merkle tree and publishes one batch root through the existing **Ethereum Attestation Service on Base Sepolia**. An outside verifier checks synthetic inclusion using the exported proof and a public node. The chain carries batch metadata and a root. Personal identities, documents, and grants stay off-chain. A correction can supersede a claim while its old inclusion proof still verifies as historical evidence. [EAS deployments](https://docs.attest.org/docs/quick--start/contracts), [Merkle inclusion proofs](https://www.rfc-editor.org/rfc/rfc9162.html#section-2.1)
+The installer and manufacturer issue their own signed statements. Live warranty exchange uses private signatures and fresh issuer status. For the synthetic demonstration, Cube groups salted commitments into a Merkle tree and publishes one batch root through the existing **Ethereum Attestation Service on Base Sepolia**. An outside verifier checks synthetic inclusion using the exported proof and a public node. The chain carries batch metadata and a root. Personal identities, documents, and grants stay off-chain. A correction can supersede a claim while its old inclusion proof still verifies as historical evidence. [EAS deployments](https://docs.attest.org/docs/quick--start/contracts), [Merkle inclusion proofs](https://www.rfc-editor.org/rfc/rfc9162.html#section-2.1)
 
 Use OpenID for Verifiable Presentations for wallet-based credential sharing when a receiving partner supports it. [OpenID4VP](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html)
 
-**Status.** The architecture and proof format are specified. The Merkle commitment format was checked locally, and the deployed EAS contracts were confirmed via Base Sepolia RPC. Publishing and independently verifying the first Drop proof is an implementation milestone.
+**Status.** The architecture and proof format are specified. The Merkle commitment format was checked locally, and the deployed EAS contracts were confirmed via Base Sepolia RPC. Publishing and independently verifying the first Cube proof is an implementation milestone.
 
 ### What we’d like engineers to pressure-test
 
@@ -122,7 +139,7 @@ Use OpenID for Verifiable Presentations for wallet-based credential sharing when
 
 ## Research and references
 
-Existing systems offer examples for individual parts of the design. Drop’s hypothesis is that the same source-attributed evidence can travel across independent providers and applications under the right permissions.
+Existing systems offer examples for individual parts of the design. Cube’s hypothesis is that the same source-attributed evidence can travel across independent providers and applications under the right permissions.
 
 - **Otto** describes a persistent home record where one person can hold different roles across properties. Its founder’s case study is the closest property-model reference and identifies the product as a private beta. [Otto case study](https://www.evantaurins.com/work/otto#homes-are-multiplayer)
 - **Hometap** combines home-equity insights, improvement estimates, and partner offers. **HomeBinder** gives inspectors a way to create and transfer a homeowner’s record. These are precedents for using home information in financial and service workflows. [Hometap FAQs](https://www.hometap.com/faqs), [HomeBinder inspector workflow](https://pages.homebinder.com/inspector-help-center)
@@ -133,39 +150,49 @@ Existing systems offer examples for individual parts of the design. Drop’s hyp
 
 ## Blockchain precedents and what we adopt
 
+```mermaid
+%% evidence-publication | An issuer signs a statement. A named recipient gets approved evidence and an inclusion path, while the public registry receives a batch root.
+flowchart TB
+    A["Issuer signs statement"] --> B["Private evidence"]
+    B --> C["Authorized recipient"]
+    B --> D["Salted batch"]
+    D --> E["Public batch root"]
+    E -.-> C
+```
+
 | Design choice | What informed it |
 | --- | --- |
-| **Batch signed service receipts** | ProofChain published a home-history design with batch anchors. Drop adopts the pattern for eligible installation and warranty statements. |
-| **Give the recipient a portable proof** | Commonlands documented a field pilot in which an independent organization used evidence tied to a person and property. Drop tests whether an independent manufacturer can use the installer’s record for warranty registration. |
-| **Leave loan authority with the lender** | Figure’s Provenance implementation is a separate system for loan assets. Drop keeps only a scoped project reference and the lender’s confirmed status. |
+| **Batch signed service receipts** | ProofChain published a home-history design with batch anchors. Cube adopts the pattern for eligible installation and warranty statements. |
+| **Give the recipient a portable proof** | Commonlands documented a field pilot in which an independent organization used evidence tied to a person and property. Cube tests whether an independent manufacturer can use the installer’s record for warranty registration. |
+| **Leave loan authority with the lender** | Figure’s Provenance implementation is a separate system for loan assets. Cube keeps only a scoped project reference and the lender’s confirmed status. |
 
 The [blockchain precedents](precedents.md) describe each project’s evidence and sources, including building logbooks, reusable credentials, title and settlement.
 
 
 ## The equity project from quote to warranty
 
-A paid customer testimonial published by Figure describes a $40,000 renovation funded in part by a HELOC. The optional equity example uses a separate, fictional **$12,000 six-window replacement**. The homeowner accepts a revisioned quote and completes a lender-hosted application. The homeowner pays through the existing rail unless the partner approves direct disbursement. Drop tracks the lender decision, available funding, and settled payment separately. [Figure homeowner story](https://www.figure.com/blog/figure-out-40k-home-transformation-with-a-heloc/)
+A paid customer testimonial published by Figure describes a $40,000 renovation funded in part by a HELOC. The optional equity example uses a separate, fictional **$12,000 six-window replacement**. The homeowner accepts a revisioned quote and completes a lender-hosted application. The homeowner pays through the existing rail unless the partner approves direct disbursement. Cube tracks the lender decision, available funding, and settled payment separately. [Figure homeowner story](https://www.figure.com/blog/figure-out-40k-home-transformation-with-a-heloc/)
 
 | Where the data lives | What goes there |
 | --- | --- |
 | **Public web, off-chain** | Eligible permit facts and coverage from the public property view. Publication of a permit follows source terms and says only what the source confirms. |
-| **Drop, restricted off-chain** | Home and consumer profile links, quote versions, measurements, grant and disclosure records, job photos, acceptance, purchase details, and payment reconciliation. The installer sees the scope, site details and its own payment status. |
-| **Lender and payment provider** | The lender keeps underwriting, application documents and the loan ledger. The processor confirms the payment movement. Drop keeps scoped references and status as permitted. |
-| **Manufacturer’s private warranty package** | The installer’s signed completion statement, fresh issuer status, and the case-specific Drop delivery manifest. Borrower financing stays with the lender and the restricted project workflow. |
-| **Public Base Sepolia, synthetic data** | One EAS attestation from a Drop publisher containing `batchId`, `root`, `leafCount` and `formatVersion`. Each eligible signed statement uses its own random salt. Addresses, project prices, identity links, grants and documents stay off-chain. |
+| **Cube, restricted off-chain** | Home and consumer profile links, quote versions, measurements, grant and disclosure records, job photos, acceptance, purchase details, and payment reconciliation. The installer sees the scope, site details and its own payment status. |
+| **Lender and payment provider** | The lender keeps underwriting, application documents and the loan ledger. The processor confirms the payment movement. Cube keeps scoped references and status as permitted. |
+| **Manufacturer’s private warranty package** | The installer’s signed completion statement, fresh issuer status, and the case-specific Cube delivery manifest. Borrower financing stays with the lender and the restricted project workflow. |
+| **Public Base Sepolia, synthetic data** | One EAS attestation from a publisher for Cube containing `batchId`, `root`, `leafCount` and `formatVersion`. Each eligible signed statement uses its own random salt. Addresses, project prices, identity links, grants and documents stay off-chain. |
 
 ### What the manufacturer needs
 
-Start with one job and one product family. Ask the manufacturer which usual request an installer’s statement would replace. If an order lookup already answers it, stop this test. These public examples describe intake. Acceptance of Drop would need separate confirmation.
+Start with one job and one product family. Ask the manufacturer which usual request an installer’s statement would replace. If an order lookup already answers it, stop this test. These public examples describe intake. Acceptance of Cube would need separate confirmation.
 
-| Requirement | Source | Purpose | Can stay outside Drop |
+| Requirement | Source | Purpose | Can stay outside Cube |
 | --- | --- | --- | --- |
 | Order number, installation date, collection and counts | [Simonton registration form](https://www.simonton.com/support/warranty-information/register-your-window-and-door-warranty/) | Identify the order and installed products. | The homeowner can enter personal details directly with Simonton. |
 | Sales order and line number | [Milgard service guidance](https://www.milgard.com/frequently-asked-questions) | Identify a window for service. Milgard treats registration as optional for coverage. | The manufacturer can keep the full service file. |
 
 For the [fictional registration](evidence.md#one-registration-request), confirm accepted installers and keys, required identifiers, minimum home match and maximum status age in `record.warranty-share/v1`. Agree on a delivery channel and how the manufacturer will confirm reliance or a repeat request.
 
-The manufacturer checks the original `installation.completed` signature, fresh signed status and Drop’s delivery manifest against the approved case. It issues `warranty.issued` on registration. A correction needs a new installer statement and fresh approval. [Disclosure contract](profiles.md#manufacturer-warranty-disclosure) · [Pilot measures](build.md#measure-pilot-reuse)
+The manufacturer checks the original `installation.completed` signature, fresh signed status and Cube’s delivery manifest against the approved case. It issues `warranty.issued` on registration. A correction needs a new installer statement and fresh approval. [Disclosure contract](profiles.md#manufacturer-warranty-disclosure) · [Pilot measures](build.md#measure-pilot-reuse)
 
 Agree separately on alternatives if the installer closes. For later transfers confirm the product terms, permitted transfer count, evidence, deadline and notice channel. [Warranty decisions after a sale](evidence.md#warranty-decisions-after-a-sale)
 

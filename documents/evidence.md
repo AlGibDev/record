@@ -1,6 +1,6 @@
 # Evidence readiness and corrections
 
-**Readiness** asks whether a case has usable evidence now. **[Ripple](#ripple)** asks which calculations or decisions depend on a new or revised record. Both checks respect what the viewer can see. [First build](build.md) · [Profile exchange](profiles.md)
+**Readiness** asks whether a case has usable evidence now. **[Impact review](#impact-review)** asks which calculations or decisions depend on a new or revised record. Both checks respect what the viewer can see. [First build](build.md) · [Profile exchange](profiles.md)
 
 ## Evaluate a case
 
@@ -14,7 +14,7 @@ Use an internal TypeScript function over indexed PostgreSQL rows. The server aut
 
 Return the template version, check time and the permitted requirement outcomes. Keep the input revisions and resolver version available to explain the result to an authorized reviewer. Show the holder or authorized operator what they can act on. A partner sees only the approved presentation and its allowed missing fields. A private claim outside that scope cannot change partner-visible results, counts, notifications or cache identifiers. [Case and disclosure policy](profiles.md#request-authorize-deliver)
 
-Readiness is advisory. Quote acceptance, delivery and retrieval each require current authority. A Drop binds one recipient, purpose and case to the approved revisions. Changing a revision or attachment requires fresh approval. Future retrieval follows the current grant and source rules.
+Readiness is advisory. Quote acceptance, delivery and retrieval each require current authority. A packet binds one recipient, purpose and case to the approved revisions. Changing a revision or attachment requires fresh approval. Future retrieval follows the current grant and source rules.
 
 ### Changes in control or property boundaries
 
@@ -33,9 +33,9 @@ Confirm exact requirements and freshness with the installer and the warranty rec
 
 ### One registration request
 
-At 24 Juniper Point, Northline Glass signs for six Alpine 400 windows installed on April 16, 2026. In [Lot Lake’s fictional example](https://lotlake.com/#exchange), Evergreen Windows requests the installation receipt for case WR-7k4. Its view excludes the quote, permit and inspection.
+At 24 Juniper Point, Northline Glass signs for six Alpine 400 windows installed on April 16, 2026. In [the fictional demo](https://lotlake.com/#exchange), Evergreen Windows requests the installation receipt for case WR-7k4. Its view excludes the quote, permit and inspection.
 
-For the pilot rehearsal, add one requirement. Evergreen needs order 700042 to match the installation to its own records. In this example the order identifies the purchase but cannot confirm which windows went in. The owner approves that number separately. The Drop includes case-specific home reference H17. It excludes the owner’s full project file.
+For the pilot rehearsal, add one requirement. Evergreen needs order 700042 to match the installation to its own records. In this example the order identifies the purchase but cannot confirm which windows went in. The owner approves that number separately. The packet includes case-specific home reference H17. It excludes the owner’s full project file.
 
 Northline records seeing line 003 on the product label at opening W03 on April 16. The model, order or line alone cannot identify which unit is in W03. If the installer missed the line, the owner can check the label later.
 
@@ -74,15 +74,15 @@ For a correction, keep R1, its delivery and the original decision. Obtain fresh 
 
 For physical work, preserve the earlier history and recheck terms. A repair date alone cannot restart coverage. This distinction draws on [GS1’s event history](https://ref.gs1.org/standards/epcis/2.0.1/#page=76) and [owner correction requests at CARFAX](https://support.carfax.com/article/request-a-correction-to-a-carfax-report).
 
-## Ripple
+## Impact review
 
-Adding a record to Lot Lake keeps the history current. Sharing a Drop gives someone a dated copy. Ripple follows the inputs to a calculation or decision. A new record matters when a calculation or decision uses it. A correction points back to the revision it replaces.
+Adding a record to Cube keeps the history current. Sharing a packet gives someone a dated copy. Impact review follows the inputs to a calculation or decision. A new record matters when a calculation or decision uses it. A correction points back to the revision it replaces.
 
 **Without sharing.** In [the history of 24 Juniper Point](https://lotlake.com/#repository), the county revises the assessed value from $646,000 to $628,000. The land value stays at $246,000, so its share rises from 38.1% to 39.2%. Lot coverage depends on dimensions and stays the same.
 
-**After sharing.** In [the warranty demo](https://lotlake.com/#exchange), the owner shares the installation receipt on December 19. Evergreen confirms it used that receipt for registration REG-42 on December 20. On December 21, Northline corrects the kitchen window from Alpine 400 to Alpine 450. Ripple flags REG-42 for review. The first Drop stays intact. The correction stays private until the owner approves a new Drop for case WR-7k4.
+**After sharing.** In [the warranty demo](https://lotlake.com/#exchange), the owner shares the installation receipt on December 19. Evergreen confirms it used that receipt for registration REG-42 on December 20. On December 21, Northline corrects the kitchen window from Alpine 400 to Alpine 450. Impact review flags REG-42 for review. The first packet stays intact. The correction stays private until the owner approves a new packet for case WR-7k4.
 
-For the first job, store the revision IDs behind the quote, the delivered Drop and the manufacturer’s reported decision separately. A delivery receipt proves what went out. Only the manufacturer can confirm what it used. On correction, look up direct references to the superseded revision and follow a flagged selection to its quote. Check the case and role before displaying a reason. An authorized operator can resolve uncertain dependencies manually.
+For the first job, store the revision IDs behind the quote, the delivered packet and the manufacturer’s reported decision separately. A delivery receipt proves what went out. Only the manufacturer can confirm what it used. On correction, look up direct references to the superseded revision and follow a flagged selection to its quote. Check the case and role before displaying a reason. An authorized operator can resolve uncertain dependencies manually.
 
 | Finding | Action |
 | --- | --- |
@@ -90,7 +90,7 @@ For the first job, store the revision IDs behind the quote, the delivered Drop a
 | Complete inputs show no dependency | Leave the item alone. The other five measurements still stand. |
 | The inputs are incomplete | Mark the affected action unknown. Have the operator verify the source before proceeding. |
 
-A review grants no access. Keep the old delivery and decision. Only the issuer can correct its statement, only an authorized holder can approve a new Drop, and only the manufacturer can change its warranty decision. No partner notification or automatic resend follows a correction.
+A review grants no access. Keep the old delivery and decision. Only the issuer can correct its statement, only an authorized holder can approve a new packet, and only the manufacturer can change its warranty decision. No partner notification or automatic resend follows a correction.
 
 ## Correct a measurement
 
@@ -117,6 +117,12 @@ Use the six-opening project. Give one opening a homeowner measurement and then a
 | Private-only evidence changes | An unrelated case or public view returns the same content, counts, ordering and cache identifiers. |
 | A grant is revoked before release | A revocation committed before release prevents new delivery. Delivery already made retains its exact revision set under the applicable retention terms. |
 | Manufacturer receives the signed installation evidence | The independent recipient can use the approved models, counts, work date and property binding for a real follow-on task. Record whether it still has to request evidence from the homeowner. |
+
+## When a matching input changes
+
+Extend Impact review to [opportunity evaluations](network.md#explain-a-match) only when the application retains a result. For a private April 10 deadline, an April 8 slot fits. A corrected April 11 date fails the time constraint. An expired calendar with no replacement makes availability unknown. A change to a different service region leaves this result alone.
+
+Recheck the effective dates even when no new event arrives. Stop an unsent request on withdrawal. A booking already confirmed by the provider survives a calendar change until its own authority reports a cancellation. Never turn a changed match into an outbound message by default. Test that another provider cannot detect the private change.
 
 ## When to expand
 

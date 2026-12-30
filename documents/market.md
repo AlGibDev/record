@@ -1,17 +1,17 @@
-# Drop market research
+# Cube market research
 
 *Market research · December 2026*
 
 ## The opportunity to test
 
-A homeowner already works with separate installers, retailers and financing providers. A Drop could carry approved evidence between them. The first commercial test is whether an independent manufacturer can register a window warranty using the installer’s signed record and skip its usual request for the same evidence.
+A homeowner already works with separate installers, retailers and financing providers. A packet could carry approved evidence between them. The first commercial test is whether an independent manufacturer can register a window warranty using the installer’s signed record and skip its usual request for the same evidence.
 
-Start with window replacement, one service area, and an installer already receiving homeowner demand. Start by asking the warranty team which step takes the most repeat work. Compare the Drop with the cheapest existing route, including an order lookup or an emailed receipt. A later category, such as closets or storage, would need its own operator and a defined use for the resulting evidence. Harvard’s remodeling research offers a way to size category spend in the relevant geography and household segment. Its national home improvement and repair figures cover a much wider market than this product could initially serve. [Harvard Joint Center for Housing Studies remodeling research](https://www.jchs.harvard.edu/research-areas/remodeling/lira)
+Start with window replacement, one service area, and an installer already receiving homeowner demand. Start by asking the warranty team which step takes the most repeat work. Compare the packet with the cheapest existing route, including an order lookup or an emailed receipt. A later category, such as closets or storage, would need its own operator and a defined use for the resulting evidence. Harvard’s remodeling research offers a way to size category spend in the relevant geography and household segment. Its national home improvement and repair figures cover a much wider market than this product could initially serve. [Harvard Joint Center for Housing Studies remodeling research](https://www.jchs.harvard.edu/research-areas/remodeling/lira)
 
 
 ## The closest existing products
 
-| Existing capability | Implication for Drop |
+| Existing capability | Implication for Cube |
 | --- | --- |
 | Hometap combines equity tracking, estimated improvement costs and returns, personalized insights, and partner offers. It may consider receipts and photos for certain renovation adjustments under its investment terms. [Hometap](https://www.hometap.com/faqs) | A homeowner dashboard and a document upload have direct precedents. Test whether an independent manufacturer can use the installer’s signed completion evidence in its existing registration workflow. |
 | Haven, formerly HomeBinder, starts with the inspection, coordinates services for a specific household, and shops home insurance through partners. [Haven](https://www.haven.living/about) | Inspection-led onboarding and service matching already exist. Measure how often authorized evidence prefill produces a usable quote or avoids re-collection. |
@@ -61,7 +61,7 @@ The five fictional deliveries break down as 3 confirmed, 1 repeat, 1 pending. Th
 
 Compare jobs of similar complexity for the same product and channel. From evidence preparation to the decision or cutoff, time consent, signing, follow-up, corrections and support. Count operator minutes once. Report elapsed waiting time, pending cases and completion rates separately.
 
-| Participant | Usual | With a Drop |
+| Participant | Usual | With a packet |
 | --- | --- | --- |
 | Homeowner | 12 | 3 |
 | Installer | 2 | 4 |
@@ -77,4 +77,18 @@ Before repeating, agree on the payer, price, cohort size, observation period, ba
 
 In the [FORTIFIED process](https://fortifiedhome.org/getting-started/), an evaluator documents the work and IBHS reviews the evidence. Could an authorized label and installation record save a step during evaluation or [renewal](https://fortifiedhome.org/renew-your-designation/)? Investigate only if an evaluator identifies the specific item it could replace, the expected saving and any independent inspection still required. This question assumes no partnership, designation or premium reduction.
 
-For neighborhood planning, limit early tests to approved totals and defer forecasting until actual outcomes are available.
+## Who might pay for a data network
+
+These are hypotheses for separate trials. A single registration cannot establish demand for any of them.
+
+| Possible payer | Service to test | Baseline and reason to stop |
+| --- | --- | --- |
+| Application developer | Maintained access to multiple permitted scheduling sources | Compare hours to connect, refresh and retire each feed with direct vendor work. Stop if each mapping requires a new application. |
+| Manufacturer | Verified installation handoffs | Compare total cost per successful registration with the existing order lookup. Stop if evidence gets collected twice. |
+| Service operator | A delayed report of unmet demand by service area | Compare the resulting visit rate and cost with a route planned from existing bookings. Withhold reports when coverage or privacy is inadequate. |
+
+### Test a local decision
+
+For one service area, compare ordinary directory search with a date-aware search. Agree on a minimum improvement, observation window and acceptable effort before enrollment. Use distinct confirmed goals at entry as the denominator. Count a timely visit only when the responsible participant confirms it. Report missed deadlines, withdrawals, unknowns and provider time separately. Invitations and views measure activity.
+
+Measure whether a second source improves coverage at a lower incremental cost and whether a second application can reuse it under independent permissions. Include mapping, verification, corrections, support, licensing and removal costs. Count paid renewals separately from trial adoption. A speculative market for household data is unnecessary to this test. See [network acceptance tests](network.md#acceptance-tests).

@@ -1,11 +1,17 @@
-# Drop
+# Cube
 
 *Proposed platform architecture · December 2026*
 
-**Drop by Lot Lake** starts with one handoff. A homeowner approves a signed installation receipt for a manufacturer’s warranty case. Lot Lake supplies the property history. Drop checks authority, delivers the approved evidence and saves the recipient’s response. The [first build](build.md) can use a manually matched job and the manufacturer’s existing process.
+**NIC · Neighborhood Intelligence Cube** starts with one handoff. A homeowner approves a signed installation receipt for a manufacturer’s warranty case. Cube supplies the property history. Cube checks authority, delivers the approved evidence and saves the recipient’s response. The [first build](build.md) can use a manually matched job and the manufacturer’s existing process.
 
-The rest of this specification describes how the same evidence could support quotes, payments, repairs and a sale. Each new use has its own requirements and permissions.
+The proposed data network connects multiple publishers and applications. A dataset can serve several decisions. Each decision has a named audience, authorized inputs, an explanation, an action and a source responsible for reporting the result. The [network specification](network.md) defines these contracts. This document describes their shared storage, exchange and optional commerce services.
 
+A participant can publish a permitted schedule without running orders here. A developer can query authorized service coverage without storing the homeowner’s profile. Existing provider systems can report outcomes without moving their negotiation or payment workflows.
+
+
+## The Cube as a set of interfaces
+
+Each [face](network.md#how-faces-connect) advertises a small set of permitted reads, events and actions. Compose faces by explicit identifiers and accepted relationships. Keep individual source histories intact. A case-specific application and the NIC agent use the same permission checks. A different professional role changes which faces and tools the service exposes. It creates no new authority.
 
 ## Design around the homeowner’s next job
 
@@ -41,7 +47,10 @@ Start with window replacement. Physical fit, local installer coverage, an exact 
 - **Space** represents a room, facade or other physical area. A **component** is an opening, surface, appliance or other physical item. A window opening persists when the installed window is replaced. An appliance can move between homes and has its own external model or serial identifiers when available.
 - **Party** represents a person or organization. A **household** is a group with dated memberships. An **account** authenticates an actor. A **role** describes a relationship to a particular property or transaction, such as owner, occupant, authorized delegate, installer, insurer or capital provider. The system checks authority for each action. Occupancy, ownership, permission to order work and eligibility to pledge collateral require distinct evidence.
 - **Claim** is a source’s assertion about a subject at a time. Example claims include assessed value, an MLS asking price, an insurer’s roof question, a homeowner’s window photo and an installer’s measured opening. **Evidence** supports a claim. Source, method, dates, verification status, permitted uses and correction history travel with it. Multiple sources can disagree. Preserve both and select using the policy for that use case.
-- **Activity** is an interaction such as a search, saved color, product click or scheduled visit. A **need** is an explicit request or a suggested task with its origin attached. A **project** groups one or more needs with a scope, budget preference and timeline. A searched phrase can support a suggestion. The customer confirms a project before it becomes a provider lead.
+- **Dataset** identifies a versioned collection from a publisher. Record the key, mapping, coverage, freshness, purpose restrictions, revision stream and steward. A source can support several applications.
+- **Activity** is an observed interaction. A **need** is a possible task with its origin attached. **Intent** records the outcome an actor explicitly wants within stated constraints and dates. A **project** groups related work. One intent can reach multiple providers. A search alone creates no confirmed intent or right to contact.
+- **Opportunity** is an explained possible action for an audience. A rule compares allowed evidence with requirements and current capabilities. Keep the inputs, rule and expiry. Contact, disclosure and acceptance need separate decisions.
+- **Commercial events** preserve requests, revisions, decisions, withdrawals and fulfillment with their source, actor role and time. An **outcome** belongs to a particular decision. An installer’s decline leaves other requests open.
 - **Catalog item**, **variant** and **service capability** describe what partners can sell or do. An **offer** packages commercial terms. A **quote** is a versioned offer scoped to a project, location and recipient. An **agreement** records who accepted a particular revision. An **order** organizes fulfillment of the agreement, with separate line items, work orders and milestones. Stock, supplier price, labor, freight, permit fees, taxes, expiry and cancellation terms have distinct fields.
 
 ## PostgreSQL reference architecture
@@ -56,15 +65,20 @@ Give the public property projection its own data access, search index and cache 
 | Property vault | `property_bindings`, `controller_versions`, `control_cases`, `authority_holds`, `lineage_edges`, `key_envelopes`, `registry_operations` | Reserve the source binding and expected version. Persist private review evidence and an outbox reference. Scope grants to the active controller version. [Vault contract](vault.md) |
 | Warranty | `product_installations`, `warranty_terms`, `warranty_cases`, `notice_receipts` | Link the opening, product and component to dated terms. Store the applicable triggering event, notice deadline and receipt separately from the service decision. |
 | Claims and profiles | `claims`, `claim_evidence`, `evidence`, `claim_resolutions`, `profile_views`, `activity_events`, `needs` | Store observed and effective times separately. Claims can supersede earlier ones. Version resolver policies. Retain only the permitted scope and duration. Scoped resolution selects eligible claims before filtering, search or aggregation. |
+| Dataset registry | `datasets`, `dataset_versions`, `source_mappings`, `source_use_policies`, `import_runs` | Pin the publisher, schema, effective rights, coverage and last complete watermark. Preserve source keys and revisions on claims. |
+| Intent and opportunities | `intents`, `intent_revisions`, `opportunity_rules`, `opportunity_evaluations`, `evaluation_inputs` | Scope to actor, purpose and active revision. Store reusable evaluations only when needed. Invalidate them on withdrawal, correction or expiry. |
+| Commercial history | `commercial_events`, `decision_outcomes` | Reference inbound events or local commands and the authoritative domain revision. Deduplicate by connection and event ID. Keep late results and cutoff dates separate. |
 | Catalog and providers | `organizations`, `provider_capabilities`, `service_areas`, `provider_credential_checks`, `catalog_items`, `variants`, `offers`, `external_references` | Geography, category, availability and credentials are independent checks. Map ordinary retail products to GTIN or supplier SKU when present. Provider-specific service identifiers remain namespaced. [Google product variant vocabulary](https://developers.google.com/search/docs/appearance/structured-data/product-variants/) |
 | Projects and sales | `projects`, `quote_requests`, `quotes`, `quote_revisions`, `quote_lines`, `agreements`, `orders`, `order_lines`, `work_orders`, `milestones`, `change_orders`, `returns`, `disputes` | Store the evidence revision references used by the quote. Snapshot terms, seller, currency and tax at acceptance. Unique accepted revision per contracting intent. A material scope or price change creates a signed amendment and any additional spending approval. [Measurement correction rules](evidence.md#correct-a-measurement) |
-| Equity and funds | `equity_snapshots`, `funding_applications`, `funding_agreements`, `funding_authorizations`, `order_allocations`, `payment_attempts`, `transfers`, `refunds`, `journal_entries`, `journal_lines`, `reconciliation_items` | Partner external IDs are unique within a connection. Monetary values are integer minor units with explicit currency. A balanced, append-only journal records financial movements Drop is responsible for tracking. Provider balances reconcile to independent statements. |
+| Equity and funds | `equity_snapshots`, `funding_applications`, `funding_agreements`, `funding_authorizations`, `order_allocations`, `payment_attempts`, `transfers`, `refunds`, `journal_entries`, `journal_lines`, `reconciliation_items` | Partner external IDs are unique within a connection. Monetary values are integer minor units with explicit currency. A balanced, append-only journal records financial movements Cube is responsible for tracking. Provider balances reconcile to independent statements. |
 | Disclosure and proofs | `access_grants`, `disclosures`, `issuer_keys`, `attestations`, `anchor_batches`, `anchor_members`, `anchor_transactions` | Recipient, fields, subject, purpose and expiry scope each grant. Store status and issuer-key history and keep proof bytes as long as policy allows. Anchor membership stays off-chain. |
 | Integration | `partner_connections`, `commands`, `inbound_events`, `outbox_events`, `delivery_attempts` | A mutation writes its state and outbox event in the same database transaction. Unique operation keys and provider event IDs prevent duplicate effects. Append external observations and reconcile mismatches. |
 
 Use foreign keys for referenced subjects and version checks for concurrent changes. Index spatial boundaries with GiST and index lookup paths for `(subject_id, claim_type, effective_at)`, provider coverage and tenant-scoped external IDs.
 
 Enforce tenant isolation with database row security and apply field and purpose rules in the application. Compute `home_profile`, `household_profile`, `provider_profile` and `project_profile` from authorized claims and relationships. Suppliers get project-scoped references. Keep marketing permissions separate from transaction permissions and private activity outside underwriting, insurance eligibility and partner access by default.
+
+The network tables describe the expansion path. The pilot needs only a receipt, case, delivery, reliance references and decision beside existing job records. Keep one authoritative record for each quote, agreement and payment. Events reference those records so an import cannot duplicate an order or move money.
 
 ### Enrichment and matching
 
@@ -74,7 +88,7 @@ Enforce tenant isolation with database row security and apply field and purpose 
 4. **Connect.** Filter providers by category, service area, availability and required credentials before ranking by fit, lead time and homeowner preferences. Preserve a rank explanation and label paid placement when used. At the homeowner’s request, send the selected provider only the quote fields needed for its stage. Obtain separate authority for a site visit, disclosure to another provider or marketing outreach.
 5. **Close the loop.** Preserve the installer’s work claim and the manufacturer’s warranty claim with their respective issuers and revisions. Link them to the home and project alongside quote and invoice references. The customer can see and dispute added facts. Future owners can receive eligible property claims under a new authorization. The previous household’s activity and financing stay private.
 
-## Drop exchange protocol
+## Cube exchange protocol
 
 The [public and private profile protocol](profiles.md) defines subject references, request templates, per-case authority, and the exact disclosure boundary for partner applications.
 
@@ -85,8 +99,9 @@ Use versioned JSON Schemas and HTTPS commands described with OpenAPI. Send async
 | `POST /v1/control-cases` | Open a private transfer, claim or device replacement case. Intake creates a tracking reference. Only a verified signal can impose a hold. |
 | `POST /v1/recovery-requests` | Request recovery for an eligible file revision under the active controller version and recipient encryption key. Return a scoped result for this revision alone. |
 | `POST /v1/claims` and `POST /v1/profile-queries` | Submit source-attributed claims or request a named projection with subject, purpose, effective time and requested fields. Authentication determines who can publish or read. |
+| [Network operations](network.md#access-for-applications) | Discover eligible datasets, record goals, query private options and receive scoped outcomes. Matching never sends a request. |
 | `POST /v1/projects` and `POST /v1/projects/{id}/quote-requests` | Open a scoped project and ask chosen providers for quotes. Only share the details authorized for that request. |
-| `POST /v1/quotes/{id}/revisions` and `POST /v1/quote-revisions/{id}/acceptances` | Submit an offer or accept one exact version. Before accepting, check scope, actor authority, validity, availability, signed terms and agreed cancellation rules. |
+| `POST /v1/quotes/{id}/revisions` and `POST /v1/quote-revisions/{id}/acceptances` | Submit a project quote or accept one exact version. Before accepting, check scope, actor authority, validity, availability, signed terms and agreed cancellation rules. |
 | `POST /v1/orders/{id}/funding-requests` and `POST /v1/orders/{id}/payment-allocations` | Start a partner funding flow or apply an approved payment source to an agreement. Return permitted amounts and next actions. Provider capability determines whether funds can be drawn, reserved or disbursed for that order. |
 | `POST /v1/work-orders/{id}/milestones/{milestoneId}/submissions` | Receive evidence from an authorized provider. Homeowner acceptance or dispute is a separate recorded action. Source evidence persists according to retention terms. |
 | `POST /v1/disclosure-requests` | Ask an authorized holder to share evidence for a named recipient and case. The approved warranty delivery contains signed private evidence and the delivery manifest. [Warranty disclosure](profiles.md#manufacturer-warranty-disclosure) |
@@ -131,23 +146,23 @@ Use durable operation IDs and provider idempotency keys. Lock funding authorizat
 | Funding | Application created → provider decision → usable, expired or suspended | The capital provider sets availability. Completed disclosures, holds and release conditions are tracked independently. |
 | Work | Awaiting start → active → submitted → accepted or disputed | The work provider submits evidence. The authorized customer or a contractually designated reviewer accepts it. A dispute holds the affected unpaid milestone. |
 | Payment | Requested → authorized → submitted → settled, failed or pending reconciliation | A rail confirms the movement. Refunds and reversals are linked compensating records. |
-| Warranty case | Pending → registered or declined | The manufacturer decides registration. Drop tracks its decision and the version of the installation evidence it relied on. |
+| Warranty case | Pending → registered or declined | The manufacturer decides registration. Cube tracks its decision and the version of the installation evidence it relied on. |
 
 ### Example from measurement to warranty
 
 This fictional project includes optional equity financing and a later sale. An ordinary payment skips the lending steps. The first pilot ends at the manufacturer’s registration decision.
 
-1. **Measure the openings.** The homeowner selects six openings and asks for replacement quotes. An installer records dimensions and any unresolved conditions. Drop exposes only the minimum relevant profile data to that installer.
-2. **Accept the scope.** The installer issues a site-measured quote for $12,000, with fabrication and acceptance milestones. The homeowner signs the exact revision, chooses an eligible funding option and completes the partner flow. Drop displays quoted price separately from financing cost.
+1. **Measure the openings.** The homeowner selects six openings and asks for replacement quotes. An installer records dimensions and any unresolved conditions. Cube exposes only the minimum relevant profile data to that installer.
+2. **Accept the scope.** The installer issues a site-measured quote for $12,000, with fabrication and acceptance milestones. The homeowner signs the exact revision, chooses an eligible funding option and completes the partner flow. Cube displays quoted price separately from financing cost.
 3. **Confirm available funds.** The capital provider confirms usable funding and conditions. If the funding agreement supports milestone draws, approved amounts are allocated against the order. A payment request links the signed agreement, actual payee, approved milestone and amount. Fabrication and release follow the applicable contract gates.
 4. **Approve changes.** An unexpected opening repair raises the quote by $900. The installer submits a change order. Execution of additional scope requires a separate acceptance and funding approval or payment choice. The original agreement still explains the initial commitment.
 5. **Complete the work.** The installer signs `installation.completed` with its organization, the work date, installed models and counts, and the agreed minimum property binding. The homeowner can accept or dispute line items. The payment rail reports settlement independently.
-6. **Share for warranty registration.** The homeowner approves a Drop for the independent manufacturer’s warranty case. The manufacturer verifies the approved package and decides whether to register. It signs its own warranty statement if registration succeeds.
+6. **Share for warranty registration.** The homeowner approves a packet for the independent manufacturer’s warranty case. The manufacturer verifies the approved package and decides whether to register. It signs its own warranty statement if registration succeeds.
 7. **Carry eligible history forward.** After a [confirmed sale](vault.md#transfer-at-closing) or [reviewed claim](vault.md#claim-a-home-without-a-handoff), activate fresh buyer keys only when all required checks pass. Evaluate each eligible record independently. The seller’s personal data, payment history and account authorizations remain scoped to the seller. Warranty transfer eligibility follows the issuer’s terms. [Follow one window](platform.md#one-window-over-time).
 
 ### Record the manufacturer’s decision
 
-Open one case per live job. The homeowner approves a specific installation revision under `record.warranty-share/v1`. Drop timestamps delivery of the [approved Drop](profiles.md#manufacturer-warranty-disclosure).
+Open one case per live job. The homeowner approves a specific installation revision under `record.warranty-share/v1`. Cube timestamps delivery of the [approved packet](profiles.md#manufacturer-warranty-disclosure).
 
 An authenticated callback or authorized operator records the manufacturer’s dated decision. Keep pending or declined cases without creating a warranty. For a registration, link the manufacturer’s signed `warranty.issued` when received. Registration alone never decides a later repair. [What the homeowner keeps](profiles.md#what-the-homeowner-keeps)
 

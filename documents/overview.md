@@ -1,8 +1,29 @@
 # Executive overview
 
-**Drop by Lot Lake** is a proposal for sharing evidence of work on a home. The installer already knows which six windows went in. Why should the homeowner have to find the model numbers again?
+## A network people can use
 
-[Lot Lake](https://lotlake.com/) keeps the home’s history, with a source and date for each record. **A Drop** is a snapshot of the evidence you approve for one recipient, purpose and case. You can share a signed installation receipt for a warranty while keeping the price private.
+**Neighborhood Intelligence Cube begins with a question someone wants answered.** Can I get six windows measured by April 10? Should my business add a day of visits? Can a manufacturer register a warranty without asking for the same details twice?
+
+The proposed network connects people’s stated goals with records that businesses and institutions already maintain. Each contributor describes the source, coverage, freshness and allowed uses of its data. An application can combine eligible records for one decision and return what happened. A different application can reuse the connection under its own terms.
+
+## The Cube and NIC
+
+The **Cube** is the network. Each face represents a named subset of data. The Permits face could bring together records from many municipalities through one common interface. The visible set changes as the question changes. Anyone building an authorized application can use the same interfaces.
+
+**NIC** is the AI agent. It works for the person asking, within that role and case. One final inspection event could prompt an owner to prepare warranty evidence, help a listing agent document an improvement or tell an installer which job still needs a receipt. Each sees different records. A trigger starts a review. Sharing remains a separate choice.
+
+## What changes when a dataset joins
+
+| Contributor | What becomes possible |
+| --- | --- |
+| A homeowner sets a deadline | A private goal can guide a search. The owner chooses whom to involve. |
+| An installer publishes a calendar | A local app can show an opening that fits. The installer still confirms the visit. |
+| A local program publishes its rules | The owner can check deadlines and eligible products before ordering. |
+| A manufacturer reports its decision | The owner gains a service reference and the installer learns whether its receipt saved work, where permitted. |
+
+Together these participants form an **opportunity network** around a home project. Other groups could use the same approach for repair, training or neighborhood service planning. No participant gets a directory of private needs.
+
+Cube starts with the history of a home. A **packet** is a dated snapshot of evidence approved for one recipient, purpose and case. **Impact review** identifies what needs review after a change. Read the [network specification](network.md) for source onboarding and application access.
 
 ## One project, a record the next provider can use
 
@@ -10,11 +31,11 @@ Follow one fictional job at 24 Juniper Point.
 
 1. **Agree on the work.** You accept a $12,000 quote for six windows. Any extra work needs separate approval.
 2. **Keep the receipt.** Northline Glass signs for six Alpine 400 windows installed on April 16. The payment provider confirms settlement separately.
-3. **Approve the Drop.** Evergreen Windows gets the signed receipt and a separately approved order number for this registration. It checks the signature and current status, then decides. Keep its reply for future service.
+3. **Approve the packet.** Evergreen Windows gets the signed receipt and a separately approved order number for this registration. It checks the signature and current status, then decides. Keep its reply for future service.
 
-[Ripple](evidence.md#ripple) shows what depends on a record when it changes. If Northline corrects the kitchen window’s model, the registration needs review because Evergreen used the original receipt. The first Drop stays on file. You decide whether to share a new one. Evergreen decides whether to update the registration.
+[Impact review](evidence.md#impact-review) shows what depends on a record when it changes. If Northline corrects the kitchen window’s model, the registration needs review because Evergreen used the original receipt. The first packet stays on file. You decide whether to share a new one. Evergreen decides whether to update the registration.
 
-Ripple also works without a Drop. In [Lot Lake’s property history](https://lotlake.com/#repository), a county revision changes the assessed value and land share. Lot coverage stays the same.
+Impact review also works without a packet. In [the property history demo](https://lotlake.com/#repository), a county revision changes the assessed value and land share. Lot coverage stays the same.
 
 ## When the home changes hands
 
@@ -47,6 +68,8 @@ Count reuse only when the manufacturer confirms it registered the warranty using
 
 ## What a neighborhood can learn
 
-Homeowners could search published service areas for an installer. Approved monthly demand totals could help installers choose where to add a measurement day. Withhold small groups or unusual projects that might identify a household.
+A booking tells us a provider had work. A confirmed missed deadline can tell us where capacity was short. An unanswered request has an unknown outcome. Count projects once, even when residents compare several providers. Use approved, delayed totals with known coverage. Withhold results that could identify a household.
+
+After the warranty pilot, test whether a second installer can supply a different calendar format without changing the application. Then test whether a separately authorized planner can reuse that connection to shorten waits. A business might pay for a maintained feed or a service that saves staff time. Measure the benefit before expanding.
 
 Read the [white paper](whitepaper.md) for the proposal, the [developer brief](developer.md) for data flow or the [market research](market.md) for the commercial test.

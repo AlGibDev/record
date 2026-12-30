@@ -1,108 +1,180 @@
-# Drop white paper
+# Neighborhood Intelligence Cube · NIC white paper
 
-## Verified evidence for homes, people, and the transactions that connect them
+## One network, many ways to use it
 
 *Concept white paper · December 2026*
 
-A homeowner replaces six windows. The installer knows which models went in. The manufacturer needs those details to register the warranty. Could the homeowner approve sharing the installer’s signed record and skip a second round of paperwork?
+A homeowner wants to replace six windows this spring. An installer has a free measurement day nearby. A local program helps pay for qualifying models. Each knows something the others could use. The homeowner may have to discover the program, check the dates, call the installer and collect the same information all over again when the manufacturer asks for proof.
 
-**Drop by Lot Lake** is a proposal to let a homeowner do just that. [Lot Lake](https://lotlake.com/) organizes the home’s history, with a source and date for each record. A **Drop** is a snapshot of the evidence the homeowner approves for one recipient, purpose and case. The installer signs a short installation receipt so the manufacturer can verify the work without seeing the invoice.
+**The Cube is a proposed data network. NIC is the AI agent that helps each person use it.** A resident asks who can visit in time. A contractor asks where to add a route. The same calendar helps answer both questions, while the resident’s private plans stay private.
 
-A manufacturer’s reply can be as useful as the original receipt. A product reference and the applicable terms could help a homeowner identify a leaking window years later, even if the installer has closed.
+The first connections in Cube describe the history of a property. People, businesses, products and services connect to that history through dated roles and records. A **packet** is the evidence someone approves for one recipient, purpose and case. **Impact review** traces what needs review when a source corrects a record.
 
-> [!NOTE] Proposal status
->
-> All participants, amounts and outcomes are illustrative. The first test needs one paid job, one installer and one independent manufacturer. An ordinary payment is enough.
+The broader opportunity is to connect what people want to do with what others can provide. We call each group of participants, data and rules organized around a shared decision an **opportunity network**. The same installation can support a warranty registration, a repair or a later sale. Each use has a different audience and a separate reason to share.
 
-## One warranty Drop
+### Who participates and why
 
-At 24 Juniper Point, Northline Glass signs for six Alpine 400 windows installed on April 16. Evergreen Windows asks for the receipt and an order number. The homeowner reviews the request, approves the two items and keeps a dated copy of what went out.
+| Participant | What they contribute | What they can get back |
+| --- | --- | --- |
+| People and households | A goal, constraints and evidence they choose to share | Relevant options and a record of what worked |
+| Businesses and institutions | Services, coverage, availability, requirements and decisions | Better prepared requests and less repeat collection |
+| Data publishers | Selected records with dates, terms and correction paths | A way to serve multiple authorized uses through one connection |
+| Application builders | A question, an audience and a way to act | Reusable evidence and explained results inside their own tools |
 
-Evergreen checks the signature and current status. In this example it registers the windows and returns reference REG-42. The test succeeds only if Evergreen confirms it used the receipt and skipped its usual request for the models. A delivery confirmation alone tells us nothing about the work saved.
+Our first test is deliberately small. Can one manufacturer register a warranty from one installer’s signed receipt without asking the homeowner to find the models again? That tests whether evidence can cross an organizational boundary. The larger network needs separate proof.
 
-If Northline later corrects a model, **[Ripple](evidence.md#ripple)** identifies the registration that relied on the first receipt. The homeowner reviews the correction before sharing again. Evergreen decides whether to amend its registration.
+## How the Cube works
 
-## The next homeowner
+Each **face** of the Cube represents one named subset of data. Turn to Inspections to see what passed. Bring Permits into view to check which work the inspector covered. The faces in view change with the question. The network can support any number of them.
 
-Years later a different owner may need to prove which windows were installed. The [property vault](vault.md) keeps the home’s identity stable across that sale. The buyer and required sellers approve the same handoff, an independent source confirms the event and the buyer proves possession of fresh keys. The original product terms govern coverage. A warranty notice may be due while control is still under review.
+A permit face might combine several municipalities’ feeds. An inspection face could expose a signed report to an authorized owner. A third face could combine the two to answer a narrower question about completed work. An application can use that combined answer without rebuilding either connection.
 
-If nobody completed the handoff, the buyer can claim the existing home. Reviewers check independent evidence, notify affected parties and resolve challenges before any key change. The buyer may then recover eligible records through previously arranged protection or ask an issuer for a replacement. Personal records stay with each person.
+| Face | What it can establish | What still needs checking |
+| --- | --- | --- |
+| Permits | The authority issued a permit for a scope of work. | Whether work passed final inspection. |
+| Inspections | An inspector reported a result for a particular visit. | Whether it covered this permit and scope. |
+| Listings | An authorized source lists a home and describes improvements. | Whether the supporting evidence matches the description. |
+| Mortgage | A lending partner reports a case status to an authorized applicant. | Whether funds are available for a particular expense. |
+| Consumer | A person states a goal and a deadline. | Whether they want any provider contacted. |
+| Services | An installer publishes coverage and dates. | Whether a particular appointment is confirmed. |
 
-Consider a buyer who can open the installer’s original statement years after the company closes. The manufacturer may be unable to check its current status. Drop preserves the historical evidence and stops the standard delivery. The manufacturer may instead find its own registration or require a new inspection. We count that outcome separately from reuse of the original statement. [Worked warranty cases](vault.md#when-a-warranty-follows-the-home)
+### Data flows in both directions
 
-## An optional equity example
+Sources send records, corrections and events. A request can read current information. A trigger can ask for another check when conditions change. The result might be a private answer, a request for approval or a permitted report. When someone acts, the responsible party can return evidence of the outcome.
 
-Suppose the homeowner accepts a $12,000 quote and a lending partner offers home equity financing. The homeowner applies directly with the lender. Drop tracks three events separately. The lender approves the application and confirms when funds become available. The payment provider confirms when the installer gets paid.
+A new source can improve an existing face. A new combination can support a different decision. Both can happen without adding another screen or moving every record into one database.
 
-The lender only needs evidence for its own case. Evergreen’s warranty Drop excludes the loan, the quote and the payment history.
+## NIC works for the person asking
 
-| Who needs the record | What they can see |
+Suppose a municipality publishes a final inspection result for the window project. The event is the same for every participant. What NIC can do depends on who is asking, the job they are doing and their permission to use the evidence.
+
+| Person and question | How NIC could help |
 | --- | --- |
-| Homeowner | Their project, quote, financing status, payment, completion record, warranty, and sharing history. |
-| Installer | Site and work details, accepted scope, milestone approvals, and payment status for its job. |
-| Lender | The property and borrower evidence required for its application. The lender keeps its underwriting and loan ledger. |
-| Manufacturer or insurer | The approved installation or warranty evidence relevant to its own decision. |
-| Public property lookup | Facts approved for publication, such as eligible permits, with their sources, dates, and coverage. |
+| Owner · “What can I put in my home file?” | Match the permit and inspection to the installation record. Point out a missing model number and ask whether to prepare a warranty request. |
+| Listing agent · “Can I document this improvement?” | Check the seller’s approved records against the listing draft. Offer a sourced description with the date and scope. Leave the seller’s financing out. |
+| Contractor · “Is my job ready to close?” | Compare the inspection result with the contractor’s own work order. Flag a missing completion receipt. Leave the owner’s listing plans private. |
+| Loan professional · “Is this condition satisfied?” | Use only the authorized loan case and evidence the lender accepts. Flag a possible match for its reviewer. The lender makes the decision. |
 
-If damaged framing adds $900, Drop keeps the original $12,000 agreement and logs a separate amendment. The homeowner approves the extra work and how to pay for it. The installer and homeowner can still see when the work was accepted while payment is pending.
+### A trigger is a reason to look again
 
-## What prior projects teach us
+The owner could ask, “When the final inspection passes, remind me to send the warranty paperwork.” NIC checks the right property, permit, result and scope. It can prepare the evidence privately. The owner sees the source, date, missing evidence and proposed recipient before approving anything.
 
-- **ProofChain and ReCheck Green Box.** ProofChain describes a home history built from statements signed by the parties responsible for the work or observation. ReCheck built a logbook that brings together documents, maintenance records, and sensor readings. Lot Lake would keep each statement with its source and supporting evidence. [ProofChain design](https://proofchain.world/how-it-works) · [ReCheck project summary](https://recheck.io/blog/events/digital-building-logbook-for-buildings)
-- **Commonlands.** CARE’s Uganda pilot connected community-verified land and identity evidence to a microfinance partner’s lending workflow. Start with one recipient, agree up front whose evidence it will accept and what decision it will support, then test the handoff in that workflow. [CARE pilot brief](https://data.unhcr.org/en/documents/details/111023) · [Commonlands verification](https://commonlands.org/legal)
-- **Figure and Provenance.** Figure uses a blockchain-backed registry to track loan ownership and servicing rights in production. In the optional equity example, the capital provider keeps the loan and its ledger. The installer only needs to know when work can proceed and when payment settles. [Figure 2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/2064124/000206412426000009/figr-20251231.htm)
-- **FinClusive, Verida, and cheqd.** The partners announced reusable identity and business verification credentials with private sharing and current status checks. In the warranty case, the homeowner approves the receipt and Evergreen checks its status. [Credential launch announcement](https://cheqd.io/blog/introducing-the-first-regulatory-compliant-reusable-kyc-kyb-digital-credential-solution/)
+If the inspector later corrects the result, Impact review identifies which conclusions used it. An open recommendation can be withdrawn. A registration that already happened needs review by the manufacturer. A correction cannot silently rewrite that decision.
 
-The precedents range from published designs to field pilots and production systems. Drop’s pilot tests whether these ideas can support a single handoff from installation to a manufacturer’s warranty decision. [Precedents review](precedents.md)
+A person can switch roles. An agent who is also a homeowner has separate tasks and permissions in each role. A new task starts with the evidence allowed for that task.
 
-## How the protocol works
+## What one more dataset makes possible
 
-A **property profile** connects parcels, buildings, units, components, and their histories. Ownership and occupancy are dated relationships. An address helps find a property, and local identifiers and geography help resolve which property it is. Installed products can change while the underlying component, such as a window opening, keeps its history.
+Consider the same project at 24 Juniper Point. The following participants, program rules and results are fictional. Each new source should change a decision someone can make.
 
-A **consumer profile** connects activity, purchases, preferences, and credentials to the person and the roles in which they act. The same person might own a home, buy a product, and inspect another home professionally. An app that can see that person’s role on an inspection gets only the relationships it is allowed to see. Each link has its own evidence and access rules.
+| What becomes available | What changes for the homeowner |
+| --- | --- |
+| A home record with six window openings | The owner can build a scope of work. The record alone says nothing about plans to buy. |
+| A request for a visit by April 10 | The owner has expressed intent. Only the owner sees it by default. |
+| Northline Glass publishes service areas and an April 8 opening | The owner can see why Northline might fit and decide whether to request a visit. |
+| A program publishes eligible models and an April 12 application deadline | The owner sees a reason to check the model before ordering. The administrator still decides eligibility. |
+| Northline signs the April 16 installation record | The owner can reuse the model and count for an independent warranty decision. |
 
-A **claim** records what a source stated or observed, when it applied, and what supports it. A permit shows what the authority recorded. A listing carries the seller’s or agent’s description. An estimate retains its method and date. An issuer-signed statement lets a recipient check the source directly. Conflicting claims keep their provenance, and a correction preserves the earlier statement as history while updating its status.
+Northline can change its schedule without rebuilding the home record. A second installer could publish the same kinds of facts using its own scheduling system. A second application could ask a different question of the same permitted records.
 
-A homeowner’s tape measurement can support a budget estimate. A site-measured quote requires the installer’s dated measurements. If the installer corrects the kitchen opening from 914 mm to 900 mm, [Ripple](evidence.md#ripple) identifies the product choice and quote that used the old width. An open quote needs review before acceptance. A signed agreement stays intact. A change to the work or price requires an approved amendment. The warranty request used models and counts, so this correction stays private.
+### What makes another source easy to add
 
-Before sharing, the homeowner can see what the recipient needs, which sources it accepts and what is missing or uncertain. The service checks authority and source status again at release.
+The publisher describes what one row means, which identifiers it uses, how current it is, who can use each field and how corrections arrive. A connector translates those records into dated statements about relevant subjects. A program can publish rules without receiving a list of homes.
 
-Each Drop preserves the exact approved revisions and delivery time. A corrected receipt needs fresh approval. Withdrawing permission blocks future retrieval through Drop. The manufacturer may still have a copy under its retention terms.
+A new source that fits existing definitions should need a mapping, permissions and tests. A genuinely new concept, such as a program that requires approval before purchase, needs a rule someone can explain and test. The program owner remains responsible for that decision.
 
-The same exchange can support a mortgage application with property, income, and asset evidence, or a narrower identity check with a reusable credential and a current issuer status. Each takes its fields from the relevant records under its own policy. Consumer search, shopping, and social activity support the person’s private experience and stay outside mortgage and identity-check requests.
+**The practical test of extensibility is a second provider and a second use.** Can we change one source without rewriting the application? Can another participant reuse an existing connection without collecting the same records again?
 
-## What the blockchain does
+## Learn from the work that never closes
 
-The proposed [identity registry](vault.md#what-goes-on-chain) lets a verifier check the home’s controller version. A separate batch proof answers whether a signed statement was included at publication. The two demonstrations use fictional data and have independent acceptance criteria. Before exposing a persistent home identifier, compare the registry with a [signed directory checked by independent observers](chain.md#what-the-registry-must-prove).
+A completed job records what happened. A request, a revision or a withdrawal helps explain what someone tried to do and where the process stopped. Keeping both lets a participant act sooner and makes unsuccessful paths visible.
 
-Profiles, evidence, permissions and the project ledger stay in a private database. Public lookup reads an approved property view. Authorized applications receive scoped records in a versioned exchange format.
+A search for windows is activity. “I want six windows measured by April 10” is intent. A request to Northline is a choice to involve one business. Each step requires its own evidence. People can skip steps, pause, change their minds or finish elsewhere.
 
-For independent publication proof, Drop gives each eligible signed receipt a random salt and commits to the batch with a Merkle root. The public registry receives the root and technical metadata. Addresses, identities, loan details, prices, files and permissions stay off-chain.
+| In one possible history | What the network can conclude |
+| --- | --- |
+| The owner requests two estimates | One project reached two providers. |
+| One installer revises its price and date | The same proposal changed. Preserve both versions and the reason if supplied. |
+| The owner declines the first installer because of timing | That provider missed the requested date. The project may still proceed. |
+| The second installer reports no result | Its outcome remains unknown. Silence cannot establish a loss. |
+| The owner later accepts a revision | The agreement covers that scope and price. Work, payment and verification remain separate. |
 
-An authorized recipient receives the signed statement and, for a published receipt, its salt and inclusion path. The signature establishes which key signed the statement. A current status check establishes whether the issuer still stands behind it. The recipient checks the inclusion path against the public root to establish that those exact signed bytes were committed by the time the batch was published. A corrected statement can retain valid historical inclusion. When current status cannot be established, the verifier reports it as unknown. The recipient decides whether the issuer is authorized for the claim and whether the evidence meets its requirements.
+Across participating households, delayed totals could reveal where requests went unanswered, where capacity ran out or which products were unavailable. A provider could add a measurement day and then check whether more people obtained a visit. Counts need a time window, coverage, a clear denominator and an explicit unknown category.
 
-Sharing the same signed receipt across cases lets recipients link those cases. Where that matters, the issuer can sign a statement scoped to the new purpose, with its own salt and proof if published. [Blockchain specification](chain.md)
+### Where the network stops
 
-```mermaid
-%% evidence-publication | An issuer signs a statement. A named recipient gets approved evidence and an inclusion path, while the public registry receives a batch root.
-flowchart TB
-    A["Issuer signs statement"] --> B["Private evidence"]
-    B --> C["Authorized recipient"]
-    B --> D["Salted batch"]
-    D --> E["Public batch root"]
-    E -.-> C
-```
+A contractor can issue quotes in its existing system. A lender can make its own decision. An authorized real estate partner could contribute a count of distinct documented bids with coverage and dates. One counteroffer should never count as another buyer. A rejected bid alone cannot establish a buyer’s price ceiling.
 
-The proposed proof experiment uses synthetic installation receipts with the Ethereum Attestation Service on Base Sepolia. Live projects begin with private signed receipts. Publishing live commitments would require a clear recipient need and a privacy review of batch timing and metadata. The pilot uses the existing payment rail. A future settlement integration can support milestone payouts through a qualified partner that owns disbursement and reconciliation.
+We can learn from these events without operating purchase offer forms, negotiations, contract execution or escrow. A signed agreement, a completed installation and a confirmed sale come from different authorities.
 
-## From one project to neighborhood intelligence
+## One foundation for many networks
 
-With permission, a completed installation can become evidence for maintenance, an insurance quote or a later sale. At neighborhood scale, providers can share the areas they serve and use approved demand totals to decide where to offer work.
+Each network starts with a decision and a participant who can act. Its rules determine which sources qualify, what the person sees, what they may share and how to recognize success.
 
-A service-area summary needs a clear time window and known coverage. Precise dates, small areas or unusual work can reveal a household, so providers would need to combine, delay or withhold some totals.
+| Network | Decision and permitted inputs | Result to measure |
+| --- | --- | --- |
+| Local services | A resident compares a stated deadline with published service areas, credentials and available visits. | Did a requested visit take place in time? |
+| Product support | A manufacturer compares approved installation evidence with its product and warranty records. | Did registration avoid another evidence request? |
+| Neighborhood planning | An installer compares delayed counts of unmet requests with its staffed routes. | Did another route reduce waiting time? |
+| Workforce training | A business compares its team’s stated training needs with course dates, prerequisites and seats. | Did a worker opt in and complete a suitable course? |
+
+The training example needs no parcel or homeowner. A calendar from the school can also serve employers looking for training and workers looking for places. Each view uses the same dates while protecting the other group’s plans.
+
+### How people tap in
+
+A resident can use an application to ask who could visit in time. A publisher can supply an approved file or connect an existing service. A developer can discover available sources, request a permitted view and show why an option appeared. A provider can return a decision through its usual workflow. These are proposed access paths, each with different permissions.
+
+### Why participants would keep contributing
+
+A schedule is worth maintaining if it brings the installer requests it can serve. A receipt is worth signing if a second organization uses it. A demand summary is worth acting on if it changes staffing and shortens waits. Measure those effects before asking anyone to pay.
+
+The commercial hypothesis is that partners will pay for maintained connections, reliable updates, verified handoffs or permitted planning reports. Compare each service with the cheapest existing process. Count support work and costs shifted to others. The model should work while household contact information remains private.
+
+## Who can see what
+
+The homeowner can compare options privately. Northline learns about a request only when the homeowner chooses to contact it. A manufacturer receives the installation details approved for its case. A neighborhood planner may receive a delayed total if the contributors allow it and the group is large enough to protect participants.
+
+Permission to calculate a match, share evidence, publish a summary and contact someone are separate decisions. A source can restrict use even when an individual agrees. Apply those restrictions before selecting records. A hidden fact must stay hidden in search results, counts and notifications too.
+
+### One warranty packet
+
+Northline signs for six Alpine 400 windows installed on April 16. The owner approves the receipt and order number for Evergreen Windows. Evergreen checks the signature and current status, registers the warranty and returns reference REG-42 in this example. The quote, financing history and other bids stay private.
+
+If Northline corrects a model, Impact review identifies the registration that used it. The original delivery stays in the case history under its retention terms. A corrected packet requires new approval. Evergreen decides whether to revise its answer. Revocation stops future access through the network. A recipient may already hold a copy.
+
+### An optional equity example
+
+The owner accepts a $12,000 quote. If damaged framing adds $900, the original agreement remains intact and the extra work requires approval. When financing is involved, the lender confirms approval and available funds separately. The payment provider confirms settlement. Ordinary payment works for the pilot.
+
+### The next homeowner
+
+A buyer seeking repair eight years later may be able to recover the model and installation date after an independently confirmed transfer and a new authority check. Warranty terms govern coverage. The former owner’s financing, shopping history, unfinished plans and permissions stay separate.
+
+### What the blockchain does
+
+The first exchange uses private signed records. A separate test with fictional receipts asks whether another party can verify that a record was included in a published batch. A second experiment explores control of a property vault. Neither establishes title, the truth of a claim or permission to share it. Private intent and matching decisions stay off-chain.
 
 ## What the pilot must prove
 
-Before the first job, an independent manufacturer names the evidence it usually requests and the installer records it would accept instead. Count reuse only when the manufacturer confirms it registered the warranty, relied on the approved installer record and skipped that request. Report successes against both delivered cases and all completed jobs, including failures and pending decisions. [Pilot measures](build.md#measure-pilot-reuse)
+Start with a transaction already happening. Then vary one source, one use or one decision at a time. The first handoff can run without an AI agent.
 
-One successful exchange establishes feasibility. To decide whether to repeat it, compare the work each party does with and without a Drop. Do homeowners save time? Does the installer take on extra work? Would a partner pay for the savings? Test financing, public proof and changes of vault control separately. [Commercial tests](market.md#pilot-and-commercial-tests)
+| Test | What would justify the next step |
+| --- | --- |
+| One paid window job | An independent manufacturer confirms registration, reliance on the installer’s statement and a specific request it skipped. Report reuse over delivered cases and over all completed jobs. |
+| Add another dataset | A second installer supplies a differently formatted calendar. The same application can explain both results, handle a withdrawn slot and stop using a stale feed. Measure setup hours and changes to shared code. |
+| Reuse the connection | A second authorized application uses the calendar for a new purpose with its own permission check. Removing access to that use leaves the original one intact. |
+| Test a local opportunity | Compare timely visits with an ordinary directory. Count missed deadlines, withdrawals, unknown outcomes and unwanted contact. Stop on unauthorized disclosure. |
+| Check the agent | Replay one inspection for different roles. Require correct sources, no private crossover and no unapproved action. Compare with manual review. |
+| Repeat commercially | Demonstrate net savings for a willing payer, acceptable workload for contributors and useful outcomes for participants. |
+
+A pilot that saves a manufacturer time can succeed even if scheduling data proves unreliable. A useful scheduling tool can succeed even if there is too little participation for neighborhood reporting. Report those results separately.
+
+### From one project to a neighborhood
+
+A neighborhood could see a pattern of residents asking for visits before a deadline and too few installers available. A provider adds a route. Residents who choose to request visits can use it. Completed visits become evidence of whether the extra capacity helped.
+
+That is the long-term test. When someone connects a new dataset, another person should be able to make a better decision, take an action and find out whether it worked.
+
+### Further reading
+
+[Faces and agent behavior](network.md#how-faces-connect) · [Network specification](network.md) · [Platform model](platform.md) · [Profile exchange](profiles.md) · [Impact review](evidence.md#impact-review) · [Property vault](vault.md) · [Proof design](chain.md) · [Precedents](precedents.md) · [Build scope](build.md) · [Commercial tests](market.md)

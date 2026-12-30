@@ -1,4 +1,4 @@
-# Drop first build
+# Cube first build
 
 **Architecture decision brief · December 2026**
 
@@ -8,9 +8,13 @@
 >
 > Get the manufacturer to name one request it will skip if it accepts the installer’s statement. If an order lookup already answers the question, stop and find a real gap before building.
 
+## What this proves about the network
+
+The first exchange tests whether one organization can use another’s evidence. It tests neither the supply of local services nor the value of connecting a second dataset. Keep one case, one named purpose and a source for the outcome. Reuse these decisions when adding [opportunity networks](network.md). The first job needs no matching service, calendar feed or neighborhood report.
+
 ## The smallest useful build
 
-Use a single private case. The operator matches the job manually, the homeowner reviews a Drop, and the manufacturer responds in its usual workflow. The operator can verify and log that response. The job needs no new partner portal.
+Use a single private case. The operator matches the job manually, the homeowner reviews a packet, and the manufacturer responds in its usual workflow. The operator can verify and log that response. The job needs no new partner portal.
 
 | Moment | What the person sees | What to save |
 | --- | --- | --- |
@@ -18,9 +22,9 @@ Use a single private case. The operator matches the job manually, the homeowner 
 | Delivery | Sent, blocked or awaiting a status check. | Dated manifest, status, delivered revisions and any failure reason. Retry the same delivery safely. |
 | Reply | Pending, registered or declined. Show the reference if supplied. | Manufacturer response, revision used, request skipped or repeated, and time. |
 
-For [Ripple](evidence.md#ripple), store the inputs to each decision separately from what was delivered. On correction, look up the superseded revision in the existing case tables. Rehearse with test data before the job. A reviewer handles missing inputs. The pilot needs no subscriptions or automatic resending.
+For [Impact review](evidence.md#impact-review), store the inputs to each decision separately from what was delivered. On correction, look up the superseded revision in the existing case tables. Rehearse with test data before the job. A reviewer handles missing inputs. The pilot needs no subscriptions or automatic resending.
 
-Lot Lake can supply a single matched property record. Broader imports, automated matching, financing, neighborhood analysis and ownership transfers can wait. Keep public proofs and vault exercises separate and synthetic.
+Cube can supply a single matched property record. Broader imports, automated matching, financing, neighborhood analysis and ownership transfers can wait. Keep public proofs and vault exercises separate and synthetic.
 
 ## Order of implementation
 
@@ -35,7 +39,7 @@ Lot Lake can supply a single matched property record. Broader imports, automated
 Before the first live job, confirm the manufacturer’s accepted installers and trust sources, required product and property fields, issuer status freshness, normal collection step, and how it will report decisions. Use its requirements in `record.warranty-share/v1`. [Manufacturer acceptance contract](developer.md#what-the-manufacturer-needs)
 
 1. **Issue the evidence.** The installer signs `installation.completed` with its identity, installed models and counts, work date, and the agreed minimum property binding. Evaluate the template on demand and show unresolved requirements to the homeowner or authorized operator. [Evidence readiness and corrections](evidence.md)
-2. **Deliver the Drop.** Bind the manufacturer and warranty case to the approved revision. Recheck current authority and issuer status at release. Send the original signed claim, fresh signed issuer status, and the Drop-signed delivery manifest. Save the delivered revision set.
+2. **Deliver the packet.** Bind the manufacturer and warranty case to the approved revision. Recheck current authority and issuer status at release. Send the original signed claim, fresh signed issuer status, and the Cube-signed delivery manifest. Save the delivered revision set.
 3. **Capture the warranty decision.** The manufacturer verifies the issuer, signature, current status, and required fields in its own workflow. It reports the registration result, whether it relied on the installer’s statement, and which evidence it asked for again, if any. If registration succeeds, retain its separately issued warranty statement under the applicable sharing terms.
 
 ## Failure cases to rehearse
@@ -76,6 +80,11 @@ Each decision needs its own evidence. A demonstration cannot establish partner a
 | Paid job | Live | Confirm authorized quote, accepted work, settled payment and usable signed statement. Test the private handoff. |
 | Manufacturer reuse | Live | One confirmed registration with an avoided request establishes feasibility. Report the full counts before repeating. |
 | Commercial continuation | Repeat cohort | Compare effort and require a [paid commitment](market.md#who-saves-time) before expanding. |
+| Additional dataset | Fictional calendars, then an authorized second source | Compare a slot feed and a daily file with the same date query. Record setup hours, shared-code changes, unmatched rows, staleness and removal time. |
+| Second use | Separately authorized application | Reuse the calendar for planning. Test denial before approval, withdrawal afterwards and continued operation of the original search. |
+| Local opportunity | Limited opt-in cohort | Compare timely visits with directory search. Report all confirmed goals, misses, withdrawals and unknown results. Stop on unauthorized contact. |
+| Agent assistance | Fictional roles first | [Replay a corrected inspection](network.md#acceptance-for-the-agent) with and without NIC. Require source support, isolation across roles and measurable benefit before enabling live assistance. |
+| Neighborhood reporting | Conditional | Review coverage and suppression across releases. Proceed only if an operator can make and evaluate a specific staffing decision. |
 | Equity handoff | Conditional | With a lending partner, test the [hosted application](developer.md#the-equity-project-from-quote-to-warranty). Reconcile funds and payment independently. |
 | Batch proof | Synthetic | An independent client verifies the [Base Sepolia sample](chain.md#what-the-first-blockchain-demo-must-prove) and rejects altered data and untrusted publishers. Live use needs a verifier’s request and privacy review. |
 | Vault control | Synthetic | Compare [recovery and disclosure checks](vault.md#implementation-and-acceptance) before considering custody. |
@@ -88,13 +97,13 @@ Start with the installer, existing payment provider and manufacturer. Add anothe
 
 Each pattern addresses a decision the pilot has to handle.
 
-| Pattern | Use in Drop |
+| Pattern | Use in Cube |
 | --- | --- |
 | **Supply chain asset lifecycle** | GS1 EPCIS can associate an item with a parent or location and later remove that association. Keep a window opening as a stable record, and log each installation, removal or correction with the actor, date and evidence. The same model works for an appliance, HVAC unit or roof assembly. Adopt the full EPCIS vocabulary when a supplier asks for it. [GS1 EPCIS AssociationEvent](https://ref.gs1.org/standards/epcis/2.0.1/#page=96) |
-| **Aviation cargo data sharing** | IATA ONE Record gives participants a shared shipment view while contributors govern access to their data. Drop can assemble a project view using adopted facts and partner references. Fetch a restricted file from its source when the recipient needs it and has permission. [IATA ONE Record](https://www.iata.org/en/programs/cargo/e/one-record) |
+| **Aviation cargo data sharing** | IATA ONE Record gives participants a shared shipment view while contributors govern access to their data. Cube can assemble a project view using adopted facts and partner references. Fetch a restricted file from its source when the recipient needs it and has permission. [IATA ONE Record](https://www.iata.org/en/programs/cargo/e/one-record) |
 | **Open banking permissions** | Show the homeowner who can access which fields, for what purpose and until when. The grant is scoped to one project and recipient. Ending the grant stops new access. Reuse that pattern for an installer’s quote request or a lender’s application handoff. [Open Banking consent and revocation](https://standards.openbanking.org.uk/customer-experience-guidelines/dashboards/ais-consent-dashboard-revocation-refresh/latest/) |
 | **Automotive history reports** | CARFAX gives owners a route to request a correction. Give the home record a coverage statement and an owner-visible correction process. A superseding signed claim updates the current view while the earlier proof remains verifiable as historical evidence. [CARFAX correction workflow](https://support.carfax.com/article/request-a-correction-to-a-carfax-report) |
-| **Procurement matching** | Accounts payable teams match the purchase order, receipt and invoice before releasing payment. Use the accepted quote revision, accepted work or milestone, and actual payment amount as Drop’s equivalent. Compare line scope and amount. Route discrepancies to a person. [Oracle procurement matching](https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/implementing-procurement.pdf) |
+| **Procurement matching** | Accounts payable teams match the purchase order, receipt and invoice before releasing payment. Use the accepted quote revision, accepted work or milestone, and actual payment amount as Cube’s equivalent. Compare line scope and amount. Route discrepancies to a person. [Oracle procurement matching](https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/implementing-procurement.pdf) |
 
 ## Property identity demonstration
 
