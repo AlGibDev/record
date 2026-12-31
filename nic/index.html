@@ -23,11 +23,11 @@
     <link rel="icon" href="./mark.svg" />
     <title>NIC · Neighborhood Intelligence Cube</title>
     <link rel="preload" as="image" type="image/avif" href="./bg-light.avif" fetchpriority="low" />
-    <script type="module" crossorigin src="./assets/index-aSZTZPoO.js"></script>
+    <script type="module" crossorigin src="./assets/index-DXo55kjI.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-Dl_DZoUm.js">
     <link rel="modulepreload" crossorigin href="./assets/react-PnIfX78E.js">
     <link rel="modulepreload" crossorigin href="./assets/three-X3ke2lnl.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-B4w-udQU.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-Cg3Sje3m.css">
     <meta name="description" content="NIC’s Consumer Understanding &amp; Behavior Engine helps people and their agents use neighborhood data to build financial literacy and find opportunities to grow wealth.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="NIC · Neighborhood Intelligence Cube">
@@ -80,9 +80,10 @@
             <canvas
               id="cube"
               tabindex="0"
-              aria-label="Rotate with arrow keys. Press Enter to explore the front face."
+              aria-label="Drag a tile to turn a layer. Drag beside the cube or use arrows to rotate. Enter opens a face. Home resets the cube."
               role="button"
             ></canvas>
+            <button hidden type="button" id="realign" aria-label="Reset cube" title="Reset cube"></button>
           </div>
           <div id="roles" class="nodes" role="group" aria-label="Choose a role">
             <div class="caption">View as</div>
@@ -97,7 +98,7 @@
         <button
           class="hint"
           aria-label="Explore nine tiles per face"
-          title="Drag to rotate or select a tile"
+          title="Drag a tile to turn a layer. Drag beside the cube to rotate. Click to explore."
         ></button>
         <div id="relation"></div>
       </div>
