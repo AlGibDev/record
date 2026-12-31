@@ -1,0 +1,1235 @@
+<!doctype html>
+        <html lang="en">
+        <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+          <meta name="theme-color" content="#090b0e">
+          <title>Opportunity networks · NIC</title>
+          <link rel="icon" href="../../mark.svg">
+          <link rel="canonical" href="https://algibdev.github.io/record/nic/white-paper/opportunity-networks/">
+          <meta name="description" content="How CUBE connects goals, offers and evidence, with results from 10,000 simulated requests.">
+          <meta property="og:site_name" content="NIC">
+          <meta property="og:title" content="Opportunity networks · NIC">
+          <meta property="og:type" content="article">
+          <meta property="og:description" content="How CUBE connects goals, offers and evidence, with results from 10,000 simulated requests.">
+          <meta property="og:url" content="https://algibdev.github.io/record/nic/white-paper/opportunity-networks/">
+          <meta property="og:image" content="https://algibdev.github.io/record/nic/white-paper/opportunity-networks.jpg?v=ec74d68b7f">
+          <meta property="og:image:secure_url" content="https://algibdev.github.io/record/nic/white-paper/opportunity-networks.jpg?v=ec74d68b7f">
+          <meta property="og:image:type" content="image/jpeg">
+          <meta property="og:image:width" content="1200">
+          <meta property="og:image:height" content="630">
+          <meta property="og:image:alt" content="Opportunity networks, NIC research paper. A path of light connects three homes across a neighborhood.">
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:title" content="Opportunity networks · NIC">
+          <meta name="twitter:description" content="How CUBE connects goals, offers and evidence, with results from 10,000 simulated requests.">
+          <meta name="twitter:image" content="https://algibdev.github.io/record/nic/white-paper/opportunity-networks.jpg?v=ec74d68b7f">
+          <meta name="twitter:image:alt" content="Opportunity networks, NIC research paper. A path of light connects three homes across a neighborhood.">
+          <script type="module" crossorigin src="../../assets/modulepreload-polyfill-BnyTyFZV.js"></script>
+          <script type="module" crossorigin src="../../assets/preload-helper-DVGy2Y_0.js"></script>
+          <script type="module" crossorigin src="../../assets/reader-Byt8LLRJ.js"></script>
+          <link rel="stylesheet" crossorigin href="../../assets/index-DuW7hwH8.css">
+          <link rel="stylesheet" crossorigin href="../../assets/style-q7kn72PF.css">
+        </head>
+        <body>
+          <a class="skip" href="#main">Skip to content</a>
+          <header class="masthead">
+    <a class="brand" href="../../" aria-label="NIC home">
+      <img width="36" height="38" src="../../mark.svg" alt=""><span id="brand">NIC</span>
+    </a>
+    <span class="network-title">Neighborhood Intelligence Cube</span>
+    <a id="example-switch" href="../../?examples=1" aria-label="Home records, choose a cube example"><span>Home records</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5.6 9.1 11 14.5q1 1 2 0l5.4-5.4"/></svg></a>
+    <nav aria-label="Learn about NIC">
+      <a class="paper-link" href="../" aria-current="true"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+  stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+  <path d="M10 5.2C7.9 3.9 5.3 3.3 1.8 3.6v11.2c3.5-.3 6.1.3 8.2 1.6 2.1-1.3 4.7-1.9 8.2-1.6V3.6c-3.5-.3-6.1.3-8.2 1.6Zm0 0v11.2"/>
+</svg> White paper</a>
+      <a id="guide" href="../../?guide=1" aria-label="How it works"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 1 0 0-19ZM9.2 9a2.84 2.84 0 0 1 2.9-2.2c1.8 0 2.9 1 2.9 2.5 0 2.3-3 2.3-3 4.3m0 3.3v.3"/></svg><span>How it works</span></a>
+    </nav>
+  </header>
+          <main class="wrap reader" id="main">
+            <div class="progress" aria-hidden="true"></div>
+  <nav class="index" aria-label="Table of contents">
+     <details open id="contents">
+       <summary>Contents <span class="current-section" aria-hidden="true"></span><svg class="chevron" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></summary>
+       <div class="index-label">Contents</div>
+       <ol><li><a href="#abstract"><span></span>Abstract</a></li><li><a href="#common-model"><span>1</span>One decision can open another</a></li><li><a href="#cube"><span>2</span>Six views of one connected history</a></li><li><a href="#graph-research"><span>2.1</span>What changed when we connected it?</a></li><li><a href="#record-and-atne"><span>3</span>What travels with the home</a></li><li><a href="#property-vault"><span>3.1</span>What a blockchain proof adds</a></li><li><a href="#discovery"><span>4</span>The demand hidden in old repairs</a></li><li><a href="#consumer-benefit"><span>5</span>Whose interests set the ranking?</a></li><li><a href="#updates"><span>6</span>When yesterday’s answer changes</a></li><li><a href="#governance-and-evaluation"><span>7</span>Who gets to use the evidence?</a></li><li><a href="#implementation"><span>A</span>A contract for builders</a></li><li><a href="#references"><span></span>References and replication</a></li></ol>
+     </details>
+  </nav>
+  <article class="paper" data-edition="opportunity-networks">
+    <div class="title">
+      <div class="byline"><div class="meta">Research paper <span>December 2026</span></div><a class="download" href="../opportunity-networks.pdf" download="Opportunity networks.pdf" aria-label="Download PDF of Opportunity networks"><svg class="down" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5v10m-4.3-4.2 4.3 4.3 4.3-4.3M3 13v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3"/></svg>Download PDF</a></div>
+      <h1>Opportunity networks</h1>
+      <p>How one new connection changes what people can do</p>
+    </div>
+    <section id="abstract">
+  <h2>Abstract</h2>
+  <p>
+    What if people could use their own records as effectively as the businesses that hold them? We propose
+    an <strong>opportunity network</strong> where people choose a goal and bring together verifiable records
+    from different providers. Businesses contribute what they know and the services they can offer.
+    Together, those records and offers can reveal a choice no one could see alone.
+  </p>
+  <p>
+    The Consumer Understanding &amp; Behavior Engine (<abbr title="Consumer Understanding &amp; Behavior Engine">CUBE</abbr>) searches for connections among goals, offers and evidence.
+    LifeChain lets a person carry selected evidence between organizations. The Attention-Native Temporal Knowledge Engine
+    (<abbr title="Attention-Native Temporal Knowledge Engine">ATNE</abbr>) checks whether that evidence meets a rule at a given time.
+    <strong>Neighborhood Intelligence (<abbr title="Neighborhood Intelligence">NIC</abbr>)</strong> is the first proposed application.
+  </p>
+  <p>
+    In three simulated industries, the same search found cases where one person’s decision could open up a
+    choice for someone else. Across 10,000 synthetic requests, selective updates produced the same set of
+    suggestions as a full replay after each of four changes.
+  </p>
+  <h3>The home that a listing search would miss</h3>
+  <p>
+    Six months ago, an owner told their agent they would sell if they found a single-story home in the same
+    neighborhood for less than $500,000. Another family wants a three-bedroom home like the one the owner
+    would leave. Today, a one-story house in that neighborhood lists for $475,000.
+  </p>
+  <figure>
+    <div aria-hidden="true" class="plot plot-listing"><svg class="plot-LR" viewBox="0 0 610.128 91.05000000000001" width="781" focusable="false">
+<defs>
+  <marker id="nic-listing-LR-arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="nic-listing-LR-arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="Listing" data-to="Owner" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="fits goal" points="108.453,31.900000000000002 203.149,31.900000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#nic-listing-LR-arrowhead)" />
+<polyline class="edge" data-from="Owner" data-to="Result" data-style="dotted" data-arrow-start="false" data-arrow-end="true" data-label="with consent" points="347.35699999999997,31.900000000000002 464.625,31.900000000000002" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#nic-listing-LR-arrowhead)" />
+<g class="edge-label" data-from="Listing" data-to="Owner" data-label="fits goal">
+  <rect x="129.453" y="15.900000000000004" width="52.696000000000005" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="155.80100000000002" y="31.050000000000004" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">fits goal</text>
+</g>
+<g class="edge-label" data-from="Owner" data-to="Result" data-label="with consent">
+  <rect x="368.35699999999997" y="15.900000000000004" width="75.26800000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="405.991" y="31.050000000000004" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">with consent</text>
+</g>
+<g class="node" data-id="Listing" data-label="New listing
+$475,000" data-shape="rectangle">
+  <rect x="5" y="5" width="103.453" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="56.7265" y="31.900000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="56.7265" dy="-3.9000000000000012">New listing</tspan><tspan x="56.7265" dy="16.900000000000002">$475,000</tspan></text>
+</g>
+<g class="node" data-id="Owner" data-label="Current owner
+One story nearby" data-shape="rectangle">
+  <rect x="203.149" y="5" width="144.208" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="275.253" y="31.900000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="275.253" dy="-3.9000000000000012">Current owner</tspan><tspan x="275.253" dy="16.900000000000002">One story nearby</tspan></text>
+</g>
+<g class="node" data-id="Result" data-label="Second family
+Three bedrooms" data-shape="rectangle">
+  <rect x="464.625" y="5" width="140.503" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="534.8765" y="31.900000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="534.8765" dy="-3.9000000000000012">Second family</tspan><tspan x="534.8765" dy="16.900000000000002">Three bedrooms</tspan></text>
+</g>
+</svg><svg class="plot-TD" viewBox="0 0 176.952 312.00000000000006" width="226" focusable="false">
+<defs>
+  <marker id="nic-listing-TD-arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="nic-listing-TD-arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="Listing" data-to="Owner" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="fits goal" points="77.104,58.800000000000004 77.104,129.1" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#nic-listing-TD-arrowhead)" />
+<polyline class="edge" data-from="Owner" data-to="Result" data-style="dotted" data-arrow-start="false" data-arrow-end="true" data-label="with consent" points="77.104,182.9 77.104,253.20000000000002" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#nic-listing-TD-arrowhead)" />
+<g class="edge-label" data-from="Listing" data-to="Owner" data-label="fits goal">
+  <rect x="50.604" y="78.80000000000001" width="52.696000000000005" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="76.952" y="93.95000000000002" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">fits goal</text>
+</g>
+<g class="edge-label" data-from="Owner" data-to="Result" data-label="with consent">
+  <rect x="39.10399999999999" y="202.9" width="75.26800000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="76.738" y="218.05" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">with consent</text>
+</g>
+<g class="node" data-id="Listing" data-label="New listing
+$475,000" data-shape="rectangle">
+  <rect x="25.377499999999998" y="5" width="103.453" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="77.104" y="31.900000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="77.104" dy="-3.9000000000000012">New listing</tspan><tspan x="77.104" dy="16.900000000000002">$475,000</tspan></text>
+</g>
+<g class="node" data-id="Owner" data-label="Current owner
+One story nearby" data-shape="rectangle">
+  <rect x="5" y="129.1" width="144.208" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="77.104" y="156" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="77.104" dy="-3.9000000000000012">Current owner</tspan><tspan x="77.104" dy="16.900000000000002">One story nearby</tspan></text>
+</g>
+<g class="node" data-id="Result" data-label="Second family
+Three bedrooms" data-shape="rectangle">
+  <rect x="6.852500000000006" y="253.20000000000002" width="140.503" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="77.104" y="280.1" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="77.104" dy="-3.9000000000000012">Second family</tspan><tspan x="77.104" dy="16.900000000000002">Three bedrooms</tspan></text>
+</g>
+</svg></div><div class="plot-copy"><ol class="flow" data-diagram="listing">
+      <li><strong>New listing</strong> A one-story home fits the owner’s request.</li>
+      <li><strong>Current owner</strong> A move could make their current home available.</li>
+      <li><strong>Second family</strong> A possible match, if the owner agrees.</li>
+    </ol></div>
+    <figcaption>
+      <strong>Figure 1.</strong> The listing fits the owner’s request. The second match depends on a
+      decision the owner has yet to make. The scenarios and participants are fictional.
+    </figcaption>
+  </figure>
+  <p>
+    The owner gets a private invitation to review the listing. If they still want to move and give
+    permission, <abbr title="Neighborhood Intelligence">NIC</abbr> can compare their current home with the other family’s request. Both sides must
+    agree to an introduction. One listing could lead to two transactions. Neither is assured.
+  </p>
+  <h3>A test for the network</h3>
+  <p>
+    Did a person gain a choice they value, on terms they control? That is a stronger test than finding a
+    connection. A suggestion that earns a fee but leaves the person worse off fails it. The person should be
+    able to see why the option appeared, take the evidence elsewhere or walk away.
+  </p>
+</section>
+
+<section id="common-model">
+  <h2>One decision can open another</h2>
+  <p class="lead">
+    A home, a trade-in and an hour on a production line have little in common. The decisions about them can
+    have exactly the same structure.
+  </p>
+  <p>
+    A participant has a <strong>goal</strong> and conditions for accepting an <strong>offer</strong>.
+    Satisfying that goal could make a second resource available. Call this a
+    <strong>conditional release</strong>. The network can look for another request that the resource would
+    satisfy, even when neither party knows the other exists.
+  </p>
+  <div class="table-wrap"><table data-layout="matrix" role="table" aria-label="A conditional release across three markets">
+    <thead role="rowgroup">
+      <tr role="row">
+        <th scope="col" role="columnheader">Market</th>
+        <th scope="col" role="columnheader">What changes</th>
+        <th scope="col" role="columnheader">First decision</th>
+        <th scope="col" role="columnheader">Who else could gain</th>
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      <tr role="row">
+        <th scope="row" role="rowheader">Housing</th>
+        <td role="cell" data-label="What changes">A one-story house lists at $475,000.</td>
+        <td role="cell" data-label="First decision">An owner could move and sell their home.</td>
+        <td role="cell" data-label="Who else could gain">A family looking for a three-bedroom home.</td>
+      </tr>
+      <tr role="row">
+        <th scope="row" role="rowheader">Automotive</th>
+        <td role="cell" data-label="What changes">An electric SUV arrives at a dealer.</td>
+        <td role="cell" data-label="First decision">A driver could upgrade and trade in a pickup.</td>
+        <td role="cell" data-label="Who else could gain">A buyer waiting for a pickup.</td>
+      </tr>
+      <tr role="row">
+        <th scope="row" role="rowheader">Manufacturing</th>
+        <td role="cell" data-label="What changes">Line B qualifies for a job on Tuesday.</td>
+        <td role="cell" data-label="First decision">A customer could move a job from line A.</td>
+        <td role="cell" data-label="Who else could gain">A customer waiting for Wednesday on line A.</td>
+      </tr>
+    </tbody>
+  </table></div>
+  <p>
+    In the factory, both schedules were already available. The only addition was a verified link between
+    line B and a process the first job requires.
+    <strong>Even when no new records arrive, a verified connection can reveal a new choice.</strong>
+  </p>
+  <h3>How to search without naming every pair</h3>
+  <p>
+    Start with a snapshot of the records the search can use. Let <var>F(o, g)</var> mean that offer
+    <var>o</var> meets goal <var>g</var> under the current constraints. Let <var>R(g, r)</var> mean the
+    participant has given the network permission to consider resource <var>r</var> if the participant meets
+    goal <var>g</var>. A candidate chain exists when all three conditions hold, including a match between
+    <var>r</var> and a second goal <var>h</var>.
+  </p>
+  <div class="model"><p
+    class="formula"
+    data-diagram="chain"
+    role="math"
+    aria-label="An offer fits the first goal, the first participant permits a conditional release, and the released resource fits a second goal."
+  ><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>o</mi><mo separator="true">,</mo><mi>g</mi><mo stretchy="false">)</mo><mo>∧</mo><mi>R</mi><mo stretchy="false">(</mo><mi>g</mi><mo separator="true">,</mo><mi>r</mi><mo stretchy="false">)</mo><mo>∧</mo><mi>F</mi><mo stretchy="false">(</mo><mi>r</mi><mo separator="true">,</mo><mi>h</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F(o,g) \land R(g,r) \land F(r,h)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mopen">(</span><span class="mord mathnormal">o</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∧</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∧</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">h</span><span class="mclose">)</span></span></span></span></p><div aria-hidden="true" class="plot plot-chain"><svg class="plot-LR" viewBox="0 0 496.32900000000006 79.9" width="635" focusable="false">
+<defs>
+  <marker id="nic-chain-LR-arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="nic-chain-LR-arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="Offer" data-to="Release" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="155.13600000000002,31.900000000000002 180.13600000000002,31.900000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#nic-chain-LR-arrowhead)" />
+<polyline class="edge" data-from="Release" data-to="Result" data-style="dotted" data-arrow-start="false" data-arrow-end="true" points="318.41600000000005,31.900000000000002 343.41600000000005,31.900000000000002" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#nic-chain-LR-arrowhead)" />
+<g class="node" data-id="Offer" data-label="Offer
+Meets the first goal" data-shape="rectangle">
+  <rect x="5" y="5" width="150.13600000000002" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="80.06800000000001" y="31.900000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="80.06800000000001" dy="-3.9000000000000012">Offer</tspan><tspan x="80.06800000000001" dy="16.900000000000002">Meets the first goal</tspan></text>
+</g>
+<g class="node" data-id="Release" data-label="Permission
+Allows a release" data-shape="rectangle">
+  <rect x="180.13600000000002" y="5" width="138.28" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="249.276" y="31.900000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="249.276" dy="-3.9000000000000012">Permission</tspan><tspan x="249.276" dy="16.900000000000002">Allows a release</tspan></text>
+</g>
+<g class="node" data-id="Result" data-label="Resource
+Fits a second goal" data-shape="rectangle">
+  <rect x="343.41600000000005" y="5" width="147.913" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="417.37250000000006" y="31.900000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="417.37250000000006" dy="-3.9000000000000012">Resource</tspan><tspan x="417.37250000000006" dy="16.900000000000002">Fits a second goal</tspan></text>
+</g>
+</svg><svg class="plot-TD" viewBox="0 0 160.13600000000002 221.40000000000003" width="205" focusable="false">
+<defs>
+  <marker id="nic-chain-TD-arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="nic-chain-TD-arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="Offer" data-to="Release" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="80.06800000000001,58.800000000000004 80.06800000000001,83.80000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#nic-chain-TD-arrowhead)" />
+<polyline class="edge" data-from="Release" data-to="Result" data-style="dotted" data-arrow-start="false" data-arrow-end="true" points="80.06800000000001,137.60000000000002 80.06800000000001,162.60000000000002" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#nic-chain-TD-arrowhead)" />
+<g class="node" data-id="Offer" data-label="Offer
+Meets the first goal" data-shape="rectangle">
+  <rect x="5" y="5" width="150.13600000000002" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="80.06800000000001" y="31.900000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="80.06800000000001" dy="-3.9000000000000012">Offer</tspan><tspan x="80.06800000000001" dy="16.900000000000002">Meets the first goal</tspan></text>
+</g>
+<g class="node" data-id="Release" data-label="Permission
+Allows a release" data-shape="rectangle">
+  <rect x="10.928000000000011" y="83.80000000000001" width="138.28" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="80.06800000000001" y="110.70000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="80.06800000000001" dy="-3.9000000000000012">Permission</tspan><tspan x="80.06800000000001" dy="16.900000000000002">Allows a release</tspan></text>
+</g>
+<g class="node" data-id="Result" data-label="Resource
+Fits a second goal" data-shape="rectangle">
+  <rect x="6.111500000000007" y="162.60000000000002" width="147.913" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="80.06800000000001" y="189.50000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="80.06800000000001" dy="-3.9000000000000012">Resource</tspan><tspan x="80.06800000000001" dy="16.900000000000002">Fits a second goal</tspan></text>
+</g>
+</svg></div></div>
+  <p>
+    In the housing example, only the new listing <var>o</var> is available now. The owner’s current home
+    <var>r</var> could meet the second family’s goal <var>h</var>, but every later step depends on the
+    owner’s decision. Competing plans remain alternatives until the responsible party confirms a
+    reservation.
+  </p>
+  <h3>What the same search found</h3>
+  <p>
+    In each synthetic case, the same search went from zero paths to a direct match and a dependent path.
+    Removing the new link erased both factory results. The search rejects cycles and stops at three matches
+    per path or twenty proposals.
+  </p>
+  <p class="note">
+    The tests supply field meanings and conditional releases. The code finds the counterparties.
+    <a href="#discovery">Section 4</a> examines how an agent could propose the connection itself.
+  </p>
+</section>
+
+<section id="cube">
+  <h2>Six views of one connected history</h2>
+  <p class="lead">
+    <abbr title="Consumer Understanding &amp; Behavior Engine">CUBE</abbr> is the proposed AI behind <abbr title="Neighborhood Intelligence">NIC</abbr>. Six dimensions help it interpret the same
+    decision.
+  </p>
+  <div class="table-wrap"><table data-layout="prose" role="table" aria-label="Six dimensions of a move">
+    <thead role="rowgroup">
+      <tr role="row">
+        <th scope="col" role="columnheader">Dimension</th>
+        <th scope="col" role="columnheader">What it contributes to the move</th>
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      <tr role="row">
+        <th scope="row" role="rowheader">Consumer</th>
+        <td role="cell" data-label="What it contributes to the move">
+          The owner set the search terms. The second family has its own request.
+        </td>
+      </tr>
+      <tr role="row">
+        <th scope="row" role="rowheader">Property</th>
+        <td role="cell" data-label="What it contributes to the move">
+          The listed home has one story. The current home has three bedrooms.
+        </td>
+      </tr>
+      <tr role="row">
+        <th scope="row" role="rowheader">Neighborhood</th>
+        <td role="cell" data-label="What it contributes to the move">
+          Each property falls inside the boundary the household selected.
+        </td>
+      </tr>
+      <tr role="row">
+        <th scope="row" role="rowheader">Financial circumstances</th>
+        <td role="cell" data-label="What it contributes to the move">
+          The owner set a price ceiling. Financing remains a separate question.
+        </td>
+      </tr>
+      <tr role="row">
+        <th scope="row" role="rowheader">Transaction history</th>
+        <td role="cell" data-label="What it contributes to the move">
+          A listing revision supplies the asking price and current status. An accepted offer and a closing
+          would be separate events.
+        </td>
+      </tr>
+      <tr role="row">
+        <th scope="row" role="rowheader">Behavioral patterns</th>
+        <td role="cell" data-label="What it contributes to the move">
+          Repeated searches may prompt a private question. Only the person can confirm an intention to move.
+        </td>
+      </tr>
+    </tbody>
+  </table></div>
+  <h3>How the pieces connect</h3>
+  <p>
+    A <strong>face</strong> describes what a source can establish, how to join it and who can use the
+    result. Many brokers can supply the same versioned listing face. Another industry can add faces for
+    equipment or capacity. Each question uses only the dimensions it needs.
+  </p>
+  <p>
+    A graph represents subjects as nodes and relationships as dated claims [<a
+      href="#ref-1"
+      aria-label="Reference 1"
+      >1</a
+    >]. Both homes link to the same neighborhood. The owner links to one home and a goal the other could
+    satisfy. Keep tentative identity matches separate from confirmed links.
+  </p>
+  <p>
+    <strong>Who can act?</strong> In HL7 FHIR R5, Person links records for one individual and never serves
+    directly as the actor. PractitionerRole can describe a professional’s services, organization, location
+    and period [<a href="#ref-13" aria-label="Reference 13">13</a>]. <abbr title="Consumer Understanding &amp; Behavior Engine">CUBE</abbr> borrows the distinction.
+    A technician’s assignment, the owner’s permission and the repair are separate events.
+  </p>
+  <h3>What a person sees</h3>
+  <p>
+    A <strong>signal</strong> is a change worth examining. An <strong>opportunity</strong> gives someone a
+    feasible next step. Like an Ancestry leaf beside a possible match [<a
+      href="#ref-2"
+      aria-label="Reference 2"
+      >2</a
+    >], a private hint invites the person to inspect the source, correct a link or dismiss it.
+  </p>
+  <p>
+    If the listing is withdrawn, the suggestion disappears. A standing request can continue until it
+    expires. An introduction already made stays in the history.
+  </p>
+</section>
+
+<section id="graph-research">
+  <h2>What changed when we connected it?</h2>
+  <p class="lead">
+    Start with the home in Figure 2. Follow one branch to the family looking for three bedrooms and another
+    to the technician looking for a filter. Whose options change when those records connect? The links can
+    suggest a question nobody thought to ask when the records were filed.
+  </p>
+  <figure>
+    <div class="plot-graph">
+    <fieldset>
+      <legend>Highlight a connection</legend>
+      <label><input type="radio" name="path" value="all" checked/><span>All links</span></label><label><input type="radio" name="path" value="move"/><span>Home search</span></label><label><input type="radio" name="path" value="service"/><span>Repairs</span></label>
+    </fieldset>
+    <div class="connections" aria-hidden="true">
+      <svg class="routes" viewBox="0 0 600 360" preserveAspectRatio="none" fill="none" focusable="false">
+        <g class="move">
+          <path d="M100 30H300 M300 114V160"/>
+          <path stroke-dasharray="4 5" d="M300 160H100"/>
+        </g>
+        <path class="both" d="M500 114 C500 145 370 103 300 160"/>
+        <path class="service" d="M300 160H500 M500 244 Q500 290 400 290H200"/>
+      </svg>
+      <div class="point move"><i><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.6C9 18.9 4.5 14.8 4.5 10a7.5 7.5 0 0 1 15 0c0 4.8-4.5 8.9-7.5 11.6ZM12 7.3a2.7 2.7 0 1 0 0 5.4 2.7 2.7 0 1 0 0-5.4Z"/></svg></i>New listing<span>$475,000</span></div><div class="point move"><i><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16.1 7.3a4.1 4.1 0 1 1-8.2 0 4.1 4.1 0 1 1 8.2 0M4.3 20.5a7.7 6.2 0 0 1 15.4 0"/></svg></i>Owner<span>Wants 1 story</span></div><div class="point both"><i><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7.1 10V7.2a4.9 4.9 0 0 1 9.8 0V10M7.2 10h9.6q3 0 3 3v5q0 3-3 3H7.2q-3 0-3-3v-5q0-3 3-3ZM12 14.4v2.4"/></svg></i>Vault holder<span>Controls access</span></div><div class="point move"><i><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0M2 20a6.5 5.5 0 0 1 13 0M15 4.5a3.5 3.5 0 0 1 0 7M17 14.8A5.5 5.5 0 0 1 22 20"/></svg></i>Second family<span>3 bedrooms</span></div><div class="point both hub"><i><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 11 11 3.8q1-.8 2 0l8.5 7.2M5 9v10q0 1.5 1.5 1.5H10V14h4v6.5h3.5Q19 20.5 19 19V9"/></svg></i>Current home<span></span></div><div class="point service"><i><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M17.6 6V4.8q0-2-2-2H5.8q-2 0-2 2v14.4q0 2 2 2h5.8M7.4 7.4h6.2M7.4 11.1h3.4M12.8 17l6.1-6.1q.9-.9 1.8 0l.5.5q.9.9 0 1.8l-6.1 6.1-3.2.9Z"/></svg></i>Service log<span>Cabinet C1</span></div><div class="point service"><i><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7 12 2.3 21 7 12 11.7ZM3 12l9 4.7 9-4.7M3 17l9 4.7 9-4.7"/></svg></i>Other jobs<span>C2 and C3</span></div><div class="point service hub"><i><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3.5h16q1 0 1 1v15q0 1-1 1H4q-1 0-1-1v-15q0-1 1-1ZM7 7v10m3.3-10v10m3.4-10v10M17 7v10"/></svg></i>Filter F7<span>Fits all three</span></div>
+    </div>
+    <div class="path-caption" aria-live="polite">
+      <p data-path="all">The home links two questions. Who might move in, and which filter fits?</p><p data-path="move">If the owner agrees, their unlisted home could suit the second family.</p><p data-path="service">The service log and two open jobs point to the same replacement filter.</p>
+    </div>
+  </div>
+  <details class="graph-data"><summary>View all seven connections</summary><div class="table-wrap"><table data-layout="matrix" role="table" data-diagram="graph" aria-label="Selected connections in the home graph">
+      <thead role="rowgroup">
+        <tr role="row">
+          <th scope="col" role="columnheader">Subject</th>
+          <th scope="col" role="columnheader">Relationship</th>
+          <th scope="col" role="columnheader">Related subject</th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        <tr role="row">
+          <th scope="row" role="rowheader">New listing ($475,000)</th>
+          <td role="cell" data-label="Relationship">Fits the goal of</td>
+          <td role="cell" data-label="Related subject">Current owner (one story nearby)</td>
+        </tr>
+        <tr role="row">
+          <th scope="row" role="rowheader">Current owner</th>
+          <td role="cell" data-label="Relationship">Owns</td>
+          <td role="cell" data-label="Related subject">Current home</td>
+        </tr>
+        <tr role="row">
+          <th scope="row" role="rowheader">Current home</th>
+          <td role="cell" data-label="Relationship">Could suit, with new permission</td>
+          <td role="cell" data-label="Related subject">Second family (three bedrooms)</td>
+        </tr>
+        <tr role="row">
+          <th scope="row" role="rowheader">Vault holder</th>
+          <td role="cell" data-label="Relationship">Controls the vault for</td>
+          <td role="cell" data-label="Related subject">Current home</td>
+        </tr>
+        <tr role="row">
+          <th scope="row" role="rowheader">Current home</th>
+          <td role="cell" data-label="Relationship">Has a record in</td>
+          <td role="cell" data-label="Related subject">Service log (cabinet C1)</td>
+        </tr>
+        <tr role="row">
+          <th scope="row" role="rowheader">Cabinet C1</th>
+          <td role="cell" data-label="Relationship">Accepts</td>
+          <td role="cell" data-label="Related subject">Filter F7 in the parts catalog</td>
+        </tr>
+        <tr role="row">
+          <th scope="row" role="rowheader">Other jobs (cabinets C2 and C3)</th>
+          <td role="cell" data-label="Relationship">Also accept</td>
+          <td role="cell" data-label="Related subject">Filter F7 in the parts catalog</td>
+        </tr>
+      </tbody>
+    </table></div></details>
+    <figcaption>
+      <strong>Figure 2.</strong> Selected connections in the companion home graph. The owner must give fresh
+      permission to check the match with the second family. Each branch represents a separately authorized
+      view. Following a link never grants access to the next record.
+    </figcaption>
+  </figure>
+  <h3>Look for the missing connection</h3>
+  <p>
+    A retailer knows what sold. A service team knows which visits ended without a repair. Neither list alone
+    explains the delay. A parts catalog could show that the same filter fits equipment from three different
+    brands. The technician could test whether carrying that filter reduces repeat visits. With separate
+    approval to use totals, the retailer could test whether to stock it locally.
+  </p>
+  <h3>Test a competing explanation</h3>
+  <p>
+    Remove the new source and compare the paths that remain. Correct one cabinet mapping. Does the third job
+    still belong in the group? Then check the work orders. If access to the home was the real obstacle,
+    bringing another part would not have helped.
+  </p>
+  <h3>Decide what would count as progress</h3>
+  <p>
+    Before a trial, name the person who stands to benefit and the result they could verify. Track time to
+    repair, repeat visits and total cost against routine service. Keep proposed opportunities separate from
+    confirmed work. A household can decline without entering a sales process.
+  </p>
+</section>
+
+<section id="record-and-atne">
+  <h2>What travels with the home</h2>
+  <p class="lead">
+    Suppose the family buys the house. A receipt in a kitchen drawer and a newer service report specify
+    different filter sizes. Which one should they trust?
+  </p>
+  <p>
+    Five years ago, an installer recorded the heat pump and cabinet. Two years ago, an inspector found
+    damage. The owners agreed to replace only the cabinet.
+  </p>
+  <p>
+    Otto’s design [<a href="#ref-14" aria-label="Reference 14">14</a>] links an inspection finding to a
+    shared task and a home’s repair history. Here, the technician’s completion report gives the buyer a size
+    to check against the label. An open task alone would leave it unresolved.
+  </p>
+  <h3>An asset has a history. Its owners have privacy.</h3>
+  <p>
+    A vehicle identification number lets a driver check a specific car [<a
+      href="#ref-10"
+      aria-label="Reference 10"
+      >10</a
+    >] without learning past owners’ identities [<a href="#ref-11" aria-label="Reference 11">11</a>]. For a
+    home, distinguish parcel, building, unit and equipment. A shared address cannot establish control.
+  </p>
+  <div class="table-wrap"><table data-layout="prose" role="table" aria-label="Evidence at an ownership transfer">
+    <thead role="rowgroup">
+      <tr role="row">
+        <th scope="col" role="columnheader">Event</th>
+        <th scope="col" role="columnheader">Decision and evidence</th>
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      <tr role="row">
+        <th scope="row" role="rowheader">Transfer</th>
+        <td role="cell" data-label="Decision and evidence">
+          The buyer accepts eligible records. End the seller’s control at verified transfer. Personal files
+          and prior grants stay behind.
+        </td>
+      </tr>
+      <tr role="row">
+        <th scope="row" role="rowheader">Mixed receipt</th>
+        <td role="cell" data-label="Decision and evidence">
+          Ask the installer for a signed equipment record that omits the seller’s payment details. Check
+          which parts the issuer can still confirm.
+        </td>
+      </tr>
+      <tr role="row">
+        <th scope="row" role="rowheader">Missed handoff</th>
+        <td role="cell" data-label="Decision and evidence">
+          Offer independent review. Hold sensitive releases during disputes. Some evidence may require
+          reissue or remain unavailable.
+        </td>
+      </tr>
+    </tbody>
+  </table></div>
+  <h3>How a verified record earns a second use</h3>
+  <p>
+    In 2025, Beyond proposed that people should be able to reuse records across life events [<a
+      href="#ref-9"
+      aria-label="Reference 9"
+      >9</a
+    >]. The LifeChain proposal explores whether a new owner can take a signed record to another provider
+    without starting over [<a href="#ref-8" aria-label="Reference 8">8</a>].
+  </p>
+  <p>
+    <strong><abbr title="Consumer Understanding &amp; Behavior Engine">CUBE</abbr></strong> connects the new owner’s request to the installed unit and purchase.
+    <strong><abbr title="Attention-Native Temporal Knowledge Engine">ATNE</abbr></strong> checks the permitted evidence against a dated manufacturer rule. A
+    verified missing order yields <strong>not ready</strong>. Stale evidence yields
+    <strong>unknown</strong>. Satisfying the requirements yields <strong>ready</strong>.
+  </p>
+  <p>
+    <strong>LifeChain</strong> binds the owner’s approval to specific evidence, one recipient, purpose,
+    case and expiry. The manufacturer decides if coverage transfers and reports what it actually used. A
+    correction can then reach the affected decision without rewriting the former owner’s history.
+  </p>
+</section>
+
+<section id="property-vault">
+  <h2>What a blockchain proof adds</h2>
+  <p class="lead">
+    The buyer wants a second quote. Can a competing provider check an old record after the installer’s
+    portal closes?
+  </p>
+  <h3>What the buyer can take elsewhere</h3>
+  <p>
+    After the handoff, the buyer authorizes the encrypted vault to share a signed cabinet record for one
+    quote. The provider checks the issuer, signature, equipment match and current status. It may then quote
+    without another inspection. This private exchange works without a blockchain [<a
+      href="#ref-8"
+      aria-label="Reference 8"
+      >8</a
+    >].
+  </p>
+  <h3>Two distinct uses of a chain</h3>
+  <p>
+    The proposed demonstrations use fictional homes and reports. One tracks which key is associated with a
+    home. The other checks whether a document existed by a given date.
+  </p>
+  <div class="table-wrap"><table data-layout="prose" role="table" aria-label="Two proposed tests for independent proof">
+    <thead role="rowgroup">
+      <tr role="row">
+        <th scope="col" role="columnheader">Proposed test</th>
+        <th scope="col" role="columnheader">What another party can establish</th>
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      <tr role="row">
+        <th scope="row" role="rowheader">Vault control</th>
+        <td role="cell" data-label="What another party can establish">
+          An isolated registry binds the same home ID to the seller’s key at version 7 and the buyer’s at
+          version 8 after confirmation. Title, disputes and release authority require separate checks.
+        </td>
+      </tr>
+      <tr role="row">
+        <th scope="row" role="rowheader">Publication</th>
+        <td role="cell" data-label="What another party can establish">
+          The proposed Base Sepolia test publishes a batch fingerprint (Merkle root) and technical metadata.
+          With the signed record, private salt and inclusion path, a verifier can check that the finalized
+          batch committed to those exact bytes by publication time. The batch omits the address and report.
+        </td>
+      </tr>
+    </tbody>
+  </table></div>
+  <p>
+    <strong>A dispute at resale.</strong> Suppose a provider questions whether the report predates the sale.
+    If the batch was finalized before closing, the buyer can answer that question even after the portal
+    closes. The proof cannot establish when the technician performed the work.
+  </p>
+  <h3>When an authentic record is wrong</h3>
+  <p>
+    The technician corrects a mistyped cabinet code and signs a new revision. The earlier proof still
+    verifies. Check current issuer status before selecting a filter. If status is unavailable, leave the
+    choice open.
+  </p>
+  <h3>When independent proof earns its cost</h3>
+  <p>
+    Use fictional records to compare signatures alone with added publication, and the registry with an
+    independently witnessed directory. Measure disputes resolved, recovery time, costs and the risk that
+    timing reveals a household.
+  </p>
+</section>
+
+<section id="discovery">
+  <h2>The demand hidden in old repairs</h2>
+  <p class="lead">
+    A retailer adds a parts catalog. Could one filter model help a technician finish three open jobs across
+    three brands?
+  </p>
+  <div class="table-wrap"><table data-layout="catalog" role="table" aria-label="Filter compatibility after a catalog update and correction">
+    <thead role="rowgroup">
+      <tr role="row">
+        <th scope="col" role="columnheader">Service record</th>
+        <th scope="col" role="columnheader">Before the catalog</th>
+        <th scope="col" role="columnheader">First catalog</th>
+        <th scope="col" role="columnheader">After correction</th>
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      <tr role="row">
+        <th scope="row" role="rowheader">Brand A, cabinet C1</th>
+        <td role="cell" data-label="Before the catalog">Unknown</td>
+        <td role="cell" data-label="First catalog">F7</td>
+        <td role="cell" data-label="After correction">F7</td>
+      </tr>
+      <tr role="row">
+        <th scope="row" role="rowheader">Brand B, cabinet C2</th>
+        <td role="cell" data-label="Before the catalog">Unknown</td>
+        <td role="cell" data-label="First catalog">F7</td>
+        <td role="cell" data-label="After correction">F7</td>
+      </tr>
+      <tr role="row">
+        <th scope="row" role="rowheader">Brand C, cabinet C3</th>
+        <td role="cell" data-label="Before the catalog">Unknown</td>
+        <td role="cell" data-label="First catalog">F7</td>
+        <td role="cell" data-label="After correction">F8</td>
+      </tr>
+    </tbody>
+  </table></div>
+  <p class="note">
+    <strong>Synthetic replay.</strong> The service company finds three jobs compatible with F7, then two.
+    The retailer receives no household records. Stock and orders remain unknown.
+  </p>
+  <h3>How an agent could find the question</h3>
+  <p>
+    <strong>Profile the source.</strong> Identify what a row means, who can confirm it, the units, dates and
+    permitted uses. Compatibility and stock require separate evidence.
+  </p>
+  <p>
+    <strong>Propose a connection.</strong> Match permitted field definitions using names and semantic
+    similarity [<a href="#ref-3" aria-label="Reference 3">3</a>,
+    <a href="#ref-4" aria-label="Reference 4">4</a>]. Search forward from the catalog and backward from open
+    jobs [<a href="#ref-5" aria-label="Reference 5">5</a>]. Join on brand and current cabinet. The heat pump
+    alone could point to the old filter.
+  </p>
+  <p>
+    <strong>Look for a new decision.</strong> Would stocking F7 locally cut repair delays? Sales alone hide
+    unmet demand. Compare permitted totals for open jobs, stock and orders. Test other explanations, such as
+    a lack of technicians.
+  </p>
+  <p>
+    <strong>Try to break the proposal.</strong> Remove the mapping. Test an obsolete cabinet, duplicate job
+    and conflicting label. A source steward verifies meaning. A decision owner reviews the benefit,
+    permitted audience and failure cases before a separate activation.
+  </p>
+  <h3>Distinguish a new answer from a new question</h3>
+  <p>
+    Keep permissions, time and the reviewed check fixed. Let <var>A(q, D)</var> be the set of distinct
+    options that snapshot <var>D</var> supports for request <var>q</var>. To see what a new source or link
+    <var>S</var> adds, run the check with <var>S</var> and remove the options already available without it.
+  </p>
+  <div class="model set-model">
+    <div class="plot plot-gain" aria-hidden="true">
+      <svg viewBox="0 0 286 172" width="286" focusable="false">
+        <defs>
+          <pattern id="ink-gain" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+            <path d="M0 0V6" stroke="var(--accent)" stroke-width="1.5" opacity="0.38"/>
+          </pattern>
+          <mask id="area-gain">
+            <g fill="white"><circle cx="197" cy="86" r="74"/></g>
+            <g fill="black"><circle cx="89" cy="86" r="74"/></g>
+          </mask>
+        </defs>
+        <g mask="url(#area-gain)">
+          <rect width="286" height="172" fill="var(--figure-active)"/>
+          <rect width="286" height="172" fill="url(#ink-gain)"/>
+        </g>
+        <g fill="none" stroke="var(--accent)">
+          <circle cx="197" cy="86" r="74"/>
+          <g stroke="var(--quiet)"><circle cx="89" cy="86" r="74"/></g>
+        </g>
+        <g text-anchor="middle" fill="var(--ink)" font-size="16" font-weight="550">
+          <text x="70" y="91">Before</text>
+          <text x="216" y="91">After</text>
+        </g>
+      </svg>
+    </div>
+    <div class="set-result">
+      <strong>Which options are new?</strong>
+      <p
+    class="formula"
+    data-diagram="gain"
+    role="math"
+    aria-label="The options gained for a request are the options supported after adding the new source or link, excluding the options already supported."
+  ><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi mathvariant="normal">Δ</mi><mi>S</mi><mo lspace="0em" rspace="0em">+</mo></msubsup><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">)</mo><mo>=</mo><mi>A</mi><mo stretchy="false">(</mo><mi>q</mi><mo separator="true">,</mo><mi>D</mi><mo>∪</mo><mi>S</mi><mo stretchy="false">)</mo><mo>∖</mo><mi>A</mi><mo stretchy="false">(</mo><mi>q</mi><mo separator="true">,</mo><mi>D</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Delta^{+}_{S}(q) = A(q,D \cup S) \setminus A(q,D)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.105em;vertical-align:-0.2935em;"></span><span class="mord"><span class="mord">Δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8115em;"><span style="top:-2.4065em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0576em;">S</span></span></span></span><span style="top:-3.1031em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">+</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2935em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">A</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∪</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∖</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">A</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mclose">)</span></span></span></span></p>
+      <p>Keep only the choices that become possible when you add the new source or link.</p>
+    </div>
+  </div>
+  <p>
+    Reverse the comparison to count the options lost. If the agent proposes a new question, first verify
+    that the catalog didn’t already include it. Then run the draft check with and without the new source or
+    link.
+  </p>
+  <p class="note">
+    <strong>One model trial.</strong> Given two fictional files and no target question, Claude Fable 5
+    proposed grouping the three jobs by F7. It counted a repeat visit once. Its proposed carton count
+    assumed one filter per job, which the files could not establish. This single trial cannot estimate
+    accuracy.
+  </p>
+</section>
+
+<section id="consumer-benefit">
+  <h2>Whose interests set the ranking?</h2>
+  <p class="lead">
+    On Monday, a homeowner has a repair scheduled for Friday at $180. Two providers offer the same work
+    sooner. Which one should <abbr title="Neighborhood Intelligence">NIC</abbr> show first?
+  </p>
+  <div class="table-wrap"><table data-layout="plan" role="table" aria-label="Repair options by date, cost and priority">
+    <thead role="rowgroup">
+      <tr role="row">
+        <th scope="col" role="columnheader">Plan</th>
+        <th scope="col" role="columnheader">Visit</th>
+        <th scope="col" role="columnheader">Total</th>
+        <th scope="col" role="columnheader">Saving</th>
+        <th scope="col" role="columnheader">Customer priority</th>
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      <tr role="row">
+        <th scope="row" role="rowheader">Keep current plan</th>
+        <td role="cell" data-label="Visit">Friday</td>
+        <td role="cell" data-label="Total">$180</td>
+        <td role="cell" data-label="Saving">—</td>
+        <td role="cell" data-label="Customer priority">No change needed</td>
+      </tr>
+      <tr role="row">
+        <th scope="row" role="rowheader">Independent provider</th>
+        <td role="cell" data-label="Visit">Thursday</td>
+        <td role="cell" data-label="Total">$150</td>
+        <td role="cell" data-label="Saving">$30</td>
+        <td role="cell" data-label="Customer priority">Lowest cost</td>
+      </tr>
+      <tr role="row">
+        <th scope="row" role="rowheader">Affiliated provider</th>
+        <td role="cell" data-label="Visit">Tuesday</td>
+        <td role="cell" data-label="Total">$170</td>
+        <td role="cell" data-label="Saving">$10</td>
+        <td role="cell" data-label="Customer priority">Earliest visit</td>
+      </tr>
+    </tbody>
+  </table></div>
+  <p>
+    Tuesday costs $20 more than Thursday and saves two days. The homeowner decides what those days are
+    worth. Both options meet the Friday deadline and $180 ceiling. In the synthetic comparison, changing
+    commissions leaves the order unchanged. Changing the person’s priority reverses it. Declining leaves the
+    booking intact.
+  </p>
+  <h3 id="shared-installation">When working together changes the offer</h3>
+  <p>
+    Four nearby households want heat pumps [<a href="#ref-12" aria-label="Reference 12">12</a>].
+    Individually, each receives a $5,400 quote. If the households opt in and the installer confirms a shared
+    setup, the crew could avoid $1,800 in costs. The installer keeps $360 and passes $1,440 to the
+    households. Each quote falls by $360.
+  </p>
+  <figure id="energy-model">
+    <img
+      src="../../white-paper/energy.webp"
+      width="800"
+      height="800"
+      class="energy"
+      loading="lazy"
+      decoding="async"
+      alt="A cube showing the bill savings, rebate and payback period for the example installation."
+    />
+  </figure>
+  <div class="table-wrap"><table data-layout="payback" role="table" aria-label="Heat pump costs and simple payback per household">
+    <thead role="rowgroup">
+      <tr role="row">
+        <th scope="col" role="columnheader">Scenario per household</th>
+        <th scope="col" role="columnheader">Invoice</th>
+        <th scope="col" role="columnheader">Utility pays</th>
+        <th scope="col" role="columnheader">Net cost</th>
+        <th scope="col" role="columnheader">Payback</th>
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      <tr role="row">
+        <th scope="row" role="rowheader">Separate installation</th>
+        <td role="cell" data-label="Invoice">$5,400</td>
+        <td role="cell" data-label="Utility pays">$0</td>
+        <td role="cell" data-label="Net cost">$5,400</td>
+        <td role="cell" data-label="Payback">15 years</td>
+      </tr>
+      <tr role="row">
+        <th scope="row" role="rowheader">Four opt in</th>
+        <td role="cell" data-label="Invoice">$5,040</td>
+        <td role="cell" data-label="Utility pays">$0</td>
+        <td role="cell" data-label="Net cost">$5,040</td>
+        <td role="cell" data-label="Payback">14 years</td>
+      </tr>
+      <tr role="row">
+        <th scope="row" role="rowheader">Four opt in, rebate paid</th>
+        <td role="cell" data-label="Invoice">$5,040</td>
+        <td role="cell" data-label="Utility pays">$900</td>
+        <td role="cell" data-label="Net cost">$4,140</td>
+        <td role="cell" data-label="Payback">11.5 years</td>
+      </tr>
+      <tr role="row">
+        <th scope="row" role="rowheader">Three remain, rebate paid</th>
+        <td role="cell" data-label="Invoice">$5,400</td>
+        <td role="cell" data-label="Utility pays">$900</td>
+        <td role="cell" data-label="Net cost">$4,500</td>
+        <td role="cell" data-label="Payback">12.5 years</td>
+      </tr>
+    </tbody>
+  </table></div>
+  <p class="note">
+    Illustrative simple payback assumes 2,400 kWh saved each year at $0.15 per kWh. The resulting $360
+    annual estimate is separate from the one-time discount. Financing, maintenance and changes in rates are
+    excluded.
+  </p>
+  <p>
+    If one household withdraws before acceptance, the other three lose the group price. The utility decides
+    eligibility independently and pays after installation. The comparison must show what a household owes up
+    front, even when the eventual cost looks attractive.
+  </p>
+</section>
+
+<section id="updates">
+  <h2>When yesterday’s answer changes</h2>
+  <p class="lead">
+    A new listing can satisfy a search for the first time. A correction can invalidate an earlier suggestion
+    even after the old link disappears.
+  </p>
+  <p>
+    When a revision <var>r</var> arrives, two sets of requests need review. <var>M(r)</var> contains the
+    permitted requests that match the new keys. <var>B(r)</var> contains the requests that depended on an
+    earlier version. Revisit every request in either set [<a href="#ref-6" aria-label="Reference 6">6</a>,
+    <a href="#ref-7" aria-label="Reference 7">7</a>].
+  </p>
+  <div class="model set-model">
+    <div class="plot plot-update" aria-hidden="true">
+      <svg viewBox="0 0 286 172" width="286" focusable="false">
+        <defs>
+          <pattern id="ink-update" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+            <path d="M0 0V6" stroke="var(--accent)" stroke-width="1.5" opacity="0.38"/>
+          </pattern>
+          <mask id="area-update">
+            <g fill="white"><circle cx="197" cy="86" r="74"/></g>
+            <g fill="white"><circle cx="89" cy="86" r="74"/></g>
+          </mask>
+        </defs>
+        <g mask="url(#area-update)">
+          <rect width="286" height="172" fill="var(--figure-active)"/>
+          <rect width="286" height="172" fill="url(#ink-update)"/>
+        </g>
+        <g fill="none" stroke="var(--accent)">
+          <circle cx="197" cy="86" r="74"/>
+          <g stroke="var(--accent)"><circle cx="89" cy="86" r="74"/></g>
+        </g>
+        <g text-anchor="middle" fill="var(--ink)" font-size="16" font-weight="550">
+          <text x="70" y="91">Current</text>
+          <text x="216" y="91">Earlier</text>
+        </g>
+      </svg>
+    </div>
+    <div class="set-result">
+      <strong>Which requests need another look?</strong>
+      <p
+    class="formula"
+    data-diagram="update"
+    role="math"
+    aria-label="Revisit the union of requests matching the revision and requests that depended on its earlier version."
+  ><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo><mo>=</mo><mi>M</mi><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo><mo>∪</mo><mi>B</mi><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">W(r) = M(r) \cup B(r)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∪</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose">)</span></span></span></span></p>
+      <p>Check current matches and requests that relied on the earlier record. A request in both sets needs one check.</p>
+    </div>
+  </div>
+  <p>
+    Deduplicate within the application, case and request version. Recheck authority, time and source status.
+    Expiry, cancellation and loss of a role must also trigger review. Withhold denied results. Distinguish
+    uncertain evidence from an established mismatch.
+  </p>
+  <h3>A controlled comparison</h3>
+  <p>
+    We generated 10,000 requests, each seeking a price below a private target. We then simulated four
+    changes to a regional incentive. It appeared, lost value, moved districts and ended. After each change,
+    we compared the active suggestions with the results of evaluating every request again.
+  </p>
+  <figure class="update-plot">
+      <figcaption><strong>Requests revisited</strong><span>10,000 synthetic requests per revision</span></figcaption>
+      <ol role="list"><li><span>Introduce benefit</span><span aria-hidden="true" class="update-plot-track" style="--share:22.38%"></span><strong>22.38%</strong></li><li><span>Reduce value</span><span aria-hidden="true" class="update-plot-track" style="--share:22.38%"></span><strong>22.38%</strong></li><li><span>Move to another district</span><span aria-hidden="true" class="update-plot-track" style="--share:67.12%"></span><strong>67.12%</strong></li><li><span>Withdraw benefit</span><span aria-hidden="true" class="update-plot-track" style="--share:44.74%"></span><strong>44.74%</strong></li></ol>
+      <div aria-hidden="true" class="update-plot-axis"><span>0%</span><span>50%</span><span>100%</span></div>
+    </figure>
+<div class="table-wrap"><table data-layout="comparison" role="table"
+    id="table-1"
+    aria-describedby="table-1-note"
+    aria-label="Table 1. Selective updates across 10,000 synthetic requests"
+  >
+    <colgroup span="1"></colgroup>
+    <colgroup span="2"></colgroup>
+    <colgroup span="2"></colgroup>
+    <thead role="rowgroup">
+      <tr role="row">
+        <th scope="col" role="columnheader" rowspan="2">Revision</th>
+        <th scope="colgroup" role="columnheader" colspan="2">Combined method</th>
+        <th scope="colgroup" role="columnheader" colspan="2">Errors if a step is omitted</th>
+      </tr>
+      <tr role="row">
+        <th scope="col" role="columnheader">Revisited</th>
+        <th scope="col" role="columnheader">Active</th>
+        <th scope="col" role="columnheader">Missed<sup>a</sup></th>
+        <th scope="col" role="columnheader">Stale<sup>b</sup></th>
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      <tr role="row">
+        <th scope="row" role="rowheader">Introduce benefit</th>
+        <td role="cell" data-label="Revisited">2,238</td>
+        <td role="cell" data-label="Active">2,238</td>
+        <td role="cell" data-label="Missed (a)">0</td>
+        <td role="cell" data-label="Stale (b)">0</td>
+      </tr>
+      <tr role="row">
+        <th scope="row" role="rowheader">Reduce value</th>
+        <td role="cell" data-label="Revisited">2,238</td>
+        <td role="cell" data-label="Active">320</td>
+        <td role="cell" data-label="Missed (a)">0</td>
+        <td role="cell" data-label="Stale (b)">0</td>
+      </tr>
+      <tr role="row">
+        <th scope="row" role="rowheader">Move to another district</th>
+        <td role="cell" data-label="Revisited">6,712</td>
+        <td role="cell" data-label="Active">4,474</td>
+        <td role="cell" data-label="Missed (a)">4,474</td>
+        <td role="cell" data-label="Stale (b)">320</td>
+      </tr>
+      <tr role="row">
+        <th scope="row" role="rowheader">Withdraw benefit</th>
+        <td role="cell" data-label="Revisited">4,474</td>
+        <td role="cell" data-label="Active">0</td>
+        <td role="cell" data-label="Missed (a)">0</td>
+        <td role="cell" data-label="Stale (b)">4,794</td>
+      </tr>
+    </tbody>
+  </table></div>
+  <p class="note" id="table-1-note">
+    <strong>Table 1.</strong> <sup>a</sup> Misses when following only earlier dependencies after a correct
+    first calculation. <sup>b</sup> Stale results when following only current matches. Counts include errors
+    carried forward from previous revisions.
+  </p>
+  <h3>Why the district change matters</h3>
+  <p>
+    The old district lost 320 suggestions. The new one gained 4,474. Following earlier dependencies alone
+    missed every new match. Looking only at the new district left every old suggestion in place. Starting
+    with no dependencies at all would also miss the first 2,238 results.
+  </p>
+  <p>
+    <strong>The combined method matched full replay after all four changes.</strong> Both calculations use
+    the same rule and fixed permissions. The prototype scans every request for candidates. The experiment
+    tests membership only. Speed at scale and benefit to people remain open questions.
+  </p>
+  <p class="note">
+    <strong>Next test.</strong> Index active requests by permitted attributes and prior dependencies by
+    source revision. Measure update time and stale suggestions as the number of requests and linked
+    organizations grows.
+  </p>
+</section>
+
+<section id="governance-and-evaluation">
+  <h2>Who gets to use the evidence?</h2>
+  <p class="lead">
+    Democratizing access means a homeowner can take a repair history to a competing provider as easily as
+    the original provider can look it up.
+  </p>
+  <h3>Collaborate without pooling private histories</h3>
+  <p>
+    Public records describe a place. An installer can confirm a repair, a retailer can report stock and a
+    partner can offer delivery. Each contributes only what the owner’s question requires. A business in the
+    network can both spot the need and fulfill it.
+  </p>
+  <p>
+    Require encryption in transit and at rest, authenticated access and issuer checks. Let consumers see who
+    received which facts and challenge errors. Revocation stops future releases. Prior recipients may retain
+    records under agreed terms. A signature supports attribution. It cannot establish ownership or truth.
+  </p>
+  <h3>Three tests before expansion</h3>
+  <div class="table-wrap"><table data-layout="prose" role="table" aria-label="Tests before expansion">
+    <thead role="rowgroup">
+      <tr role="row">
+        <th scope="col" role="columnheader">Question</th>
+        <th scope="col" role="columnheader">Test and decision criterion</th>
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      <tr role="row">
+        <th scope="row" role="rowheader">Did the source reveal anything?</th>
+        <td role="cell" data-label="Test and decision criterion">
+          Hold out sources and known questions. Include misleading joins. Compare analysts, exact matches,
+          semantic search and typed paths at equal review effort. Reviewers score new questions, misses and
+          false matches without knowing the method.
+        </td>
+      </tr>
+      <tr role="row">
+        <th scope="row" role="rowheader">Did it help people?</th>
+        <td role="cell" data-label="Test and decision criterion">
+          Start with one installer and an independent manufacturer. Compare warranty registration with the
+          cheapest usual process. Count requests avoided, time saved, failed cases and unknown outcomes per
+          completed job. Ask the owner whether the result mattered.
+        </td>
+      </tr>
+      <tr role="row">
+        <th scope="row" role="rowheader">Can it sustain a business?</th>
+        <td role="cell" data-label="Test and decision criterion">
+          A provider might pay for verified work saved. Include integration and support costs. Test a second
+          provider under identical rules. Measure completed repairs, household costs, returns and delays
+          alongside any revenue.
+        </td>
+      </tr>
+    </tbody>
+  </table></div>
+  <h3>What would make us stop</h3>
+  <p>
+    Require a plausible consumer benefit. Stop on unauthorized contact or disclosure. Suppress small groups
+    and identifying comparisons. An affiliated business can fulfill the request. Disclose its interest and
+    exclude fees from ranking.
+  </p>
+  <p>
+    Compare verified outcomes with usual service before attributing gains to the network. Silence is an
+    unknown outcome. Training on personal data requires separate permission.
+  </p>
+</section>
+
+<section id="implementation">
+  <h2>A contract for builders</h2>
+  <p class="lead">A person can explore options privately. Sharing requires a separate decision.</p>
+  <div class="table-wrap"><table data-layout="prose" role="table" aria-label="Minimum implementation for each operation">
+    <thead role="rowgroup">
+      <tr role="row">
+        <th scope="col" role="columnheader">Operation</th>
+        <th scope="col" role="columnheader">Minimum implementation</th>
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      <tr role="row">
+        <th scope="row" role="rowheader">Bind</th>
+        <td role="cell" data-label="Minimum implementation">
+          Bind source keys to subjects. Record each claim’s predicate, value, issuer, evidence, revision,
+          predecessor, effective interval, recorded time and status.
+        </td>
+      </tr>
+      <tr role="row">
+        <th scope="row" role="rowheader">Authorize</th>
+        <td role="cell" data-label="Minimum implementation">
+          Intersect source terms, role, application and grants for the case and purpose. Deny unspecified
+          uses. Filter before search, joining, ranking and counting. Derived results inherit restrictions
+          and the earliest expiry.
+        </td>
+      </tr>
+      <tr role="row">
+        <th scope="row" role="rowheader">Explore</th>
+        <td role="cell" data-label="Minimum implementation">
+          Retrieve permitted definitions by keyword or embedding. Follow typed links. Return evidence,
+          alternative meanings, missing inputs, bounds and a counterexample. Hidden inputs must have no
+          visible effect.
+        </td>
+      </tr>
+      <tr role="row">
+        <th scope="row" role="rowheader">Evaluate</th>
+        <td role="cell" data-label="Minimum implementation">
+          Pin approval and replay to one version. <abbr title="Consumer Understanding &amp; Behavior Engine">CUBE</abbr> handles fit and monitoring. <abbr title="Attention-Native Temporal Knowledge Engine">ATNE</abbr>
+          0.1 advises on evidence readiness via <code>POST /v1/evaluations</code>. Check dependencies, rule,
+          reasons and expiry against a current snapshot.
+        </td>
+      </tr>
+      <tr role="row">
+        <th scope="row" role="rowheader">Exchange</th>
+        <td role="cell" data-label="Minimum implementation">
+          Recheck grants on every release. Make retries idempotent. Track evaluated, delivered and relied-on
+          revisions separately. Flag affected decisions.
+        </td>
+      </tr>
+    </tbody>
+  </table></div>
+  <p class="note">
+    <strong>Prototype boundary.</strong> The catalog explorer follows supplied types through at most three
+    single-input steps. Automated source interpretation, multi-input planning and live consent enforcement
+    remain research and engineering tasks.
+  </p>
+</section>
+
+<section id="references">
+  <h2>References and replication</h2>
+  <ol class="references">
+    <li id="ref-1">
+      L. Moreau and P. Missier, eds.
+      <a href="https://www.w3.org/TR/prov-dm/">PROV-DM. The PROV Data Model</a>. W3C, 2013.
+    </li>
+    <li id="ref-2">
+      Ancestry.
+      <a href="https://help.ancestry.com/hc/en-us/articles/53933288454291-Ancestry-Hints">Ancestry Hints</a
+      >. Reviewing possible record matches.
+    </li>
+    <li id="ref-3">
+      E. Rahm and P. A. Bernstein.
+      <a href="https://doi.org/10.1007/s007780100057">A survey of approaches to automatic schema matching</a
+      >. VLDB Journal, 2001.
+    </li>
+    <li id="ref-4">
+      R. Castro Fernandez et al.
+      <a href="https://raulcastrofernandez.com/papers/icde18-aurum.pdf">Aurum: A Data Discovery System</a>.
+      ICDE, 2018.
+    </li>
+    <li id="ref-5">
+      E. Sirin et al.
+      <a href="https://www.cs.umd.edu/~nau/papers/sirin2004htn.pdf"
+        >HTN Planning for Web Service Composition Using SHOP2</a
+      >. 2004.
+    </li>
+    <li id="ref-6">
+      A. Gupta, I. S. Mumick and V. S. Subrahmanian.
+      <a href="https://www.kirusa.com/inderpal/papers/sigmod93PubViewMaint930322.pdf"
+        >Maintaining Views Incrementally</a
+      >. SIGMOD, 1993.
+    </li>
+    <li id="ref-7">
+      J. Chen et al.
+      <a href="https://www.cs.ubc.ca/~rap/teaching/504/2010/readings/niagara.pdf"
+        >NiagaraCQ: A Scalable Continuous Query System for Internet Databases</a
+      >. SIGMOD, 2000.
+    </li>
+    <li id="ref-8">
+      <a href="https://algibdev.github.io/record/read/">LifeChain</a> project documentation.
+      <a href="https://algibdev.github.io/record/read/whitepaper/">White paper</a>,
+      <a href="https://algibdev.github.io/record/read/network/">network</a>,
+      <a href="https://algibdev.github.io/record/read/platform/">platform</a>,
+      <a href="https://algibdev.github.io/record/read/profiles/">profiles</a>,
+      <a href="https://algibdev.github.io/record/read/evidence/">evidence</a>,
+      <a href="https://algibdev.github.io/record/read/vault/">vault</a>,
+      <a href="https://algibdev.github.io/record/read/chain/">proofs</a>,
+      <a href="https://algibdev.github.io/record/read/precedents/">precedents</a>,
+      <a href="https://algibdev.github.io/record/read/market/">market</a> and
+      <a href="https://algibdev.github.io/record/read/build/">build</a>.
+    </li>
+    <li id="ref-9">
+      Beyond, Inc. <a href="https://lifechain.com/">LifeChain</a>, 2025, pp. 2–3, 6.
+      <a
+        href="https://www.globenewswire.com/news-release/2025/02/03/3019529/0/en/beyond-inc-to-reunite-bed-bath-beyond-with-buy-buy-baby.html"
+        >Company announcement</a
+      >, February 3, 2025.
+    </li>
+    <li id="ref-10">
+      NHTSA. <a href="https://www.nhtsa.gov/recalls">Vehicle recall lookup and coverage limits</a>.
+    </li>
+    <li id="ref-11">
+      U.S. Bureau of Justice Assistance.
+      <a href="https://vehiclehistory.bja.ojp.gov/faq/list"
+        >National Motor Vehicle Title Information System FAQ</a
+      >.
+    </li>
+    <li id="ref-12">
+      Neighborhood Intelligence. <a href="../../?example=energy">Four-home energy example</a>. Illustrative inputs
+      for <a href="#consumer-benefit">Section 5</a>.
+    </li>
+    <li id="ref-13">
+      HL7 International. FHIR Release 5. <a href="https://hl7.org/fhir/R5/person.html">Person</a>, §8.20,
+      and <a href="https://hl7.org/fhir/R5/practitionerrole.html">PractitionerRole</a>, §8.5.
+    </li>
+    <li id="ref-14">
+      Evan Taurins. <a href="https://www.evantaurins.com/work/otto">Otto</a>. Product design case study on
+      collaborative home care and property history.
+    </li>
+  </ol>
+  <p class="note">
+    Run <code>node --test *.test.mjs</code> in the companion kit with Node 22 to reproduce
+    <a href="#table-1">Table 1</a> and the case tests.
+  </p>
+</section>
+
+    <footer>
+      <a class="continue" href="../neighborhood-intelligence/"><span class="meta">Executive brief</span>Neighborhood Intelligence <svg class="next" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+      <a class="read" href="../"><svg class="back" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg> White paper</a>
+    </footer>
+  </article>
+          </main>
+        </body>
+        </html>

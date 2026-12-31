@@ -12,7 +12,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="./touch-icon.png" />
     <meta name="theme-color" content="#101114" media="(max-width: 720px)" />
     <meta name="theme-color" content="#050506" media="(width > 720px)" />
-    <style>html{background:#050506}@media (width<=720px){html{background:#101114}}</style>
+    <style>html{background:#050506}.skip-chat{z-index:20;top:max(env(safe-area-inset-top), 12px);color:var(--text,#f5f6f7);background:var(--raised,#222327);border-radius:10px;padding:10px 14px;position:fixed;left:12px}.skip-chat:not(:focus){clip-path:inset(50%);pointer-events:none}@media (width<=720px){html{background:#101114}}</style>
     <link
       rel="preload"
       href="./assets/instrument-sans-latin-wght-normal-C3if3YWj.woff2"
@@ -23,48 +23,53 @@
     <link rel="icon" href="./mark.svg" />
     <title>NIC · Neighborhood Intelligence Cube</title>
     <link rel="preload" as="image" type="image/avif" href="./bg-light.avif" fetchpriority="low" />
-    <script type="module" crossorigin src="./assets/index-CUq1y-Ki.js"></script>
+    <script type="module" crossorigin src="./assets/index-CJr1kdDR.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-Dl_DZoUm.js">
-    <link rel="modulepreload" crossorigin href="./assets/react-PnIfX78E.js">
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BnyTyFZV.js">
     <link rel="modulepreload" crossorigin href="./assets/three-kDcgEFay.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-pEfTZBs2.css">
+    <link rel="modulepreload" crossorigin href="./assets/cube-uJAp85DV.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-PnIfX78E.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-DVGy2Y_0.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-C6c22eG6.css">
     <meta name="description" content="NIC’s Consumer Understanding &amp; Behavior Engine helps people and their agents use neighborhood data to build financial literacy and find opportunities to grow wealth.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="NIC · Neighborhood Intelligence Cube">
     <meta property="og:site_name" content="NIC">
     <meta property="og:description" content="NIC’s Consumer Understanding &amp; Behavior Engine helps people and their agents use neighborhood data to build financial literacy and find opportunities to grow wealth.">
     <meta property="og:url" content="https://algibdev.github.io/record/nic/">
-    <meta property="og:image" content="https://algibdev.github.io/record/nic/nic.jpg?v=286aad6799">
+    <meta property="og:image" content="https://algibdev.github.io/record/nic/nic.jpg?v=a32b86762c">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Neighborhood Intelligence Cube above a street map, with tiles showing a permit, installation date, inspection and warranty.">
-    <meta property="og:video" content="https://algibdev.github.io/record/nic/nic.mp4?v=dc6c2983a0">
+    <meta property="og:image:alt" content="An illuminated house connects to the Neighborhood Intelligence Cube, where a permit, installation date, inspection and warranty share one home file.">
+    <meta property="og:video" content="https://algibdev.github.io/record/nic/nic.mp4?v=1eabb92e5f">
     <meta property="og:video:type" content="video/mp4">
     <meta property="og:video:width" content="1200">
     <meta property="og:video:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="NIC · Neighborhood Intelligence Cube">
     <meta name="twitter:description" content="NIC’s Consumer Understanding &amp; Behavior Engine helps people and their agents use neighborhood data to build financial literacy and find opportunities to grow wealth.">
-    <meta name="twitter:image" content="https://algibdev.github.io/record/nic/nic.jpg?v=286aad6799">
-    <meta name="twitter:image:alt" content="Neighborhood Intelligence Cube above a street map, with tiles showing a permit, installation date, inspection and warranty.">
-    <meta property="og:image:secure_url" content="https://algibdev.github.io/record/nic/nic.jpg?v=286aad6799">
-    <meta property="og:video:secure_url" content="https://algibdev.github.io/record/nic/nic.mp4?v=dc6c2983a0">
+    <meta name="twitter:image" content="https://algibdev.github.io/record/nic/nic.jpg?v=a32b86762c">
+    <meta name="twitter:image:alt" content="An illuminated house connects to the Neighborhood Intelligence Cube, where a permit, installation date, inspection and warranty share one home file.">
+    <meta property="og:image:secure_url" content="https://algibdev.github.io/record/nic/nic.jpg?v=a32b86762c">
+    <meta property="og:video:secure_url" content="https://algibdev.github.io/record/nic/nic.mp4?v=1eabb92e5f">
   </head>
   <body>
     <a class="skip-chat" href="#ask">Skip to Ask NIC</a>
-    <header>
-      <div class="brand">
-        <img width="36" height="38" src="./mark.svg" alt="" /><span id="brand">NIC</span>
-      </div>
-      <h1>Neighborhood Intelligence Cube</h1>
-      <button class="handset" id="example-switch" aria-haspopup="dialog" aria-expanded="false"></button>
-      <nav aria-label="Help">
-        <button id="guide" aria-label="How it works" aria-haspopup="dialog">
-          <span>How it works</span>
-        </button>
-      </nav>
-    </header>
+    <header class="masthead">
+    <a class="brand" href="./" aria-label="NIC home">
+      <img width="36" height="38" src="./mark.svg" alt=""><span id="brand">NIC</span>
+    </a>
+    <h1 class="network-title">Neighborhood Intelligence Cube</h1>
+    <button class="handset" id="example-switch" aria-haspopup="dialog" aria-expanded="false"></button>
+    <nav aria-label="Learn about NIC">
+      <a class="paper-link" href="./white-paper/"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+  stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+  <path d="M10 5.2C7.9 3.9 5.3 3.3 1.8 3.6v11.2c3.5-.3 6.1.3 8.2 1.6 2.1-1.3 4.7-1.9 8.2-1.6V3.6c-3.5-.3-6.1.3-8.2 1.6Zm0 0v11.2"/>
+</svg> White paper</a>
+      <button id="guide" aria-label="How it works" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 1 0 0-19ZM9.2 9a2.84 2.84 0 0 1 2.9-2.2c1.8 0 2.9 1 2.9 2.5 0 2.3-3 2.3-3 4.3m0 3.3v.3"/></svg><span>How it works</span></button>
+    </nav>
+  </header>
     <main>
       <div class="examples" role="group" aria-label="Explore examples"></div>
       <div class="network">

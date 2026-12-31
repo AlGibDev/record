@@ -1,13 +1,1 @@
-{
-  "name": "Neighborhood Intelligence Cube",
-  "short_name": "NIC",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#101114",
-  "theme_color": "#101114",
-  "icons": [
-    { "src": "touch-icon.png", "sizes": "180x180", "type": "image/png" },
-    { "src": "nic-icon.png", "sizes": "512x512", "type": "image/png" }
-  ]
-}
+{"name":"Neighborhood Intelligence Cube","short_name":"NIC","start_url":"./","scope":"./","display":"standalone","background_color":"#101114","theme_color":"#101114","icons":[{"src":"touch-icon.png","sizes":"180x180","type":"image/png"},{"src":"nic-icon.png","sizes":"512x512","type":"image/png"}]}
