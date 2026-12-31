@@ -23,11 +23,11 @@
     <link rel="icon" href="./mark.svg" />
     <title>NIC · Neighborhood Intelligence Cube</title>
     <link rel="preload" as="image" type="image/avif" href="./bg-light.avif" fetchpriority="low" />
-    <script type="module" crossorigin src="./assets/index-CXr59KE6.js"></script>
+    <script type="module" crossorigin src="./assets/index-BhYb7NVf.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-Dl_DZoUm.js">
     <link rel="modulepreload" crossorigin href="./assets/react-PnIfX78E.js">
-    <link rel="modulepreload" crossorigin href="./assets/three-X3ke2lnl.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-dTsKxCKV.css">
+    <link rel="modulepreload" crossorigin href="./assets/three-CfTawBws.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DRiC60b9.css">
     <meta name="description" content="NIC’s Consumer Understanding &amp; Behavior Engine helps people and their agents use neighborhood data to build financial literacy and find opportunities to grow wealth.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="NIC · Neighborhood Intelligence Cube">
@@ -52,6 +52,7 @@
     <meta property="og:video:secure_url" content="https://algibdev.github.io/record/nic/nic.mp4?v=dc6c2983a0">
   </head>
   <body>
+    <a class="skip-chat" href="#ask">Skip to Ask NIC</a>
     <header>
       <div class="brand">
         <img width="36" height="38" src="./mark.svg" alt="" /><span id="brand">NIC</span>
@@ -80,9 +81,14 @@
             <canvas
               id="cube"
               tabindex="0"
-              aria-label="Drag a tile to turn a layer. Drag beside the cube or use arrows to rotate. Enter opens a face. Home resets the cube."
+              aria-label="Inspect the front of the cube"
+              aria-describedby="cube-help"
               role="button"
             ></canvas>
+            <span id="cube-help" hidden
+              >Arrow keys rotate the cube. Enter or Space inspects the front face. Home resets it. Use Turn
+              cube to move individual rows or columns.</span
+            >
             <button hidden type="button" id="realign" aria-label="Reset cube" title="Reset cube"></button>
           </div>
           <div id="roles" class="nodes" role="group" aria-label="Choose a role">
@@ -95,11 +101,22 @@
         </aside>
       </div>
       <div class="lineage">
-        <button
-          class="hint"
-          aria-label="Explore nine tiles per face"
-          title="Drag a tile to turn a layer. Drag beside the cube to rotate. Click to explore."
-        ></button>
+        <div class="cube-tools" role="group" aria-label="Cube controls">
+          <button id="auto-motion" type="button"></button>
+          <button
+            id="turn-cube"
+            type="button"
+            popovertarget="turn-controls"
+            title="Drag a tile to turn a layer or use the controls"
+          ></button>
+          <button
+            type="button"
+            class="hint"
+            aria-haspopup="dialog"
+            title="Explore the nine tiles on this face"
+          ></button>
+          <div id="turn-controls" role="group" aria-label="Turn cube" popover></div>
+        </div>
         <div id="relation"></div>
       </div>
       <section class="assistant" aria-label="Ask a question">
@@ -110,6 +127,7 @@
         </div>
         <div class="answer">
           <div aria-live="polite" aria-atomic="true" id="result"></div>
+          <button id="draft" hidden></button>
           <button id="why"></button>
         </div>
         <div id="conversation"></div>
